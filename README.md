@@ -8,6 +8,9 @@ Stakeholders: Administration de la gestion de l'eau (AGE), Musée national d'his
 
 ## Layout
 - `planning/` — next steps
+- `docs/trail/` — hackathon trail concept: overview, 10-stop trail plan, pitch script, conversation summary
+- `web/` — prototype mobile pages: grey heron demo stop, Alzette river quiz
+- `data/trail/` — trail stops (GeoJSON) and dataset checklist
 - `docs/research/` — background research (Sketchfab / 3D data, dataset linkage)
 - `data/` — exported catalogues and AGE fish monitoring CSV (CC0)
 - `scripts/` — data fetchers (Sketchfab, species ↔ model matching)

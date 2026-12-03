@@ -1,0 +1,386 @@
+<title>Alzette River Stop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow phone column, five screens in sequence (scan > card > data > quiz > collected), a step rail on top. */
+:root{
+  --bg:#eef4f4; --surface:#ffffff; --ink:#0f2a33; --muted:#557079; --line:#cfdfe1;
+  --river:#1d6f8a; --river-deep:#124a5e; --river-soft:#d6ebef;
+  --spot:#cf4a2a; --moss:#5d7f3a; --gold:#c99a2e;
+  --card-paper:#f7fbfb; --card-ink:#0f2a33; --card-edge:#124a5e;
+  --good:#2f7d4f; --bad:#b23a2a;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1a1f; --surface:#122830; --ink:#e3f0f2; --muted:#8fb0b8; --line:#23434d;
+  --river:#4fb1cf; --river-deep:#8fd3e6; --river-soft:#173a46;
+  --spot:#f07a5a; --moss:#9bc46a; --gold:#e2b950;
+  --card-paper:#f2f8f8; --card-ink:#0f2a33; --card-edge:#2b8aa8;
+  --good:#6cc48f; --bad:#f08a78; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b1a1f; --surface:#122830; --ink:#e3f0f2; --muted:#8fb0b8; --line:#23434d;
+  --river:#4fb1cf; --river-deep:#8fd3e6; --river-soft:#173a46;
+  --spot:#f07a5a; --moss:#9bc46a; --gold:#e2b950;
+  --card-paper:#f2f8f8; --card-ink:#0f2a33; --card-edge:#2b8aa8;
+  --good:#6cc48f; --bad:#f08a78; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+.wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:2rem;line-height:1.05;font-weight:800}
+h2{font-size:1.45rem;line-height:1.15;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+/* step rail */
+.rail{display:flex;gap:6px;align-items:center}
+.rail span{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.rail span.on{background:var(--river)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1rem;color:var(--river-deep)}
+.brand b{color:var(--spot)}
+
+.screen{display:flex;flex-direction:column;gap:18px}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 18px;font:600 1rem var(--f-body);cursor:pointer;
+  background:var(--river);color:#fff;width:100%;transition:transform .1s, filter .15s}
+:root[data-theme="dark"] .btn{color:#06222b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#06222b}}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:scale(.98)}
+.btn:focus-visible,.opt:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--river-deep);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* landing */
+.hero{background:var(--river-deep);color:#eaf6f8;border-radius:22px;padding:22px 20px 0;overflow:hidden;position:relative}
+:root[data-theme="dark"] .hero{background:#123843}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#123843}}
+.hero .eyebrow{color:#9fd0dd}
+.hero h1{color:#fff;margin-top:8px}
+.hero p{color:#cde6ec;margin-top:10px}
+.hero svg{display:block;width:100%;height:auto;margin-top:16px}
+.facts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.chip strong{font-family:var(--f-display);font-size:1.05rem}
+.chip span{font-size:.72rem;color:var(--muted);line-height:1.3}
+
+/* card */
+.card-stage{perspective:900px;display:flex;justify-content:center}
+.tcard{width:100%;max-width:340px;aspect-ratio:5/7;border-radius:20px;padding:10px;position:relative;
+  background:linear-gradient(160deg,var(--card-edge),#0c3a4a 60%,var(--card-edge));
+  box-shadow:0 18px 40px -18px rgba(8,40,50,.55);transform-style:preserve-3d;transition:transform .2s ease-out}
+.tcard-in{height:100%;border-radius:13px;background:var(--card-paper);color:var(--card-ink);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px 6px;gap:8px}
+.tc-name{font-family:var(--f-display);font-weight:800;font-size:1.35rem;line-height:1}
+.tc-sci{font-style:italic;font-size:.72rem;color:#4a6670;margin-top:3px}
+.tc-no{font-family:var(--f-mono);font-size:.7rem;background:#0f2a33;color:#fff;border-radius:6px;padding:3px 6px;white-space:nowrap}
+.tc-art{margin:0 10px;border-radius:10px;background:linear-gradient(180deg,#bfe0e8 0%,#8cc6d4 55%,#6aa9b6 100%);position:relative;aspect-ratio:16/9;overflow:hidden}
+.tc-art svg{position:absolute;inset:0;width:100%;height:100%}
+.tc-hab{position:absolute;left:8px;bottom:8px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(255,255,255,.85);color:#124a5e;border-radius:5px;padding:2px 6px}
+.tc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px 4px}
+.tc-stat{border:1px solid #cfe1e4;border-radius:8px;padding:5px 6px;text-align:center}
+.tc-stat b{display:block;font-family:var(--f-display);font-size:1rem;line-height:1.1}
+.tc-stat i{font-style:normal;font-size:.6rem;color:#4a6670;line-height:1.2;display:block}
+.tc-facts{padding:4px 12px;font-size:.74rem;line-height:1.35;display:flex;flex-direction:column;gap:5px;flex:1}
+.tc-facts p{display:flex;gap:6px}
+.tc-facts p::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--spot);margin-top:5px;box-shadow:0 0 0 2px #f3d9cf}
+.tc-foot{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 9px;border-top:1px dashed #cfe1e4;font-family:var(--f-mono);font-size:.6rem;color:#4a6670;gap:8px}
+.stamp{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:2.5px solid var(--spot);color:var(--spot);
+  font-family:var(--f-mono);font-size:.78rem;letter-spacing:.1em;padding:5px 10px;border-radius:6px;background:rgba(247,251,251,.88);text-transform:uppercase;white-space:nowrap}
+.foil{position:absolute;inset:0;border-radius:13px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+  background:linear-gradient(115deg,transparent 20%,rgba(120,220,255,.55) 35%,rgba(255,210,140,.5) 45%,rgba(180,140,255,.45) 55%,transparent 70%);
+  background-size:250% 250%;background-position:var(--fx,30%) var(--fy,30%)}
+@media (prefers-reduced-motion:no-preference){.foil.anim{animation:sheen 4s ease-in-out infinite alternate}}
+@keyframes sheen{from{background-position:0% 0%}to{background-position:100% 100%}}
+.tcard.gold{background:linear-gradient(160deg,#e2b950,#9b7420 45%,#f0d27a 70%,#a77c22)}
+.collected-badge{position:absolute;top:-10px;right:-8px;background:var(--gold);color:#2b1d00;font:700 .72rem var(--f-mono);border-radius:999px;padding:6px 10px;box-shadow:0 4px 10px rgba(0,0,0,.2);letter-spacing:.05em}
+
+/* data chart */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:1fr;gap:4px}
+.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:500}
+.bar-label em{font-style:normal;font-size:.72rem;color:var(--muted);font-weight:400}
+.bar{display:flex;align-items:center;gap:8px;height:14px}
+.bar div{height:100%;border-radius:0 4px 4px 0;min-width:2px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar span{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.b-old{background:var(--line)} .b-new{background:var(--spot)}
+.callout{display:flex;gap:12px;align-items:center;background:var(--river-soft);border-radius:14px;padding:12px 14px}
+.callout strong{font-family:var(--f-display);font-size:1.8rem;color:var(--river-deep);line-height:1}
+.callout p{font-size:.85rem}
+.source{font-size:.72rem;color:var(--muted);line-height:1.4}
+
+/* quiz */
+.q{display:flex;flex-direction:column;gap:10px}
+.q-count{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.opt{appearance:none;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:500 1rem var(--f-body);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt:hover{border-color:var(--river)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt .mark{font-family:var(--f-mono);font-size:.8rem}
+.feedback{font-size:.9rem;padding:12px 14px;border-radius:12px;background:var(--river-soft)}
+.feedback.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.peek{font-size:.85rem;color:var(--river-deep);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-family:var(--f-body);align-self:flex-start}
+
+/* collection */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slot{aspect-ratio:5/7;border-radius:7px;border:1.5px dashed var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-family:var(--f-mono);font-size:.6rem;color:var(--muted);position:relative;overflow:hidden}
+.slot::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--h)}
+.slot.got{border:0;background:linear-gradient(160deg,#e2b950,#a77c22);color:#2b1d00;font-weight:700}
+.hab-key{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--muted)}
+.hab-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.links{display:flex;flex-direction:column;gap:8px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--surface)}
+.link span{font-size:.75rem;color:var(--muted);display:block}
+.link::after{content:"↗";color:var(--river)}
+.reset{background:none;border:0;color:var(--muted);font-size:.75rem;text-decoration:underline;cursor:pointer;align-self:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Natur<b>Trail</b> Lëtzebuerg</div>
+    <div class="eyebrow">Final stop · 10 / 10</div>
+  </div>
+  <div class="rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- 1. QR landing -->
+  <section class="screen" id="s-scan">
+    <div class="hero">
+      <div class="eyebrow">Final stop · River · Alzette at Grund</div>
+      <h1>You found the river figurine.</h1>
+      <p>The Alzette runs right under the old town. Something tall and grey stands very still on its banks, waiting for lunch. Meet it, read the river's data, and win its card.</p>
+      <svg viewBox="0 0 400 90" aria-hidden="true">
+        <path d="M0 40 Q50 25 100 40 T200 40 T300 40 T400 40 V90 H0Z" fill="#1d6f8a" opacity=".7"/>
+        <path d="M0 55 Q50 42 100 55 T200 55 T300 55 T400 55 V90 H0Z" fill="#2b8aa8" opacity=".75"/>
+        <path d="M0 70 Q50 60 100 70 T200 70 T300 70 T400 70 V90 H0Z" fill="#7fc3d4" opacity=".6"/>
+        <g transform="translate(250 44) scale(.32)">
+          <path d="M20 55 C50 22 140 20 190 46 L232 22 C225 42 225 68 232 88 L190 64 C140 90 50 88 20 55Z" fill="#c9a36a"/>
+          <circle cx="40" cy="50" r="5" fill="#0f2a33"/>
+        </g>
+      </svg>
+    </div>
+    <div class="facts-row">
+      <div class="chip"><strong>~4 min</strong><span>to play this stop</span></div>
+      <div class="chip"><strong>3</strong><span>data questions</span></div>
+      <div class="chip"><strong>1</strong><span>card to keep</span></div>
+    </div>
+    <button class="btn" id="go-card">Reveal the animal</button>
+    <p class="small muted" style="text-align:center">Figurine by the Naturmusée, 25 rue Münster, Grund</p>
+  </section>
+
+  <!-- 2. Animal card (preview) -->
+  <section class="screen" id="s-card" hidden>
+    <div>
+      <div class="eyebrow">Card 10 · River · Last card</div>
+      <h2>Grey heron</h2>
+      <p class="muted small" style="margin-top:4px">This card is not yours yet. Read the river data and answer 3 questions to keep it.</p>
+    </div>
+    <div class="card-stage"><div id="card-preview"></div></div>
+    <button class="btn" id="go-data">Check the river data</button>
+  </section>
+
+  <!-- 3. Data -->
+  <section class="screen" id="s-data" hidden>
+    <div>
+      <div class="eyebrow">River data · Luxembourg rivers and streams</div>
+      <h2>What's on the heron's menu?</h2>
+      <p class="muted small" style="margin-top:6px">Every summer the water agency (AGE) surveys fish at river sites across the country. This is what a heron could find in the water: which fish are most widespread, and which newcomers are spreading.</p>
+    </div>
+    <div class="panel" id="chart-panel">
+      <h3 style="font-size:1rem">Fish found at the most sites</h3>
+      <p class="source" style="margin-top:-8px">Share of 148 survey sites where each species was caught</p>
+      <div class="bars" id="native"></div>
+      <h3 style="font-size:1rem;margin-top:6px">Newcomers: non-native species counted</h3>
+      <div class="legend"><span><i style="background:var(--line)"></i>2015–2019</span><span><i style="background:var(--spot)"></i>2020–2025</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="callout"><strong>51.9%</strong><p>of survey sites had at least one non-native species in 2020–2025.</p></div>
+      <p class="source">Source: Administration de la gestion de l'eau, electrofishing campaigns 2015–2025 (466 campaigns, 148 sites). Open data: LU-SW-BIO on data.public.lu.</p>
+    </div>
+    <button class="btn" id="go-quiz">I'm ready for the questions</button>
+  </section>
+
+  <!-- 4. Quiz -->
+  <section class="screen" id="s-quiz" hidden>
+    <div class="q" id="quiz"></div>
+  </section>
+
+  <!-- 5. Collected -->
+  <section class="screen" id="s-won" hidden>
+    <div>
+      <div class="eyebrow">Card collected</div>
+      <h2>The grey heron is yours.</h2>
+      <p class="muted small" style="margin-top:4px">Saved to your collection on this phone. Tilt or drag the card.</p>
+    </div>
+    <div class="card-stage"><div id="card-won"></div></div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.05rem">Your collection</h3><span class="eyebrow" id="count">10 / 10</span></div>
+      <div class="slots" id="slots"></div>
+      <div class="hab-key"><span><i style="background:#1d6f8a"></i>River</span><span><i style="background:#5d7f3a"></i>Forest</span><span><i style="background:#8a6f5c"></i>Urban</span><span><i style="background:#c99a2e"></i>Grassland</span></div>
+      <p class="small">All 10 cards collected. Show this screen at the Naturmusée reception to claim your trail pin.</p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:1.05rem">You finished the trail</h3>
+      <p class="small">You crossed river, forest, urban and grassland habitats and answered data questions at all 10 stops. The Naturmusée is right here: step inside to see the collections behind the data.</p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:1.05rem">The data behind this stop</h3>
+      <div class="links">
+        <a class="link" href="https://data.public.lu/en/search/?q=LU-SW-BIO" target="_blank" rel="noopener"><div>River biology monitoring data<span>AGE, LU-SW-BIO on data.public.lu</span></div></a>
+        <a class="link" href="https://www.gbif.org/occurrence/search?q=Ardea%20cinerea&country=LU" target="_blank" rel="noopener"><div>Grey heron records in Luxembourg<span>GBIF, incl. MNHNL data</span></div></a>
+        <a class="link" href="https://www.inaturalist.org/" target="_blank" rel="noopener"><div>Add your own sighting<span>iNaturalist (inaturalist.lu)</span></div></a>
+      </div>
+    </div>
+    <button class="reset" id="reset">Reset demo</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const screens=["s-scan","s-card","s-data","s-quiz","s-won"];
+  function show(i){
+    screens.forEach((id,k)=>{document.getElementById(id).hidden=k!==i});
+    document.querySelectorAll(".rail span").forEach((el,k)=>el.classList.toggle("on",k<=i));
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(i===2) growBars();
+  }
+
+  /* ---- card ---- */
+  const trout=`<svg viewBox="0 0 320 180" aria-hidden="true">
+    <path d="M0 150 Q60 138 120 150 T240 150 T360 150 V180 H0Z" fill="#5f9aa6" opacity=".55"/>
+    <g fill="#8aa07c" opacity=".7"><ellipse cx="40" cy="168" rx="16" ry="7"/><ellipse cx="70" cy="172" rx="10" ry="5"/><ellipse cx="270" cy="170" rx="18" ry="7"/></g>
+    <g stroke="#3f6f7a" stroke-width="1.5" opacity=".5" fill="none"><path d="M140 160 q12 -4 24 0 q12 4 24 0"/><path d="M150 168 q10 -3 20 0 q10 3 20 0"/></g>
+    <g stroke="#c49a4a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M168 118 L166 158"/><path d="M182 118 L188 156"/><path d="M166 140 l-3 4" stroke-width="2"/></g>
+    <path d="M128 96 L98 118 L132 110Z" fill="#5d6a70"/>
+    <path d="M124 96 C130 72 186 64 206 86 C214 100 202 120 176 124 C150 128 130 118 124 96Z" fill="#a4b0b5"/>
+    <path d="M132 92 C150 76 186 74 200 92 C186 112 150 116 132 92Z" fill="#7f8c92"/>
+    <path d="M190 80 C188 88 196 92 202 88" fill="#1d2326"/>
+    <path d="M198 86 C220 68 184 58 200 40" stroke="#eef1f2" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M203 78 C210 70 200 62 202 52" stroke="#3a4448" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+    <ellipse cx="204" cy="37" rx="10" ry="7.5" fill="#f4f6f7"/>
+    <path d="M200 32 C190 28 182 30 172 26" stroke="#1d2326" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M198 33 L212 33" stroke="#1d2326" stroke-width="2.2"/>
+    <circle cx="208" cy="36" r="1.8" fill="#e0b23a"/><circle cx="208" cy="36" r=".9" fill="#1d2326"/>
+    <path d="M211 34 L246 41 L211 41Z" fill="#e0b23a"/>
+  </svg>`;
+  function cardHTML(opts){
+    const won=!!opts.won;
+    return `<div class="tcard${won?" gold":""}" ${won?'id="tilt"':""}>
+      ${won?'<div class="collected-badge">COLLECTED</div>':""}
+      <div class="tcard-in">
+        <div class="tc-head"><div><div class="tc-name">Grey heron</div><div class="tc-sci">Ardea cinerea · Groe Reier (lb)</div></div><div class="tc-no">10 / 10</div></div>
+        <div class="tc-art">${trout}<div class="tc-hab">River · Alzette, Grund</div></div>
+        <div class="tc-stats">
+          <div class="tc-stat"><b>1.8 m</b><i>wingspan</i></div>
+          <div class="tc-stat"><b>All year</b><i>in Luxembourg</i></div>
+          <div class="tc-stat"><b>Fish</b><i>frogs, crayfish</i></div>
+        </div>
+        <div class="tc-facts">
+          <p>Stands perfectly still in shallow water, then strikes with its dagger-shaped bill.</p>
+          <p>Flies with its neck folded into an S. Storks fly with their necks stretched out.</p>
+          <p>Nests in colonies called heronries, high up in tall trees.</p>
+          <p>A healthy heron needs a river full of fish. It is a sign of the whole food chain.</p>
+        </div>
+        <div class="tc-foot"><span>Spotted: Alzette banks, Grund</span><span>${won?("Kept "+opts.date):"Not collected"}</span></div>
+        ${won?'<div class="foil anim"></div>':'<div class="stamp">Answer 3 to keep</div>'}
+      </div></div>`;
+  }
+  $("#card-preview").innerHTML=cardHTML({won:false});
+
+  /* ---- chart ---- */
+  const data=[
+    ["Round goby","Neogobius melanostomus",685,1438],
+    ["Signal crayfish","Pacifastacus leniusculus",369,1084],
+    ["Stone moroko","Pseudorasbora parva",52,92],
+    ["Prussian carp","Carassius gibelio",1,43],
+    ["Pumpkinseed","Lepomis gibbosus",0,24],
+    ["Rainbow trout","Oncorhynchus mykiss",10,1],
+  ];
+  const max=1438;
+  $("#bars").innerHTML=data.map(d=>`<div class="bar-row">
+      <div class="bar-label">${d[0]} <em>${d[1]}</em></div>
+      <div class="bar"><div class="b-old" data-w="${d[2]/max*88}" style="width:0"></div><span>${d[2].toLocaleString("en")}</span></div>
+      <div class="bar"><div class="b-new" data-w="${d[3]/max*88}" style="width:0"></div><span>${d[3].toLocaleString("en")}</span></div>
+    </div>`).join("");
+  const native=[["Brown trout",75.1],["Stone loach",71.9],["Rhine sculpin",70.2]];
+  $("#native").innerHTML=native.map(d=>`<div class="bar-row"><div class="bar-label">${d[0]}</div>
+      <div class="bar"><div data-w="${d[1]*0.88}" style="width:0;background:var(--river)"></div><span>${d[1]}%</span></div></div>`).join("");
+  function growBars(){requestAnimationFrame(()=>document.querySelectorAll("#chart-panel [data-w]").forEach(el=>el.style.width=el.dataset.w+"%"))}
+
+  /* ---- quiz ---- */
+  const Q=[
+    {q:"Which fish could a heron find at the most river sites?",opts:["Rhine sculpin","Brown trout","Round goby"],a:1,
+     why:"Brown trout: caught at 75.1% of the 148 survey sites."},
+    {q:"Which non-native species was counted most often in 2020–2025?",opts:["Signal crayfish","Round goby","Rainbow trout"],a:1,
+     why:"Round goby: 1,438 counted, more than double the 685 before 2020."},
+    {q:"At roughly what share of survey sites were non-native species found?",opts:["About 1 in 10","About half","Almost all of them"],a:1,
+     why:"51.9% of sites in 2020–2025. That's about every second site."},
+  ];
+  let qi=0, solved=false;
+  function renderQ(){
+    const it=Q[qi]; solved=false;
+    $("#quiz").innerHTML=`<div class="q-count">Question ${qi+1} of ${Q.length}</div>
+      <h2>${it.q}</h2>
+      ${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}<span class="mark"></span></button>`).join("")}
+      <div id="fb" hidden></div>
+      <button class="peek" id="peek">Look at the chart again</button>
+      <button class="btn" id="next" disabled>${qi<Q.length-1?"Next question":"Claim my card"}</button>`;
+    document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k,b)));
+    $("#peek").addEventListener("click",()=>{$("#peek").hidden=true; const p=$("#chart-panel").cloneNode(true); p.removeAttribute("id"); $("#peek").after(p); p.querySelectorAll("[data-w]").forEach(el=>el.style.width=el.dataset.w+"%");});
+    $("#next").addEventListener("click",()=>{ if(qi<Q.length-1){qi++;renderQ();window.scrollTo({top:0,behavior:"smooth"})} else win(); });
+  }
+  function pick(k,btn){
+    if(solved) return;
+    const it=Q[qi], fb=$("#fb");
+    fb.hidden=false;
+    if(k===it.a){
+      solved=true; btn.classList.add("right"); btn.querySelector(".mark").textContent="Correct";
+      fb.className="feedback"; fb.textContent=it.why; $("#next").disabled=false;
+    } else {
+      btn.classList.add("wrong"); btn.querySelector(".mark").textContent="Not quite"; btn.disabled=true;
+      fb.className="feedback bad"; fb.textContent="Try again. The chart has the answer.";
+    }
+  }
+
+  /* ---- collection ---- */
+  const HAB=["#8a6f5c","#5d7f3a","#c99a2e","#1d6f8a","#8a6f5c","#5d7f3a","#1d6f8a","#c99a2e","#8a6f5c","#1d6f8a"];
+  function store(get,val){try{ if(get) return localStorage.getItem("trail-10"); localStorage.setItem("trail-10",val);}catch(e){return null}}
+  function win(){
+    const d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    store(false,d); showWon(d);
+  }
+  function showWon(d){
+    $("#card-won").innerHTML=cardHTML({won:true,date:d});
+    $("#slots").innerHTML=HAB.map((c,k)=>`<div class="slot got" style="--h:${c}${k===9?";outline:2.5px solid var(--spot);outline-offset:1px":""}">${String(k+1).padStart(2,"0")}</div>`).join("");
+    show(4); tilt();
+  }
+  function tilt(){
+    const c=$("#tilt"); if(!c) return;
+    const foil=c.querySelector(".foil");
+    const move=e=>{const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      c.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg)`;
+      foil.classList.remove("anim"); foil.style.setProperty("--fx",x*100+"%"); foil.style.setProperty("--fy",y*100+"%");};
+    c.addEventListener("pointermove",move);
+    c.addEventListener("pointerleave",()=>{c.style.transform="";foil.classList.add("anim")});
+  }
+
+  $("#go-card").addEventListener("click",()=>show(1));
+  $("#go-data").addEventListener("click",()=>show(2));
+  $("#go-quiz").addEventListener("click",()=>{qi=0;renderQ();show(3)});
+  $("#reset").addEventListener("click",()=>{try{localStorage.removeItem("trail-10")}catch(e){} show(0)});
+
+  const saved=store(true);
+  if(saved) showWon(saved); else show(0);
+})();
+</script>
