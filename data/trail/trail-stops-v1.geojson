@@ -1,0 +1,246 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1307,
+     49.6106
+    ]
+   },
+   "properties": {
+    "stop": 1,
+    "name": "Place Guillaume II (tourist office)",
+    "habitat": "Urban",
+    "animal": "Blackbird",
+    "scientific_name": "Turdus merula",
+    "gbif_species_key": 2490719,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1219,
+     49.611
+    ]
+   },
+   "properties": {
+    "stop": 2,
+    "name": "Municipal Park (Stadpark)",
+    "habitat": "Grassland/park",
+    "animal": "Blue tit",
+    "scientific_name": "Cyanistes caeruleus",
+    "gbif_species_key": 2487879,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.13,
+     49.6157
+    ]
+   },
+   "properties": {
+    "stop": 3,
+    "name": "Parc Pescatore above Pfaffenthal",
+    "habitat": "Forest",
+    "animal": "Robin",
+    "scientific_name": "Erithacus rubecula",
+    "gbif_species_key": 2492462,
+    "spot_is_guess": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.14,
+     49.618
+    ]
+   },
+   "properties": {
+    "stop": 4,
+    "name": "Dräi Eechelen park woods",
+    "habitat": "Forest",
+    "animal": "Red squirrel",
+    "scientific_name": "Sciurus vulgaris",
+    "gbif_species_key": 8211070,
+    "spot_is_guess": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1436,
+     49.613
+    ]
+   },
+   "properties": {
+    "stop": 5,
+    "name": "Alzette in Clausen",
+    "habitat": "River",
+    "animal": "Mallard",
+    "scientific_name": "Anas platyrhynchos",
+    "gbif_species_key": 9761484,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.136,
+     49.6115
+    ]
+   },
+   "properties": {
+    "stop": 6,
+    "name": "Chemin de la Corniche / Bock",
+    "habitat": "Urban",
+    "animal": "Common pipistrelle",
+    "scientific_name": "Pipistrellus pipistrellus",
+    "gbif_species_key": 5218465,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1275,
+     49.608
+    ]
+   },
+   "properties": {
+    "stop": 7,
+    "name": "Pétrusse valley lawns below Pont Adolphe",
+    "habitat": "Grassland",
+    "animal": "Green woodpecker",
+    "scientific_name": "Picus viridis",
+    "gbif_species_key": 2478523,
+    "spot_is_guess": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1357,
+     49.6061
+    ]
+   },
+   "properties": {
+    "stop": 8,
+    "name": "Pétrusse at Chapelle St-Quirin",
+    "habitat": "River",
+    "animal": "Kingfisher",
+    "scientific_name": "Alcedo atthis",
+    "gbif_species_key": 2475532,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1375,
+     49.6106
+    ]
+   },
+   "properties": {
+    "stop": 9,
+    "name": "Rumm / Bisserweg walls, Grund",
+    "habitat": "Urban",
+    "animal": "Common wall lizard",
+    "scientific_name": "Podarcis muralis",
+    "gbif_species_key": 2469188,
+    "spot_is_guess": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1346,
+     49.6096
+    ]
+   },
+   "properties": {
+    "stop": 10,
+    "name": "Naturmusée, Grund (finish)",
+    "habitat": "River",
+    "animal": "Grey heron",
+    "scientific_name": "Ardea cinerea",
+    "gbif_species_key": 9797180,
+    "spot_is_guess": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6.1307,
+      49.6106
+     ],
+     [
+      6.1219,
+      49.611
+     ],
+     [
+      6.13,
+      49.6157
+     ],
+     [
+      6.14,
+      49.618
+     ],
+     [
+      6.1436,
+      49.613
+     ],
+     [
+      6.136,
+      49.6115
+     ],
+     [
+      6.1275,
+      49.608
+     ],
+     [
+      6.1357,
+      49.6061
+     ],
+     [
+      6.1375,
+      49.6106
+     ],
+     [
+      6.1346,
+      49.6096
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Walking order, tourist office to Naturmusée (straight lines, not the real path)"
+   }
+  }
+ ]
+}
