@@ -47,6 +47,7 @@ pipeline/
     mnhnl_checklists.py
     eu_annexes.py
     invasives.py
+    land_cover.py
     names.py
 requirements.txt
 data/sources/<source>/...
@@ -70,6 +71,7 @@ Conventions follow the repo's coding rules: type hints everywhere, a `Source` en
 | `anf_biotopes` | Biotope cadastre (open landscape + forest), public forests, remarkable trees, quiet areas | slugs `cadastre-des-biotopes-du-milieu-ouvert`, `cadastre-des-biotopes-du-milieu-forestier`, `forets-publiques`, `arbres-remarquables`, `environmental-noise-potential-quiet-areas` | raw zips git-ignored; clipped GeoJSON committed | zips ~100 MB | CC0 |
 | `mnhnl_checklists` | LU red lists and the bird-name checklist | GBIF `species/search?datasetKey=<key>&limit=1000`, then `/species/{key}/distributions` for `threatStatus`. Keys: breeding birds `3e1c76e4-34c5-4c63-bb75-0b686ec0de09`, Odonata `3b66b40e-16bc-41e7-a12a-73eeec006720`, Orthoptera `5e59b985-2924-496d-a509-f0e29982dfad`, Amphibia `ee21b5af-548b-4bb3-b715-de602a2f2b8c`, bats `63b44d28-d6d1-4993-be93-8ba1c98476d1`, reptiles `c2022eff-bb19-43d2-addd-10658b3d95fd`, bird names `90c3329b-7e4e-4694-bdea-23402de47459` | one JSON per checklist | small, committed | CC0 |
 | `eu_annexes` | Habitats Directive II/IV, Birds Directive I | ChecklistBank `api.checklistbank.org/dataset/{314298,314304,314945}/nameusage/search?limit=1000&offset=N` | one JSON each | small, committed | CC0 |
+| `land_cover` | Official land cover over the city box; defines Biomes (the 4 placeholder Biomes are dropped) | Pending [#16](https://github.com/AmaurySalles/wild-links/issues/16): likely LIS-L 2024 (INSPIRE land cover, data.public.lu), clipped to the city box | clipped GeoJSON/GPKG | TBD | CC0 (LIS-L) |
 | `invasives` | GRIIS-LU checklist; neobiota.lu lists | GBIF `species/search?datasetKey=a811c07f-206d-46b8-ad59-93af4e2ce7c0`. neobiota.lu has no API: save the HTML of `/ias-lists/black-list/`, `/watch-list/`, `/alert-list/` as they are. | JSON + HTML | small, committed | GRIIS CC BY; neobiota: assumed reusable, credit MNHNL |
 | `names` | FR/EN names, Wikipedia titles, iNat/IUCN IDs per species | Wikidata Action API `wbsearchentities` / `haswbstatement:P846=<gbifKey>`, then `wbgetentities`. Avoid SPARQL (1 request a minute today). Run for chosen species only. | `names/<gbifKey>.json` | small, committed | CC0 |
 
@@ -111,4 +113,5 @@ Steps 2–5 are independent and can run in parallel across people.
 ## Open questions
 
 - ~~neobiota.lu content licence~~ — assumed reusable (MNHNL runs it); credit neobiota.lu / MNHNL as source.
-- Do we clip GBIF to the city box only, or also take a national sample for "found in this biome" comparisons? Decide in the Biome evidence sheet ticket.
+- ~~GBIF city box only, or also a national sample?~~ — **city box only** (decided).
+- `land_cover` source: dataset, city-extent request and class→Biome mapping pending [Land cover classes as Biomes for Luxembourg City](https://github.com/AmaurySalles/wild-links/issues/16).
