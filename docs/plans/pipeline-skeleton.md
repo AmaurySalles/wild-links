@@ -9,7 +9,7 @@ This is a plan for the team to build. It defines the **fetch** layer: one script
 ```mermaid
 flowchart LR
   F["fetch (this plan)<br/>raw snapshots"] --> E["Biome evidence sheet"]
-  E --> P["Choose ~5 animals per Stop<br/>(by hand)"]
+  E --> P["Choose ~5 animals per Habitat<br/>(by hand)"]
   F --> G
   P --> G["Card generator"]
   Q["Quiz design"] --> G
@@ -34,7 +34,7 @@ flowchart LR
 pipeline/
   __init__.py
   __main__.py        # CLI: python -m pipeline fetch [--source gbif --source age_bio ...]
-  config.py          # paths, city box, years, stops file, User-Agent
+  config.py          # paths, city box, years, habitats file, User-Agent
   http.py            # session with retries + backoff on 429/5xx, per-host rate limits
   snapshot.py        # write files + manifest.json (sha256, rows, fetched_at, url, licence)
   errors.py          # SourceFetchError(source, url, status), SnapshotError
@@ -57,7 +57,7 @@ Conventions follow the repo's coding rules: type hints everywhere, a `Source` en
 **Shared config:**
 - City box: lat 49.57–49.65, lon 6.07–6.19, the same as `docs/trail/trail-plan.md`.
 - Years: 2015–2026.
-- Stops: `data/trail/trail-stops-v1.geojson`.
+- Habitats: `data/trail/trail-stops-v1.geojson`.
 
 ## Sources
 
@@ -70,10 +70,10 @@ Conventions follow the repo's coding rules: type hints everywhere, a `Source` en
 | `anf_biotopes` | Biotope cadastre (open landscape + forest), public forests, remarkable trees, quiet areas | slugs `cadastre-des-biotopes-du-milieu-ouvert`, `cadastre-des-biotopes-du-milieu-forestier`, `forets-publiques`, `arbres-remarquables`, `environmental-noise-potential-quiet-areas` | raw zips git-ignored; clipped GeoJSON committed | zips ~100 MB | CC0 |
 | `mnhnl_checklists` | LU red lists and the bird-name checklist | GBIF `species/search?datasetKey=<key>&limit=1000`, then `/species/{key}/distributions` for `threatStatus`. Keys: breeding birds `3e1c76e4-34c5-4c63-bb75-0b686ec0de09`, Odonata `3b66b40e-16bc-41e7-a12a-73eeec006720`, Orthoptera `5e59b985-2924-496d-a509-f0e29982dfad`, Amphibia `ee21b5af-548b-4bb3-b715-de602a2f2b8c`, bats `63b44d28-d6d1-4993-be93-8ba1c98476d1`, reptiles `c2022eff-bb19-43d2-addd-10658b3d95fd`, bird names `90c3329b-7e4e-4694-bdea-23402de47459` | one JSON per checklist | small, committed | CC0 |
 | `eu_annexes` | Habitats Directive II/IV, Birds Directive I | ChecklistBank `api.checklistbank.org/dataset/{314298,314304,314945}/nameusage/search?limit=1000&offset=N` | one JSON each | small, committed | CC0 |
-| `invasives` | GRIIS-LU checklist; neobiota.lu lists | GBIF `species/search?datasetKey=a811c07f-206d-46b8-ad59-93af4e2ce7c0`. neobiota.lu has no API: save the HTML of `/ias-lists/black-list/`, `/watch-list/`, `/alert-list/` as they are. | JSON + HTML | small, committed | GRIIS CC BY; neobiota: ask MNHNL |
+| `invasives` | GRIIS-LU checklist; neobiota.lu lists | GBIF `species/search?datasetKey=a811c07f-206d-46b8-ad59-93af4e2ce7c0`. neobiota.lu has no API: save the HTML of `/ias-lists/black-list/`, `/watch-list/`, `/alert-list/` as they are. | JSON + HTML | small, committed | GRIIS CC BY; neobiota: assumed reusable, credit MNHNL |
 | `names` | FR/EN names, Wikipedia titles, iNat/IUCN IDs per species | Wikidata Action API `wbsearchentities` / `haswbstatement:P846=<gbifKey>`, then `wbgetentities`. Avoid SPARQL (1 request a minute today). Run for chosen species only. | `names/<gbifKey>.json` | small, committed | CC0 |
 
-Sources that run **for chosen species only** (iNaturalist photos and histograms, `names`) take a species list. Until the animals are picked, they run on the 10 trail-plan animals.
+Sources that run **for chosen species only** (iNaturalist photos and histograms, `names`) take a species list. Until the animals are picked, they run on the 10 trail-plan animals (one per Habitat).
 
 ## Manifest (per source)
 
@@ -93,7 +93,7 @@ The card generator reads licences and URLs from the manifests to build the top-l
 ## Build order and rough estimates
 
 1. `config`, `http`, `snapshot`, `errors`, CLI: 45 min
-2. `age_bio` + `age_layers` (needed for river Stops and the demo stop 10): 60 min
+2. `age_bio` + `age_layers` (needed for river Habitats and the demo Habitat 10): 60 min
 3. `gbif_occurrences` (unblocks the Biome evidence sheet): 45 min
 4. `mnhnl_checklists` + `eu_annexes` (sensitivity flags): 45 min
 5. `anf_biotopes`: 30 min
@@ -110,5 +110,5 @@ Steps 2–5 are independent and can run in parallel across people.
 
 ## Open questions
 
-- neobiota.lu content licence: ask MNHNL whether its lists can be reused.
+- ~~neobiota.lu content licence~~ — assumed reusable (MNHNL runs it); credit neobiota.lu / MNHNL as source.
 - Do we clip GBIF to the city box only, or also take a national sample for "found in this biome" comparisons? Decide in the Biome evidence sheet ticket.
