@@ -1,0 +1,21 @@
+{
+"type": "FeatureCollection",
+"name": "arbres-remarquables",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "nr_id": 90, "essence": "Fagus sylvatica", "x": 78440, "y": 71615, "interet": "morphologique / dendrologique", "section": "A de Hesperange", "commune": "Hesperange" }, "geometry": { "type": "Point", "coordinates": [ 6.1465513758, 49.579193061399998 ] } },
+{ "type": "Feature", "properties": { "nr_id": 132, "essence": "Juglans regia", "x": 76630, "y": 74685, "interet": "paysager/dendrologique/historique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1214979706, 49.606788333 ] } },
+{ "type": "Feature", "properties": { "nr_id": 128, "essence": "Fagus sylvatica", "x": 77082, "y": 74945, "interet": "paysager / dendrologique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1277496003, 49.609128294199998 ] } },
+{ "type": "Feature", "properties": { "nr_id": 127, "essence": "Acer pseudoplatanus", "x": 77604, "y": 75247, "interet": "paysager / dendrologique", "section": "LB de Pfaffenthal", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1349701374, 49.611845812699997 ] } },
+{ "type": "Feature", "properties": { "nr_id": 134, "essence": "Aesculus hippocastanum", "x": 77355, "y": 75374, "interet": "paysager / dendrologique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1315239786, 49.612986658200001 ] } },
+{ "type": "Feature", "properties": { "nr_id": 130, "essence": "Sequoiadendron giganteum", "x": 76847, "y": 75475, "interet": "paysager / dendrologique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.124494005, 49.613892368 ] } },
+{ "type": "Feature", "properties": { "nr_id": 131, "essence": "Sequoiadendron giganteum", "x": 76858, "y": 75491, "interet": "paysager / dendrologique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1246460892, 49.61403628 ] } },
+{ "type": "Feature", "properties": { "nr_id": 135, "essence": "Aesculus hippocastanum", "x": 77105, "y": 75582, "interet": "paysager", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1280632384, 49.614855666499999 ] } },
+{ "type": "Feature", "properties": { "nr_id": 129, "essence": "Fagus sylvatica", "x": 77159, "y": 75647, "interet": "paysager", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1288100041, 49.615440331199999 ] } },
+{ "type": "Feature", "properties": { "nr_id": 124, "essence": "Gingko biloba", "x": 77286, "y": 76970, "interet": "dendrologique / historique", "section": "EE d'Eich", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1305584653, 49.627335969 ] } },
+{ "type": "Feature", "properties": { "nr_id": 136, "essence": "Quercus robur", "x": 75399, "y": 77835, "interet": "morphologique", "section": "RA de Rollingergrund", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1044304481, 49.635101936300003 ] } },
+{ "type": "Feature", "properties": { "nr_id": 123, "essence": "Fagus sylvatica", "x": 73916, "y": 71001, "interet": "historique / commémoratif", "section": "A de Leudelange", "commune": "Leudelange" }, "geometry": { "type": "Point", "coordinates": [ 6.0840055823, 49.573644488699998 ] } },
+{ "type": "Feature", "properties": { "nr_id": 126, "essence": "Acer pseudoplatanus", "x": 76678, "y": 74517, "interet": "paysager / biologique", "section": "HoA de Hollerich", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1221634527, 49.605278104699998 ] } },
+{ "type": "Feature", "properties": { "nr_id": 133, "essence": "Aesculus hippocastanum", "x": 76620, "y": 74672, "interet": "paysager/dendrologique/historique", "section": "LF de la Ville Haute", "commune": "Luxembourg" }, "geometry": { "type": "Point", "coordinates": [ 6.1213597281, 49.606671395299998 ] } }
+]
+}

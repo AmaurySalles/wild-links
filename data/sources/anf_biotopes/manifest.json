@@ -1,0 +1,77 @@
+{
+ "source": "anf_biotopes",
+ "fetched_at": "2026-12-03T21:52:34+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "arbres-remarquables.geojson",
+   "url": "https://download.data.public.lu/resources/arbres-remarquables/20261112-020157/ornf.geoportail.arbres-remarquables.geojson",
+   "sha256": "72cb392a0be24d7308fb455d355b1fd62fa18891a391973a949330f996914c2d",
+   "bytes": 4248,
+   "rows": 14
+  },
+  {
+   "path": "cadastre-des-biotopes-du-milieu-forestier--WBK_F.geojson",
+   "url": "https://download.data.public.lu/resources/cadastre-des-biotopes-du-milieu-forestier/20261127-102941/wbk-situation-2025.zip",
+   "sha256": "ecb58c8f445889bedd754c1333205810e040207333b4d69f36ebe7867348363c",
+   "bytes": 3772275,
+   "rows": 1130
+  },
+  {
+   "path": "cadastre-des-biotopes-du-milieu-forestier--WBK_P.geojson",
+   "url": "https://download.data.public.lu/resources/cadastre-des-biotopes-du-milieu-forestier/20261127-102941/wbk-situation-2025.zip",
+   "sha256": "6e78ce098c3cfdff3ada9c1c8093e291b3d174ccffd3bbc9ff802e8747bfcca6",
+   "bytes": 9562,
+   "rows": 12
+  },
+  {
+   "path": "cadastre-des-biotopes-du-milieu-ouvert--OBK_F.geojson",
+   "url": "https://download.data.public.lu/resources/cadastre-des-biotopes-du-milieu-ouvert/20261126-161444/obk-situation-2025.zip",
+   "sha256": "d290a6beb57bda66a88038f35fd06ec1f6d9199c03aba67dfcd1a26a54b1d91f",
+   "bytes": 145456,
+   "rows": 105
+  },
+  {
+   "path": "cadastre-des-biotopes-du-milieu-ouvert--OBK_P.geojson",
+   "url": "https://download.data.public.lu/resources/cadastre-des-biotopes-du-milieu-ouvert/20261126-161444/obk-situation-2025.zip",
+   "sha256": "5de318abb234074f5786a1496e66aa42f43b9f9bbe91f6e35ee85d906758cdf2",
+   "bytes": 3364,
+   "rows": 6
+  },
+  {
+   "path": "cadastre-des-biotopes-du-milieu-ouvert--OBK_S.geojson",
+   "url": "https://download.data.public.lu/resources/cadastre-des-biotopes-du-milieu-ouvert/20261126-161444/obk-situation-2025.zip",
+   "sha256": "9c8aef72507fcfc335811a407b15fdf49114b532280bdd251e7ff370c2bc559d",
+   "bytes": 4804,
+   "rows": 3
+  },
+  {
+   "path": "environmental-noise-potential-quiet-areas--Oasis_urbaines_calmes_potentielles.geojson",
+   "url": "https://download.data.public.lu/resources/environmental-noise-potential-quiet-areas/20250625-153247/potential-quiet-areas-2021.zip",
+   "sha256": "0665a490423e42111ae9ca322fd46c91673aa8a7f235c813e8b0f9cde1d37d8b",
+   "bytes": 247548,
+   "rows": 12
+  },
+  {
+   "path": "environmental-noise-potential-quiet-areas--Zones_calmes_rurales_potentielles.geojson",
+   "url": "https://download.data.public.lu/resources/environmental-noise-potential-quiet-areas/20250625-153247/potential-quiet-areas-2021.zip",
+   "sha256": "ca26aa9a2535180ee58ba395042ec9a3000d8da1de2158f3f84303f0379313c4",
+   "bytes": 224,
+   "rows": 0
+  },
+  {
+   "path": "environmental-noise-potential-quiet-areas--Zones_calmes_urbaines_potentielles.geojson",
+   "url": "https://download.data.public.lu/resources/environmental-noise-potential-quiet-areas/20250625-153247/potential-quiet-areas-2021.zip",
+   "sha256": "21175ad3315fa92179cb0c63f2c97c62fe91354b45af5a231f32e4dada412e91",
+   "bytes": 99510,
+   "rows": 7
+  },
+  {
+   "path": "forets-publiques.geojson",
+   "url": "https://download.data.public.lu/resources/forets-publiques/20261126-020210/foret-publique.geojson",
+   "sha256": "a5666e7f776a3c65cdc20e2549cfe77bfbf72da29bd8658fecbd2912aa089957",
+   "bytes": 847702,
+   "rows": 18
+  }
+ ]
+}
