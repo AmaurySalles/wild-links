@@ -17,3 +17,16 @@ Stakeholders: Administration de la gestion de l'eau (AGE), Musée national d'his
 
 ## Data sources
 GBIF · iNaturalist · mdata.mnhn.lu · ipt.mnhn.lu · ChecklistBank · neobiota.lu · Geoportail / data.public.lu · Sketchfab
+
+## Pipeline (fetch snapshots)
+
+Plan: [`docs/plans/pipeline-skeleton.md`](docs/plans/pipeline-skeleton.md). Glossary: [`CONTEXT.md`](CONTEXT.md).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pipeline list                          # available sources
+.venv/bin/python -m pipeline fetch                         # all sources
+.venv/bin/python -m pipeline fetch --source gbif_occurrences --source age_bio
+```
+
+Each source writes raw snapshots to `data/sources/<source>/` plus a `manifest.json` (URL, fetched_at, licence, sha256, rows). Files over 5 MB are listed in that folder's `.gitignore`; big downloads are cached in `data/sources/_cache/` (git-ignored). `land_cover` pages ~1 GB from the LIS-L 2024 WFS on first run (resumable).

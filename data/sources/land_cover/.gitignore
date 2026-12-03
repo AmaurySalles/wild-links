@@ -1,0 +1,2 @@
+# > 5 MB, re-fetch with: python -m pipeline fetch --source land_cover
+land_cover_city_2024.gpkg

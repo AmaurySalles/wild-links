@@ -1,0 +1,19 @@
+{
+ "gbif_key": 2492462,
+ "scientific_name": "Erithacus rubecula",
+ "wikidata": "Q25334",
+ "labels": {
+  "fr": "rouge-gorge familier",
+  "de": "Erithacus rubecula",
+  "en": "European robin",
+  "lb": "Routbrëschtchen"
+ },
+ "wikipedia": {
+  "dewiki": "Rotkehlchen",
+  "enwiki": "European robin",
+  "frwiki": "Rouge-gorge familier"
+ },
+ "inaturalist_taxon_id": "13094",
+ "iucn_taxon_id": "22709675",
+ "iucn_status_item": "Q211005"
+}

@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/fetch.log
 .claude/
+data/sources/_cache/

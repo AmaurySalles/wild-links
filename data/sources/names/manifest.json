@@ -1,0 +1,77 @@
+{
+ "source": "names",
+ "fetched_at": "2026-12-03T20:34:07+00:00",
+ "licence": "CC0-1.0 (Wikidata)",
+ "files": [
+  {
+   "path": "2469188.json",
+   "url": "https://www.wikidata.org/wiki/Q186615",
+   "sha256": "848a40970d243fcb09b319d4d61c1a3cf0f6cb7979fbc283706b0b091ea976e2",
+   "bytes": 400,
+   "rows": null
+  },
+  {
+   "path": "2475532.json",
+   "url": "https://www.wikidata.org/wiki/Q79915",
+   "sha256": "9436507b3f6119cbe667a97c31425dc1abc4314ebf0cb503afa17d1ec71565da",
+   "bytes": 440,
+   "rows": null
+  },
+  {
+   "path": "2478523.json",
+   "url": "https://www.wikidata.org/wiki/Q166171",
+   "sha256": "d5e9f1fadb46a16e7a49a3d823a7f02211b4407c115ecafd4f4d15a7fefc50eb",
+   "bytes": 416,
+   "rows": null
+  },
+  {
+   "path": "2487879.json",
+   "url": "https://www.wikidata.org/wiki/Q25404",
+   "sha256": "7c4f4885362093f64a24df284ecd4021823b153af00128f3fb66ec12ed2a18bd",
+   "bytes": 439,
+   "rows": null
+  },
+  {
+   "path": "2490719.json",
+   "url": "https://www.wikidata.org/wiki/Q25234",
+   "sha256": "fc3018e56e1db0da7c09b405c53352e1d4e92f1ac8df3c696f3382b32c106a3d",
+   "bytes": 409,
+   "rows": null
+  },
+  {
+   "path": "2492462.json",
+   "url": "https://www.wikidata.org/wiki/Q25334",
+   "sha256": "106f181efafb6469dd6f7fe4b0ea48572c9fd265c8581f6cab76b95cbf622678",
+   "bytes": 429,
+   "rows": null
+  },
+  {
+   "path": "5218465.json",
+   "url": "https://www.wikidata.org/wiki/Q176901",
+   "sha256": "e8ac02106e8ed9dbb9801136b4774f41463da92ff72aa68c42a8505bb5e14487",
+   "bytes": 456,
+   "rows": null
+  },
+  {
+   "path": "8211070.json",
+   "url": "https://www.wikidata.org/wiki/Q4388",
+   "sha256": "1d3a0ad013af2fff3bbc7134d47ad546539cae7d4b2cfc912063252e6d4195c9",
+   "bytes": 434,
+   "rows": null
+  },
+  {
+   "path": "9761484.json",
+   "url": "https://www.wikidata.org/wiki/Q25348",
+   "sha256": "2bd05e5d4babc477de45e3cced2ae97cad8ebb18b2e30c05725d7ef19189dac6",
+   "bytes": 384,
+   "rows": null
+  },
+  {
+   "path": "9797180.json",
+   "url": "https://www.wikidata.org/wiki/Q25273",
+   "sha256": "37a1651b976dac4de4449f58eb4047afa003599973423b474c7c380ae1e321e3",
+   "bytes": 411,
+   "rows": null
+  }
+ ]
+}

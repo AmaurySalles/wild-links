@@ -1,0 +1,20 @@
+{
+ "gbif_key": 2490719,
+ "scientific_name": "Turdus merula",
+ "wikidata": "Q25234",
+ "labels": {
+  "lb": "Märel",
+  "fr": "Merle noir",
+  "de": "Amsel",
+  "en": "Common Blackbird"
+ },
+ "wikipedia": {
+  "dewiki": "Amsel",
+  "enwiki": "Common blackbird",
+  "frwiki": "Merle noir",
+  "lbwiki": "Märel (Vull)"
+ },
+ "inaturalist_taxon_id": "12716",
+ "iucn_taxon_id": "103888106",
+ "iucn_status_item": "Q211005"
+}

@@ -1,0 +1,35 @@
+{
+ "source": "age_bio",
+ "fetched_at": "2026-12-03T20:33:55+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "lu-sw-bio-fish.csv",
+   "url": "https://download.data.public.lu/resources/raw-data-of-biological-quality-elements-in-luxembourg-rivers-and-streams/20261029-130139/lu-sw-bio-fish.csv",
+   "sha256": "8e4d30382670fcccc16deefe0600534b9a7a5137d6bdbd9af87abea6857cdf68",
+   "bytes": 445462,
+   "rows": 2722
+  },
+  {
+   "path": "lu-sw-bio-mp.csv",
+   "url": "https://download.data.public.lu/resources/raw-data-of-biological-quality-elements-in-luxembourg-rivers-and-streams/20261029-130234/lu-sw-bio-mp.csv",
+   "sha256": "159b7d11293510b14f48486a6cfe63ee8f49afb7c311d1096646b9ef02848409",
+   "bytes": 804008,
+   "rows": 4559
+  },
+  {
+   "path": "lu-sw-bio-mzb.csv",
+   "url": "https://download.data.public.lu/resources/raw-data-of-biological-quality-elements-in-luxembourg-rivers-and-streams/20261029-130358/lu-sw-bio-mzb.csv",
+   "sha256": "77ff440c8bc17138fbb111d6f3372e3f06bdcd8fac71c109178b03c6a9fe070f",
+   "bytes": 4915914,
+   "rows": 23248
+  },
+  {
+   "path": "lu-sw-bio-pb.csv",
+   "url": "https://download.data.public.lu/resources/raw-data-of-biological-quality-elements-in-luxembourg-rivers-and-streams/20261029-130415/lu-sw-bio-pb.csv",
+   "sha256": "c52e56fea8bb9a529fee48fc4824efdb809b73709629bae20fc823cc79e01c0e",
+   "bytes": 3702203,
+   "rows": 18334
+  }
+ ]
+}

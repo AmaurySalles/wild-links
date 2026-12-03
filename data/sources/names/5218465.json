@@ -1,0 +1,19 @@
+{
+ "gbif_key": 5218465,
+ "scientific_name": "Pipistrellus pipistrellus",
+ "wikidata": "Q176901",
+ "labels": {
+  "de": "Zwergfledermaus",
+  "en": "common pipistrelle",
+  "fr": "Pipistrellus pipistrellus",
+  "lb": "Zwergfliedermaus"
+ },
+ "wikipedia": {
+  "dewiki": "Zwergfledermaus",
+  "enwiki": "Common pipistrelle",
+  "frwiki": "Pipistrellus pipistrellus"
+ },
+ "inaturalist_taxon_id": "40364",
+ "iucn_taxon_id": "85333513",
+ "iucn_status_item": "Q211005"
+}

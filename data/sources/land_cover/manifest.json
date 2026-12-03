@@ -1,0 +1,28 @@
+{
+ "source": "land_cover",
+ "fetched_at": "2026-12-03T21:36:09+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "class_areas.json",
+   "url": "https://download.data.public.lu/resources/lis-l-land-cover-2018-2021-2024/20261117-092119/landcover-vector-2018-2021-2024-gdb.zip",
+   "sha256": "0bc84a118818c6dbf50a4ff82f16a6808d1701e7d2f2543c2380d73d2f631803",
+   "bytes": 474,
+   "rows": 8
+  },
+  {
+   "path": "habitats_land_cover.json",
+   "url": "https://download.data.public.lu/resources/lis-l-land-cover-2018-2021-2024/20261117-092119/landcover-vector-2018-2021-2024-gdb.zip",
+   "sha256": "ca204f9ce6d5c2f13bed332d61c369719ee5d4280b9260a98cd8e5bf21375652",
+   "bytes": 2190,
+   "rows": 10
+  },
+  {
+   "path": "land_cover_city_2024.gpkg",
+   "url": "https://download.data.public.lu/resources/lis-l-land-cover-2018-2021-2024/20261117-092119/landcover-vector-2018-2021-2024-gdb.zip",
+   "sha256": "f19ccca034ba8f35ab6aefc7c6b61b016cb5d91c540583eb2584ad52471d629d",
+   "bytes": 829476864,
+   "rows": 202021
+  }
+ ]
+}

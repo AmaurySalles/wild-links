@@ -1,0 +1,20 @@
+{
+ "gbif_key": 2487879,
+ "scientific_name": "Cyanistes caeruleus",
+ "wikidata": "Q25404",
+ "labels": {
+  "lb": "Blomees",
+  "fr": "Mésange bleue",
+  "de": "Cyanistes caeruleus",
+  "en": "Eurasian blue tit"
+ },
+ "wikipedia": {
+  "dewiki": "Blaumeise",
+  "enwiki": "Eurasian blue tit",
+  "frwiki": "Mésange bleue",
+  "lbwiki": "Blomees"
+ },
+ "inaturalist_taxon_id": "144849",
+ "iucn_taxon_id": "103761667",
+ "iucn_status_item": "Q211005"
+}

@@ -1,0 +1,28 @@
+{
+ "source": "eu_annexes",
+ "fetched_at": "2026-12-03T20:33:56+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "birds_directive_annex_i.json",
+   "url": "https://www.checklistbank.org/dataset/314945",
+   "sha256": "7d50029556962ceb35612876caf141d1cb0155e294796b9013a6ac1a46355039",
+   "bytes": 355069,
+   "rows": 274
+  },
+  {
+   "path": "habitats_directive_annex_ii.json",
+   "url": "https://www.checklistbank.org/dataset/314298",
+   "sha256": "b0170164a1d2f79550d0c7dfd7771d71cbabcde209b2f86a1d703616255ff8aa",
+   "bytes": 1576733,
+   "rows": 1072
+  },
+  {
+   "path": "habitats_directive_annex_iv.json",
+   "url": "https://www.checklistbank.org/dataset/314304",
+   "sha256": "48ad6983e370bac1a2b0c3c8dbb1d6cb5edfd8673fb68f2dd7fc773b1ee7454f",
+   "bytes": 1668363,
+   "rows": 1127
+  }
+ ]
+}

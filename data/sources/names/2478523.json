@@ -1,0 +1,19 @@
+{
+ "gbif_key": 2478523,
+ "scientific_name": "Picus viridis",
+ "wikidata": "Q166171",
+ "labels": {
+  "fr": "Pic vert",
+  "de": "Grünspecht",
+  "en": "European Green Woodpecker",
+  "lb": "Grénge Spiecht"
+ },
+ "wikipedia": {
+  "dewiki": "Grünspecht",
+  "enwiki": "Eurasian green woodpecker",
+  "frwiki": "Pic vert"
+ },
+ "inaturalist_taxon_id": "144243",
+ "iucn_taxon_id": "22725022",
+ "iucn_status_item": "Q211005"
+}

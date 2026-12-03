@@ -1,0 +1,35 @@
+{
+ "source": "invasives",
+ "fetched_at": "2026-12-03T20:33:57+00:00",
+ "licence": "GRIIS: CC-BY-4.0; neobiota.lu: assumed reusable, credit MNHNL",
+ "files": [
+  {
+   "path": "griis_lu.json",
+   "url": "https://www.gbif.org/dataset/a811c07f-206d-46b8-ad59-93af4e2ce7c0",
+   "sha256": "30830e48a67e6fe2c21ef5fca625c3b9be28f965dea3f330fdea8b893587fe29",
+   "bytes": 246038,
+   "rows": 259
+  },
+  {
+   "path": "neobiota_alert-list.html",
+   "url": "https://neobiota.lu/ias-lists/alert-list/",
+   "sha256": "2d71f5d61cfccba424132cb370c1d973a1dbe1f022e6ab4a43f8113c70ae1f6c",
+   "bytes": 42825,
+   "rows": null
+  },
+  {
+   "path": "neobiota_black-list.html",
+   "url": "https://neobiota.lu/ias-lists/black-list/",
+   "sha256": "9531a5214bddb9dc9ae63fc774b737c20455f7801eae2cefc85646c822c792ba",
+   "bytes": 45545,
+   "rows": null
+  },
+  {
+   "path": "neobiota_watch-list.html",
+   "url": "https://neobiota.lu/ias-lists/watch-list/",
+   "sha256": "1270387e6804991bfb6dec920332008cecb2273452f2e1a11950e3ff31ba28af",
+   "bytes": 46275,
+   "rows": null
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "gbif_key": 9797180,
+ "scientific_name": "Ardea cinerea",
+ "wikidata": "Q25273",
+ "labels": {
+  "fr": "héron cendré",
+  "de": "Graureiher",
+  "en": "Grey Heron",
+  "lb": "Groreeër"
+ },
+ "wikipedia": {
+  "dewiki": "Graureiher",
+  "enwiki": "Grey heron",
+  "frwiki": "Héron cendré",
+  "lbwiki": "Groräer"
+ },
+ "inaturalist_taxon_id": "4954",
+ "iucn_taxon_id": "22696993",
+ "iucn_status_item": "Q211005"
+}

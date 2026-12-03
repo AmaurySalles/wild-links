@@ -1,0 +1,18 @@
+{
+ "gbif_key": 2469188,
+ "scientific_name": "Podarcis muralis",
+ "wikidata": "Q186615",
+ "labels": {
+  "de": "Mauereidechse",
+  "en": "Podarcis muralis",
+  "fr": "Lézard des murailles"
+ },
+ "wikipedia": {
+  "dewiki": "Mauereidechse",
+  "enwiki": "Podarcis muralis",
+  "frwiki": "Lézard des murailles"
+ },
+ "inaturalist_taxon_id": "55990",
+ "iucn_taxon_id": "61550",
+ "iucn_status_item": "Q211005"
+}
