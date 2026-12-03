@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .env
 data/fetch.log
+
+# Land-cover downloads (large; see docs/research/land-cover-biomes.md)
+data/sources/landcover/
