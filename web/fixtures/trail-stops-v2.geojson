@@ -658,7 +658,67 @@
       "answer": 1,
       "source": "gbif"
      }
-    ]
+    ],
+    "story": {
+     "tagline": "The river’s flying jewel lives right here, under the bridges of Grund.",
+     "tags": [
+      "Town & stone",
+      "River & banks"
+     ],
+     "hero_image": "img/stations/8/hero.png",
+     "card_image": "img/stations/8/card.png",
+     "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464504545/large.jpg",
+      "credit": "(c) fredur, some rights reserved (CC BY-NC)",
+      "licence": "cc-by-nc",
+      "observation_id": 258840917,
+      "source": "inaturalist"
+     },
+     "sightings": {
+      "eyebrow": "Kingfisher sightings · Luxembourg",
+      "title": "You’re on the right spot!",
+      "text": "158 kingfisher sightings have been logged around Luxembourg. Spot the big dip from February to July? Keep it in mind for the quiz…",
+      "highlight": {
+       "from": 2,
+       "to": 7,
+       "label": "Feb – Jul"
+      }
+     },
+     "stat": {
+      "value": "40 km/h",
+      "text": "That’s how fast a kingfisher plunges into the water to catch a fish.",
+      "image": "img/stations/8/diving.png"
+     },
+     "comparisons": [
+      {
+       "eyebrow": "How fast is it?",
+       "title": "That’s as fast as a car driving through town",
+       "text": "To protect its eyes, it slides a see-through eyelid over them, like swimming goggles, and grabs the fish with its beak.",
+       "image": "img/stations/8/town.png"
+      },
+      {
+       "eyebrow": "How fast is it?",
+       "title": "…and almost as fast as Usain Bolt at full sprint!",
+       "image": "img/stations/8/runner.png"
+      }
+     ],
+     "quiz_intro": {
+      "title": "Think you know the kingfisher?",
+      "text": "Answer one question right and its card joins your deck."
+     },
+     "question": {
+      "title": "Where did all the kingfishers go?",
+      "text": "Between February and July, kingfishers are spotted far less often along the river. What do you think they’re busy doing?",
+      "options": [
+       "Flying to Africa for the summer",
+       "Digging a tunnel in the riverbank and raising their chicks",
+       "Sleeping in the mud until autumn"
+      ]
+     },
+     "correct": {
+      "text": "While you weren’t looking, they were busy underground. Each pair digs a tunnel up to a metre long into the riverbank and hides there to raise its chicks."
+     }
+    }
    }
   },
   {

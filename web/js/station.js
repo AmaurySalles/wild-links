@@ -1,235 +1,323 @@
 import { esc, loadTrail, loadWallet } from "./trail.js";
-import { markCollected, renderProgress } from "./progress.js";
+import { collected, markCollected } from "./progress.js";
 
 const root = document.getElementById("station");
-const progressEl = document.getElementById("progress");
+const header = document.getElementById("site-header");
 const id = Number(new URLSearchParams(location.search).get("id"));
 
 const [{ habitats, sources }, wallet] = await Promise.all([loadTrail(), loadWallet()]);
 const h = habitats.find((x) => x.habitat_id === id);
-renderProgress(progressEl, habitats.length);
+const story = h?.story ?? {};
+const animal = h?.animals[0];
+const name = h?.collectible_card.names.en;
+
+const ARROW_RIGHT = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ARROW_DOWN = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 if (!h) {
-  root.innerHTML = `<p>Unknown station.</p><a class="btn" href="index.html">Back to the map</a>`;
-} else {
-  document.title = `NaturTrail: ${h.name}`;
   root.innerHTML = `
-    <section class="step" id="step-story">
-      ${heading("")}
-      ${habitatCard(h.habitat_card)}
-      ${animals(h.animals)}
-      ${seasonality(h.seasonality)}
-      ${(h.charts ?? []).map(chart).join("")}
-      ${credits(h, sources)}
-      <a class="btn" href="#quiz">Take quiz</a>
-      <a class="btn ghost" href="index.html">Back to the map</a>
-    </section>
-    <section class="step" id="step-quiz" hidden>
-      ${heading(" · Quiz")}
-      <form class="panel" id="quiz">
-        <p class="muted small">${quizIntro(h.quiz.length)} to earn this station's card.</p>
-      </form>
-      <a class="btn ghost" href="#">Back to the story</a>
+    <section class="screen" data-tone="ink">
+      <h2 class="title">Unknown station.</h2>
+      <a class="cta" href="index.html">Back to the map <span class="cta-icon">${ARROW_RIGHT}</span></a>
     </section>`;
-  renderQuiz(document.getElementById("quiz"), h.quiz);
+} else {
+  document.title = `NaturTrail: ${name}`;
+  const storyScreens = [
+    hero(),
+    profile(),
+    sightings(),
+    stat(),
+    ...(story.comparisons ?? []).map(comparison),
+    quizIntro(),
+  ].filter(Boolean);
+  root.innerHTML = `
+    <div class="step" id="step-story">
+      ${storyScreens
+        .map((html, i) => html.replace("<section", `<section id="s${i + 1}"`))
+        .map((html, i, all) => html.replace("<!--scroll-->", i < all.length - 1 ? scrollLink(i + 2) : ""))
+        .join("")}
+      ${credits()}
+    </div>
+    <div class="step" id="step-quiz" hidden>${question()}</div>
+    <div class="step" id="step-got-it" hidden>${gotIt()}</div>
+    <div class="step" id="step-card" hidden>${cardOverview()}</div>`;
+  wireQuiz(document.getElementById("quiz"));
+  document.querySelector("[data-wallet]")?.addEventListener("click", addToWallet);
   // Steps live in the URL hash so the phone's back button moves between them.
   showStep();
   addEventListener("hashchange", showStep);
 }
 
 function showStep() {
-  const quiz = location.hash === "#quiz";
-  document.getElementById("step-story").hidden = quiz;
-  document.getElementById("step-quiz").hidden = !quiz;
-  scrollTo(0, 0);
+  const wanted = location.hash.slice(1);
+  const earned = collected().has(h.habitat_id);
+  const step = wanted === "quiz" || (earned && (wanted === "got-it" || wanted === "card")) ? wanted : "story";
+  for (const el of root.querySelectorAll(".step")) el.hidden = el.id !== `step-${step}`;
+  if (step !== "story" || !wanted.startsWith("s")) scrollTo(0, 0);
+  updateTone();
 }
 
-function heading(suffix) {
+// The fixed header takes the colours of whichever screen is under it.
+function updateTone() {
+  const under = document
+    .elementsFromPoint(innerWidth / 2, header.offsetHeight / 2)
+    .map((el) => el.closest("main [data-tone]"))
+    .find(Boolean);
+  if (under) header.dataset.tone = under.dataset.tone;
+}
+addEventListener("scroll", updateTone, { passive: true });
+
+function scrollLink(next) {
+  return `<a class="scroll" href="#s${next}">Scroll <span class="scroll-icon">${ARROW_DOWN}</span></a>`;
+}
+
+function hero() {
+  const status = animal.status?.[0];
   return `
-    <section>
-      <p class="eyebrow">Station ${h.habitat_id} of ${habitats.length} · ${esc(h.biome)}${suffix}</p>
-      <h1>${esc(h.name)}</h1>
-      ${statusBadges(h.animals)}
+    <section class="screen hero" data-tone="cream">
+      <div class="hero-art">
+        ${story.hero_image ? `<img src="${esc(story.hero_image)}" alt="">` : ""}
+        ${status ? badge(status.level.replace("-", " ")) : ""}
+      </div>
+      <h1 class="display">${esc(name)}</h1>
+      ${text(story.tagline, "lead")}
+      <!--scroll-->
     </section>`;
 }
 
-function statusBadges(list) {
-  const items = list.flatMap((a) =>
-    (a.status ?? []).map(
-      (s) => `<li class="status ${esc(s.level)}">${esc(a.names.en)}: ${esc(s.label)}</li>`,
-    ),
-  );
-  return items.length ? `<ul class="statuses">${items.join("")}</ul>` : "";
-}
-
-function quizIntro(count) {
-  return count === 1 ? "Answer the question" : `Answer all ${count} questions`;
-}
-
-function habitatCard(card) {
-  if (!card) return "";
-  const facts = (card.facts ?? []).map((f) => `<li>${esc(f.text)}</li>`).join("");
+function badge(label) {
+  const points = Array.from({ length: 32 }, (_, i) => {
+    const r = i % 2 ? 41 : 50;
+    const a = (Math.PI * i) / 16;
+    return `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
+  }).join(" ");
   return `
-    <section class="panel">
-      <h2>The habitat</h2>
-      ${paragraph(card.kid_text)}
-      <ul class="facts">${facts}</ul>
+    <div class="badge">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points}"/></svg>
+      <span>${esc(label)}</span>
+    </div>`;
+}
+
+function profile() {
+  const tags = (story.tags ?? []).map((t) => `<li>${esc(t)}</li>`).join("");
+  const photo = story.photo
+    ? `<figure class="photo">
+        <img src="${esc(story.photo.url)}" alt="Photo of a ${esc(name.toLowerCase())}">
+        <figcaption>Photo ${esc(story.photo.credit)}</figcaption>
+      </figure>`
+    : "";
+  return `
+    <section class="screen profile" data-tone="ink">
+      <h2 class="title">${esc(name)}</h2>
+      <p class="sci">${esc(animal.scientific_name)}</p>
+      ${tags ? `<ul class="tags">${tags}</ul>` : ""}
+      ${text(animal.description, "lead")}
+      ${photo}
+      <!--scroll-->
     </section>`;
 }
 
-function paragraph(text) {
-  return text ? `<p>${esc(text)}</p>` : "";
-}
-
-function animals(list) {
-  const items = list
-    .map(
-      (a) => `
-      <div class="animal">
-        <strong>${esc(a.names.en)}</strong>
-        <div class="small muted"><i>${esc(a.scientific_name)}</i></div>
-        ${paragraph(a.description)}
-        ${animalNote("Seen here", a.observation)}
-        ${animalNote("Fun fact", a.fun_fact)}
-        ${a.sensitive ? `<div class="tag">Protected, please don't disturb</div>` : ""}
-      </div>`,
-    )
-    .join("");
-  return `<section class="panel"><h2>Who lives here</h2><div class="animals">${items}</div></section>`;
-}
-
-function animalNote(label, text) {
-  if (!text) return "";
-  return `<div><p class="eyebrow">${label}</p><p>${esc(text)}</p></div>`;
-}
-
-function seasonality(s) {
+function sightings() {
+  const s = h.seasonality;
   if (!s) return "";
-  const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i));
-  const format = (date, month) => date.toLocaleString("en-US", { month });
-  const peak = months[s.monthly_counts.indexOf(Math.max(...s.monthly_counts))];
-  const total = s.monthly_counts.reduce((sum, count) => sum + count, 0);
-  return chart({
+  const copy = story.sightings ?? {
+    eyebrow: `${name} sightings · ${s.area}`,
     title: "When is it seen?",
-    units: "observations",
-    source: s.source,
-    note: `Most reports in ${format(peak, "long")}. Based on ${total} observations in ${s.area}, all years added together.`,
-    series: s.monthly_counts.map((value, i) => ({ label: format(months[i], "short"), value })),
-  });
+  };
+  const fetched = new Date(s.fetched).toLocaleString("en-GB", { month: "short", year: "numeric" });
+  const src = sources.find((x) => x.id === s.source);
+  return `
+    <section class="screen sightings" data-tone="blue">
+      ${eyebrow(copy.eyebrow)}
+      <h2 class="title">${esc(copy.title)}</h2>
+      ${text(copy.text, "lead")}
+      <p class="chip">Observations</p>
+      ${barChart(s.monthly_counts, copy.highlight)}
+      <p class="chart-source">Source: ${src ? `<a href="${esc(src.url)}">iNaturalist</a>` : esc(s.source)},
+        observations in ${esc(s.area)} (${esc(fetched)})</p>
+      <!--scroll-->
+    </section>`;
 }
 
-// Bar charts only for now; other chart kinds get added once issue #18 fixes the chart data.
-function chart(c) {
-  const max = Math.max(...c.series.map((s) => s.value), 1);
-  const barW = 300 / c.series.length;
-  const bars = c.series
-    .map((s, i) => {
-      const hgt = (s.value / max) * 120;
-      const x = i * barW + 6;
+function barChart(counts, highlight) {
+  const W = 342, top = 26, base = 226, left = 30;
+  const slot = (W - left) / counts.length;
+  const barW = slot * 0.64;
+  const max = Math.max(...counts, 1);
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => Math.ceil(max / s) <= 4) ?? 1000;
+  const yMax = Math.ceil(max / step) * step;
+  const y = (v) => base - ((base - top) * v) / yMax;
+  const months = counts.map((_, i) => new Date(2000, i));
+  const ticks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step)
+    .map((v) => `<text class="tick" x="${left - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>
+      <path class="tick-mark" d="M${left - 7} ${y(v)}h4"/>`)
+    .join("");
+  const peak = counts.indexOf(max);
+  const bars = counts
+    .map((v, i) => {
+      const x = left + i * slot + (slot - barW) / 2;
+      const month = months[i].toLocaleString("en-GB", { month: "long" });
       return `
-        <rect x="${x}" y="${130 - hgt}" width="${barW - 12}" height="${hgt}" rx="3">
-          <title>${esc(s.label)}: ${s.value} ${esc(c.units)}</title></rect>
-        <text x="${x + (barW - 12) / 2}" y="146" text-anchor="middle">${esc(s.label)}</text>`;
+        <rect class="bar" x="${x}" y="${y(v)}" width="${barW}" height="${base - y(v)}" rx="2">
+          <title>${month}: ${v} observations</title></rect>
+        <text class="month" x="${x + barW / 2}" y="${base + 20}" text-anchor="middle">${months[i].toLocaleString("en-GB", { month: "narrow" })}</text>
+        ${i === peak ? `<text class="peak" x="${x + barW / 2}" y="${y(v) - 6}" text-anchor="middle">${v}</text>` : ""}`;
     })
     .join("");
+  const band = highlight
+    ? `<rect class="band" x="${left + (highlight.from - 1) * slot + 1}" y="${top - 22}"
+         width="${(highlight.to - highlight.from + 1) * slot - 2}" height="${base - top + 22}" rx="6"/>
+       <text class="band-label" x="${left + ((highlight.from - 1 + highlight.to) * slot) / 2}" y="${top}"
+         text-anchor="middle">${esc(highlight.label)}</text>`
+    : "";
   return `
-    <section class="panel chart">
-      <h2>${esc(c.title)}</h2>
-      ${paragraph(c.note)}
-      <svg viewBox="0 0 300 150" role="img" aria-label="${esc(c.title)}">${bars}</svg>
-      <p class="source">Units: ${esc(c.units)} · Source: ${esc(c.source)}</p>
+    <svg class="chart" viewBox="0 0 ${W} ${base + 28}" role="img" aria-label="${esc(name)} observations per month">
+      ${band}${ticks}
+      <path class="axis" d="M${left - 3} ${base}H${W}"/>
+      ${bars}
+    </svg>`;
+}
+
+function stat() {
+  if (!story.stat) return "";
+  return `
+    <section class="screen stat" data-tone="ink">
+      ${art(story.stat.image)}
+      <p class="stat-value">${esc(story.stat.value)}</p>
+      ${text(story.stat.text, "lead")}
+      <!--scroll-->
     </section>`;
 }
 
-// Answers are checked on Submit; wrong ones can be changed and resubmitted.
-function renderQuiz(form, questions) {
-  const blocks = questions.map((q, qi) => {
-    const block = document.createElement("fieldset");
-    block.className = "question";
-    block.innerHTML = `
-      <legend><strong>${qi + 1}.</strong> ${esc(q.q)}</legend>
-      ${q.options
-        .map(
-          (o, oi) => `
-          <label class="opt"><input type="radio" name="q${qi}" value="${oi}"> ${esc(o)}</label>`,
-        )
-        .join("")}
-      <p class="retry" hidden>Not quite, try again.</p>`;
-    block.addEventListener("change", () => {
-      block.querySelectorAll(".opt").forEach((l) => l.classList.remove("wrong"));
-      block.querySelector(".retry").hidden = true;
-      updateSubmit();
-    });
-    form.appendChild(block);
-    return block;
+// Comparison screens alternate colour and whether the picture comes first.
+function comparison(c, i) {
+  const words = `${eyebrow(c.eyebrow)}<h2 class="title title-m">${esc(c.title)}</h2>${text(c.text, "lead")}`;
+  const imageFirst = i % 2 === 1;
+  return `
+    <section class="screen comparison${imageFirst ? " image-first" : ""}" data-tone="${imageFirst ? "lime" : "tomato"}">
+      ${imageFirst ? `${art(c.image)}<div class="words">${words}</div>` : `<div class="words">${words}</div>${art(c.image)}`}
+      <!--scroll-->
+    </section>`;
+}
+
+function art(src) {
+  return src ? `<div class="art"><img src="${esc(src)}" alt=""></div>` : "";
+}
+
+function quizIntro() {
+  const copy = story.quiz_intro ?? { title: "Take the quiz" };
+  return `
+    <section class="screen quiz-intro" data-tone="ink">
+      ${eyebrow("Quiz time · 30 seconds")}
+      <h2 class="title title-xl">${esc(copy.title)}</h2>
+      ${text(copy.text, "lead muted")}
+      ${cardImage("tilted")}
+      <a class="cta" href="#quiz">Let’s find out <span class="cta-icon">${ARROW_RIGHT}</span></a>
+    </section>`;
+}
+
+function cardImage(variant) {
+  return story.card_image
+    ? `<img class="card-art ${variant}" src="${esc(story.card_image)}" alt="${esc(name)} card">`
+    : `<div class="card-art card-plain ${variant}"><strong>${esc(name)}</strong><i>${esc(h.collectible_card.scientific_name)}</i></div>`;
+}
+
+function question() {
+  const q = h.quiz[0];
+  const copy = story.question ?? { title: q.q, options: q.options };
+  const options = copy.options
+    .map(
+      (o, i) => `
+      <label class="opt">
+        <input type="radio" name="answer" value="${i}">
+        <span>${String.fromCharCode(65 + i)} · ${esc(o)}</span>
+      </label>`,
+    )
+    .join("");
+  return `
+    <section class="screen question" data-tone="ink">
+      ${eyebrow("Your question")}
+      <h2 class="title">${esc(copy.title)}</h2>
+      ${text(copy.text, "lead muted")}
+      <form id="quiz">
+        <fieldset>
+          <legend class="visually-hidden">${esc(copy.title)}</legend>
+          ${options}
+        </fieldset>
+        <p class="retry" role="status" hidden>Not quite, try again.</p>
+        <button class="cta cta-outline" type="submit" disabled>Check my answer
+          <span class="cta-icon">${ARROW_RIGHT}</span></button>
+      </form>
+    </section>`;
+}
+
+// A wrong answer can be changed and checked again.
+function wireQuiz(form) {
+  const submit = form.querySelector("button");
+  const retry = form.querySelector(".retry");
+  form.addEventListener("change", () => {
+    form.querySelectorAll(".opt").forEach((l) => l.classList.remove("wrong"));
+    retry.hidden = true;
+    submit.disabled = !form.querySelector("input:checked");
   });
-
-  const submit = document.createElement("button");
-  submit.className = "btn";
-  submit.type = "submit";
-  submit.textContent = "Submit";
-  form.appendChild(submit);
-
-  function updateSubmit() {
-    submit.disabled = !blocks.every((b) => b.querySelector("input:checked"));
-  }
-  updateSubmit();
-
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    let allRight = true;
-    questions.forEach((q, qi) => {
-      const block = blocks[qi];
-      const picked = block.querySelector("input:checked");
-      const label = picked.closest(".opt");
-      const retry = block.querySelector(".retry");
-      if (Number(picked.value) === q.answer) {
-        label.classList.add("right");
-        block.querySelectorAll("input").forEach((input) => (input.disabled = true));
-        retry.hidden = true;
-      } else {
-        allRight = false;
-        label.classList.add("wrong");
-        retry.hidden = false;
-      }
-    });
-    if (allRight) showReward();
+    const picked = form.querySelector("input:checked");
+    if (Number(picked.value) === h.quiz[0].answer) {
+      markCollected(h.habitat_id);
+      location.hash = "got-it";
+    } else {
+      picked.closest(".opt").classList.add("wrong");
+      retry.hidden = false;
+    }
   });
 }
 
-function showReward() {
-  markCollected(h.habitat_id);
-  renderProgress(progressEl, habitats.length);
-  const card = h.collectible_card;
-  const pass = wallet[h.habitat_id] ?? {};
-  const dialog = document.getElementById("reward");
-  dialog.innerHTML = `
-    <h2>You've earned a card!</h2>
-    <div class="collectible">
-      <p class="eyebrow">Card ${h.habitat_id} of ${habitats.length}</p>
-      <h2>${esc(card.names.en)}</h2>
-      <p class="small"><i>${esc(card.scientific_name)}</i></p>
-      ${paragraph(card.kid_fact)}
-    </div>
-    <div class="wallet">
-      ${walletButton("apple", "Add to Apple Wallet", pass.apple)}
-      ${walletButton("google", "Add to Google Wallet", pass.google)}
-      <a class="btn ghost" href="index.html">Back to the map</a>
-    </div>`;
-  dialog.querySelectorAll("[data-demo-pass]").forEach((btn) => {
-    btn.addEventListener("click", () => openDemoPass(btn.dataset.demoPass));
-  });
-  dialog.showModal();
+function gotIt() {
+  return `
+    <section class="screen got-it" data-tone="lime">
+      <div class="result">
+        <span class="check">${CHECK}</span>
+        <h2 class="title">You got it!</h2>
+        ${text(story.correct?.text)}
+        ${cardImage("small")}
+      </div>
+      <a class="cta" href="#card">Claim your card <span class="cta-icon">${ARROW_RIGHT}</span></a>
+    </section>`;
+}
+
+function cardOverview() {
+  return `
+    <section class="screen card-overview" data-tone="ink">
+      ${eyebrow(`Card ${h.habitat_id} of ${habitats.length} collected`, "plain")}
+      <h2 class="title title-s">Your ${esc(name.toLowerCase())} card</h2>
+      ${cardImage("large")}
+      <div class="actions">
+        <button class="cta" type="button" data-wallet>Add to wallet <span class="cta-icon">${ARROW_RIGHT}</span></button>
+        <a class="text-link" href="#">Back to the story</a>
+      </div>
+    </section>`;
+}
+
+function eyebrow(label, variant = "") {
+  return label ? `<p class="eyebrow ${variant}">${esc(label)}</p>` : "";
+}
+
+function text(value, cls = "") {
+  return value ? `<p class="${cls}">${esc(value)}</p>` : "";
+}
+
+// One button: Apple devices get the Apple pass, everything else the Google one.
+function addToWallet() {
+  const kind = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? "apple" : "google";
+  const href = (wallet[h.habitat_id] ?? {})[kind];
+  if (href) location.href = href;
+  else openDemoPass(kind);
 }
 
 // Unsigned passes can't be installed, so until `python -m pipeline wallet` signs them
-// the buttons open an on-page preview instead.
-function walletButton(kind, label, href) {
-  return href
-    ? `<a class="btn" href="${esc(href)}">${label}</a>`
-    : `<button class="btn" data-demo-pass="${kind}">${label}</button>`;
-}
-
+// the button opens an on-page preview instead.
 function openDemoPass(kind) {
   const card = h.collectible_card;
   const barcode = `wildlinks:card:${h.habitat_id}`;
@@ -262,18 +350,17 @@ function openDemoPass(kind) {
   dialog.showModal();
 }
 
-function credits(habitat, allSources) {
+function credits() {
   const used = new Set([
-    ...(habitat.habitat_card?.facts ?? []).map((f) => f.source),
-    ...(habitat.charts ?? []).map((c) => c.source),
-    ...(habitat.seasonality ? [habitat.seasonality.source] : []),
-    ...habitat.animals.flatMap((a) => a.sources ?? []),
-    ...habitat.animals.flatMap((a) => (a.status ?? []).map((s) => s.source)),
-    ...habitat.quiz.map((q) => q.source),
+    ...(h.seasonality ? [h.seasonality.source] : []),
+    ...(story.photo ? [story.photo.source] : []),
+    ...h.animals.flatMap((a) => a.sources ?? []),
+    ...h.animals.flatMap((a) => (a.status ?? []).map((s) => s.source)),
+    ...h.quiz.map((q) => q.source),
   ]);
-  const items = allSources
+  const items = sources
     .filter((s) => used.has(s.id))
     .map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> (${esc(s.licence)})</li>`)
     .join("");
-  return `<section class="panel"><h2>Data from</h2><ul class="facts small">${items}</ul></section>`;
+  return `<footer class="credits" data-tone="ink"><p class="eyebrow plain">Data from</p><ul>${items}</ul></footer>`;
 }
