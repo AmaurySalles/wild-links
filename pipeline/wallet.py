@@ -21,7 +21,7 @@ from pipeline.config import ROOT
 log = logging.getLogger(__name__)
 
 WEB_DIR = ROOT / "web"
-# Swap for WEB_DIR / "data" / "trail-stops-v2.geojson" once issue #17 lands (see web/js/trail.js).
+# Swap for WEB_DIR / "data" / "trail-stops-v2.geojson" once issue #17 lands.
 DATA_FILE = WEB_DIR / "fixtures" / "trail-stops-v2.geojson"
 OUT_DIR = WEB_DIR / "wallet"
 ICONS = ("icon.png", "icon@2x.png")
