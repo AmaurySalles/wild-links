@@ -1,10 +1,11 @@
-"""CLI: python -m pipeline fetch [--source NAME ...] | python -m pipeline list"""
+"""CLI: python -m pipeline fetch [--source NAME ...] | list | biomes"""
 import argparse
 import logging
 import sys
 
 from pyogrio.errors import DataSourceError
 
+from pipeline import biomes
 from pipeline.errors import SnapshotError, SourceFetchError
 from pipeline.http import HttpClient
 from pipeline.snapshot import Snapshot
@@ -37,10 +38,14 @@ def main() -> int:
     fetch_cmd = commands.add_parser("fetch", help="fetch snapshots into data/sources/")
     fetch_cmd.add_argument("--source", action="append", choices=[s.value for s in Source], help="repeatable; default: all")
     commands.add_parser("list", help="list sources")
+    commands.add_parser("biomes", help="derive Biomes into data/biomes/ from the snapshots")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.command == "list":
         print("\n".join(s.value for s in Source))
+        return 0
+    if args.command == "biomes":
+        biomes.build()
         return 0
     return fetch([Source(name) for name in args.source] if args.source else list(Source))
 

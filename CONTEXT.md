@@ -4,7 +4,7 @@
 
 - **Habitat** — one of the 10 places in Luxembourg City where we want people to stop and look, e.g. "Pétrusse at St-Quirin". Has coordinates and exactly one Biome. Identified by `habitat_id`.
   _Avoid_: Stop (it suggests a point on a course, not an environment).
-- **Biome** — the type a Habitat belongs to: water, grassland, urban, forest.
+- **Biome** — the type a Habitat belongs to, from LIS-L 2024 land cover: River & banks, Woods & bushes, Meadows & parks, Fields & vineyards, Town & stone. Paths (paved < 6 m wide) take the surrounding Biome; River & banks = water + AGE watercourses + 10 m. Built by `python -m pipeline biomes`.
 - **Artifact** — the physical marker with a QR code placed at a Habitat.
 - **Trail** — the walking order of the 10 Habitats, ending at the Naturmusée.
 - **Habitat card** — info flashcard about the Habitat from a wildlife perspective: wildlife corridors, restoration projects, qualitative data about the local environment. Real data only.

@@ -1,0 +1,27 @@
+[
+ {
+  "biome":"River & banks",
+  "area_ha":110.9,
+  "share":0.0144
+ },
+ {
+  "biome":"Fields & vineyards",
+  "area_ha":790.4,
+  "share":0.1024
+ },
+ {
+  "biome":"Meadows & parks",
+  "area_ha":1541.1,
+  "share":0.1995
+ },
+ {
+  "biome":"Town & stone",
+  "area_ha":2095.1,
+  "share":0.2715
+ },
+ {
+  "biome":"Woods & bushes",
+  "area_ha":3185.0,
+  "share":0.4123
+ }
+]

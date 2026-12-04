@@ -1,0 +1,108 @@
+[
+ {
+  "habitat_id": 1,
+  "name": "Place Guillaume II (tourist office)",
+  "biome_at_point": "Town & stone",
+  "biome_shares_within_100m": {
+   "Town & stone": 0.958,
+   "Woods & bushes": 0.041,
+   "Meadows & parks": 0.001
+  }
+ },
+ {
+  "habitat_id": 2,
+  "name": "Municipal Park (Stadpark)",
+  "biome_at_point": "Woods & bushes",
+  "biome_shares_within_100m": {
+   "Woods & bushes": 0.61,
+   "Town & stone": 0.27,
+   "Meadows & parks": 0.12
+  }
+ },
+ {
+  "habitat_id": 3,
+  "name": "Parc Pescatore above Pfaffenthal",
+  "biome_at_point": "Woods & bushes",
+  "biome_shares_within_100m": {
+   "Woods & bushes": 0.634,
+   "Town & stone": 0.248,
+   "Meadows & parks": 0.118
+  }
+ },
+ {
+  "habitat_id": 4,
+  "name": "Dräi Eechelen park woods",
+  "biome_at_point": "Woods & bushes",
+  "biome_shares_within_100m": {
+   "Woods & bushes": 0.46,
+   "Town & stone": 0.4,
+   "Meadows & parks": 0.14
+  }
+ },
+ {
+  "habitat_id": 5,
+  "name": "Alzette in Clausen",
+  "biome_at_point": "River & banks",
+  "biome_shares_within_100m": {
+   "Town & stone": 0.593,
+   "River & banks": 0.308,
+   "Woods & bushes": 0.095,
+   "Meadows & parks": 0.005
+  }
+ },
+ {
+  "habitat_id": 6,
+  "name": "Chemin de la Corniche / Bock",
+  "biome_at_point": "Town & stone",
+  "biome_shares_within_100m": {
+   "Woods & bushes": 0.379,
+   "Town & stone": 0.36,
+   "River & banks": 0.161,
+   "Meadows & parks": 0.099
+  }
+ },
+ {
+  "habitat_id": 7,
+  "name": "Pétrusse valley lawns below Pont Adolphe",
+  "biome_at_point": "Town & stone",
+  "biome_shares_within_100m": {
+   "Woods & bushes": 0.473,
+   "Town & stone": 0.268,
+   "Meadows & parks": 0.139,
+   "River & banks": 0.12
+  }
+ },
+ {
+  "habitat_id": 8,
+  "name": "Pétrusse at Chapelle St-Quirin",
+  "biome_at_point": "Town & stone",
+  "biome_shares_within_100m": {
+   "Town & stone": 0.454,
+   "Woods & bushes": 0.308,
+   "River & banks": 0.128,
+   "Meadows & parks": 0.11
+  }
+ },
+ {
+  "habitat_id": 9,
+  "name": "Rumm / Bisserweg walls, Grund",
+  "biome_at_point": "Town & stone",
+  "biome_shares_within_100m": {
+   "Town & stone": 0.553,
+   "River & banks": 0.202,
+   "Woods & bushes": 0.186,
+   "Meadows & parks": 0.059
+  }
+ },
+ {
+  "habitat_id": 10,
+  "name": "Naturmusée, Grund (finish)",
+  "biome_at_point": "Meadows & parks",
+  "biome_shares_within_100m": {
+   "Town & stone": 0.537,
+   "Woods & bushes": 0.266,
+   "River & banks": 0.172,
+   "Meadows & parks": 0.025
+  }
+ }
+]
