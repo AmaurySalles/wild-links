@@ -69,7 +69,7 @@ function updateTone() {
 addEventListener("scroll", updateTone, { passive: true });
 
 function scrollLink(next) {
-  return `<a class="scroll" href="#s${next}">Scroll <span class="scroll-icon">${ARROW_DOWN}</span></a>`;
+  return `<a class="scroll" href="#s${next}"><span class="scroll-label">Scroll</span> <span class="scroll-icon">${ARROW_DOWN}</span></a>`;
 }
 
 function hero() {
@@ -167,7 +167,7 @@ function barChart(counts, highlight) {
     .join("");
   const band = highlight
     ? `<rect class="band" x="${left + (highlight.from - 1) * slot + 1}" y="${top - 22}"
-         width="${(highlight.to - highlight.from + 1) * slot - 2}" height="${base - top + 22}" rx="6"/>
+         width="${(highlight.to - highlight.from + 1) * slot - 2}" height="${base - top + 22}" rx="8"/>
        <text class="band-label" x="${left + ((highlight.from - 1 + highlight.to) * slot) / 2}" y="${top}"
          text-anchor="middle">${esc(highlight.label)}</text>`
     : "";

@@ -665,8 +665,8 @@
       "Town & stone",
       "River & banks"
      ],
-     "hero_image": "img/stations/8/hero.png",
-     "card_image": "img/stations/8/card.png",
+     "hero_image": "img/stations/8/hero.svg",
+     "card_image": "img/stations/8/card.svg",
      "photo": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464504545/large.jpg",
       "credit": "(c) fredur, some rights reserved (CC BY-NC)",
@@ -687,19 +687,19 @@
      "stat": {
       "value": "40 km/h",
       "text": "That’s how fast a kingfisher plunges into the water to catch a fish.",
-      "image": "img/stations/8/diving.png"
+      "image": "img/stations/8/diving.svg"
      },
      "comparisons": [
       {
        "eyebrow": "How fast is it?",
        "title": "That’s as fast as a car driving through town",
        "text": "To protect its eyes, it slides a see-through eyelid over them, like swimming goggles, and grabs the fish with its beak.",
-       "image": "img/stations/8/town.png"
+       "image": "img/stations/8/town.svg"
       },
       {
        "eyebrow": "How fast is it?",
        "title": "…and almost as fast as Usain Bolt at full sprint!",
-       "image": "img/stations/8/runner.png"
+       "image": "img/stations/8/runner.svg"
       }
      ],
      "quiz_intro": {
