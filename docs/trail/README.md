@@ -17,8 +17,12 @@ Players start at the tourist office on Place Guillaume II and follow rough locat
 | [`data/trail/hackathon-datasets.pdf`](../../data/trail/hackathon-datasets.pdf) | The same dataset list as a PDF with links |
 | [`web/alzette-stop.html`](../../web/alzette-stop.html) | Demo stop 10 (grey heron at the Naturmusée) as a mobile page: scan, card, chart, quiz, collected card |
 | [`web/river-quiz.html`](../../web/river-quiz.html) | River charts and quiz about the Alzette (fish, invasive species, water quality) |
+| [`web/index.html`](../../web/index.html) | Web app skeleton: trail map with route, stations and card progress |
+| [`web/station.html`](../../web/station.html) | Web app skeleton: one page per station (`?id=N`, the QR target): data story, quiz, earned card, wallet buttons |
+| [`web/fixtures/trail-stops-v2.geojson`](../../web/fixtures/trail-stops-v2.geojson) | Placeholder v2 data with TBD content until issue #17 lands |
+| [`web/wallet/`](../../web/wallet/) | Wallet passes built by `python -m pipeline wallet` (unsigned without `WALLET_APPLE_*` / `WALLET_GOOGLE_*` credentials) |
 
-The two web pages are single self-contained HTML files. Open them in a browser, ideally at phone width.
+The two demo pages are single self-contained HTML files. Open them in a browser, ideally at phone width. The web app skeleton loads JSON, so serve it: `python -m http.server -d web`, then open http://localhost:8000.
 
 ## The trail
 

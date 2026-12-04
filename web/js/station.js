@@ -1,0 +1,156 @@
+import { esc, loadTrail, loadWallet } from "./trail.js";
+import { collected, markCollected, renderProgress } from "./progress.js";
+
+const root = document.getElementById("station");
+const progressEl = document.getElementById("progress");
+const id = Number(new URLSearchParams(location.search).get("id"));
+
+const [{ habitats, sources }, wallet] = await Promise.all([loadTrail(), loadWallet()]);
+const h = habitats.find((x) => x.habitat_id === id);
+renderProgress(progressEl, habitats.length);
+
+if (!h) {
+  root.innerHTML = `<p>Unknown station.</p><a class="btn" href="index.html">Back to the map</a>`;
+} else {
+  document.title = `NaturTrail: ${h.name}`;
+  root.innerHTML = `
+    <section>
+      <p class="eyebrow">Station ${h.habitat_id} of ${habitats.length} · ${esc(h.biome)}</p>
+      <h1>${esc(h.name)}</h1>
+    </section>
+    ${habitatCard(h.habitat_card)}
+    ${animals(h.animals)}
+    ${funFacts(h.fun_facts)}
+    ${h.charts.map(chart).join("")}
+    <section class="panel" id="quiz">
+      <h2>Quiz</h2>
+      <p class="muted small">Answer all ${h.quiz.length} questions to earn this station's card.</p>
+    </section>
+    <section class="panel" id="reward" hidden></section>
+    ${credits(h, sources)}
+    <a class="btn ghost" href="index.html">Back to the map</a>`;
+  renderQuiz(document.getElementById("quiz"), h.quiz);
+  if (collected().has(h.habitat_id)) showReward();
+}
+
+function habitatCard(card) {
+  return `
+    <section class="panel">
+      <h2>The habitat</h2>
+      <p>${esc(card.kid_text)}</p>
+      <ul class="facts">${card.facts.map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul>
+    </section>`;
+}
+
+function animals(list) {
+  const items = list
+    .map(
+      (a) => `
+      <div class="animal">
+        <strong>${esc(a.names.en)}</strong>
+        <div class="small muted"><i>${esc(a.scientific_name)}</i></div>
+        <div class="small">LB: ${esc(a.names.lb)} · FR: ${esc(a.names.fr)}</div>
+        ${a.sensitive ? `<div class="tag">Protected, please don't disturb</div>` : ""}
+      </div>`,
+    )
+    .join("");
+  return `<section class="panel"><h2>Who lives here</h2><div class="animals">${items}</div></section>`;
+}
+
+function funFacts(facts) {
+  if (!facts.length) return "";
+  const items = facts.map((f) => `<li>${esc(f.text)}</li>`).join("");
+  return `<section class="panel"><h2>Fun facts</h2><ul class="facts">${items}</ul></section>`;
+}
+
+// Bar charts only for now; other chart kinds get added once issue #18 fixes the chart data.
+function chart(c) {
+  const max = Math.max(...c.series.map((s) => s.value), 1);
+  const barW = 300 / c.series.length;
+  const bars = c.series
+    .map((s, i) => {
+      const hgt = (s.value / max) * 120;
+      const x = i * barW + 6;
+      return `
+        <rect x="${x}" y="${130 - hgt}" width="${barW - 12}" height="${hgt}" rx="3">
+          <title>${esc(s.label)}: ${s.value} ${esc(c.units)}</title></rect>
+        <text x="${x + (barW - 12) / 2}" y="146" text-anchor="middle">${esc(s.label)}</text>`;
+    })
+    .join("");
+  return `
+    <section class="panel chart">
+      <h2>${esc(c.title)}</h2>
+      <svg viewBox="0 0 300 150" role="img" aria-label="${esc(c.title)}">${bars}</svg>
+      <p class="source">Units: ${esc(c.units)} · Source: ${esc(c.source)}</p>
+    </section>`;
+}
+
+function renderQuiz(container, questions) {
+  let correct = 0;
+  questions.forEach((q, qi) => {
+    const block = document.createElement("div");
+    block.className = "question";
+    block.innerHTML = `
+      <p><strong>${qi + 1}.</strong> ${esc(q.q)}</p>
+      ${q.options.map((o, oi) => `<button class="opt" data-i="${oi}">${esc(o)}</button>`).join("")}
+      <p class="hint" hidden></p>`;
+    const hint = block.querySelector(".hint");
+    block.querySelectorAll(".opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (Number(btn.dataset.i) === q.answer) {
+          btn.classList.add("right");
+          block.querySelectorAll(".opt").forEach((b) => (b.disabled = true));
+          hint.hidden = true;
+          if (++correct === questions.length) showReward();
+        } else {
+          btn.classList.add("wrong");
+          hint.textContent = `Hint: ${q.hint}`;
+          hint.hidden = false;
+        }
+      });
+    });
+    container.appendChild(block);
+  });
+}
+
+function showReward() {
+  markCollected(h.habitat_id);
+  renderProgress(progressEl, habitats.length);
+  const card = h.collectible_card;
+  const pass = wallet[h.habitat_id] ?? {};
+  const reward = document.getElementById("reward");
+  reward.innerHTML = `
+    <h2>You earned a card!</h2>
+    <div class="collectible">
+      <p class="eyebrow">Card ${h.habitat_id} of ${habitats.length}</p>
+      <h2>${esc(card.names.en)}</h2>
+      <p class="small"><i>${esc(card.scientific_name)}</i></p>
+      <p class="small">LB: ${esc(card.names.lb)} · FR: ${esc(card.names.fr)}</p>
+      <p>${esc(card.kid_fact)}</p>
+    </div>
+    <div class="wallet">
+      ${walletButton("Add to Apple Wallet", pass.apple)}
+      ${walletButton("Add to Google Wallet", pass.google)}
+    </div>`;
+  reward.hidden = false;
+}
+
+function walletButton(label, href) {
+  return href
+    ? `<a class="btn" href="${esc(href)}">${label}</a>`
+    : `<a class="btn" aria-disabled="true">${label} (pass not built yet)</a>`;
+}
+
+function credits(habitat, allSources) {
+  const used = new Set([
+    ...habitat.habitat_card.facts.map((f) => f.source),
+    ...habitat.fun_facts.map((f) => f.source),
+    ...habitat.charts.map((c) => c.source),
+    ...habitat.quiz.map((q) => q.source),
+  ]);
+  const items = allSources
+    .filter((s) => used.has(s.id))
+    .map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> (${esc(s.licence)})</li>`)
+    .join("");
+  return `<section class="panel"><h2>Data from</h2><ul class="facts small">${items}</ul></section>`;
+}

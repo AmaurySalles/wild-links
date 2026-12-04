@@ -1,0 +1,40 @@
+{
+ "id": "ISSUER_ID.wildlinks-card-1",
+ "classId": "ISSUER_ID.wildlinks-collectible",
+ "state": "ACTIVE",
+ "hexBackgroundColor": "#d6ebef",
+ "cardTitle": {
+  "defaultValue": {
+   "language": "en",
+   "value": "NaturTrail Lëtzebuerg"
+  }
+ },
+ "header": {
+  "defaultValue": {
+   "language": "en",
+   "value": "Blackbird"
+  }
+ },
+ "subheader": {
+  "defaultValue": {
+   "language": "en",
+   "value": "Card 1 of 10"
+  }
+ },
+ "textModulesData": [
+  {
+   "id": "station",
+   "header": "Station",
+   "body": "Place Guillaume II (tourist office)"
+  },
+  {
+   "id": "fact",
+   "header": "Fun fact",
+   "body": "TBD (content team)"
+  }
+ ],
+ "barcode": {
+  "type": "QR_CODE",
+  "value": "wildlinks:card:1"
+ }
+}

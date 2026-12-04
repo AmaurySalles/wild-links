@@ -1,0 +1,40 @@
+{
+ "id": "ISSUER_ID.wildlinks-card-9",
+ "classId": "ISSUER_ID.wildlinks-collectible",
+ "state": "ACTIVE",
+ "hexBackgroundColor": "#d6ebef",
+ "cardTitle": {
+  "defaultValue": {
+   "language": "en",
+   "value": "NaturTrail Lëtzebuerg"
+  }
+ },
+ "header": {
+  "defaultValue": {
+   "language": "en",
+   "value": "Common wall lizard"
+  }
+ },
+ "subheader": {
+  "defaultValue": {
+   "language": "en",
+   "value": "Card 9 of 10"
+  }
+ },
+ "textModulesData": [
+  {
+   "id": "station",
+   "header": "Station",
+   "body": "Rumm / Bisserweg walls, Grund"
+  },
+  {
+   "id": "fact",
+   "header": "Fun fact",
+   "body": "TBD (content team)"
+  }
+ ],
+ "barcode": {
+  "type": "QR_CODE",
+  "value": "wildlinks:card:9"
+ }
+}

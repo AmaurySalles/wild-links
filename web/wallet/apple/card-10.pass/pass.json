@@ -1,0 +1,58 @@
+{
+ "formatVersion": 1,
+ "passTypeIdentifier": "pass.TBD",
+ "teamIdentifier": "TBD",
+ "serialNumber": "wildlinks-card-10",
+ "organizationName": "NaturTrail Lëtzebuerg",
+ "description": "Collectible card 10: Grey heron",
+ "backgroundColor": "rgb(214, 235, 239)",
+ "foregroundColor": "rgb(18, 74, 94)",
+ "labelColor": "rgb(85, 112, 121)",
+ "generic": {
+  "primaryFields": [
+   {
+    "key": "animal",
+    "label": "Animal",
+    "value": "Grey heron"
+   }
+  ],
+  "secondaryFields": [
+   {
+    "key": "station",
+    "label": "Station",
+    "value": "Naturmusée, Grund (finish)"
+   }
+  ],
+  "auxiliaryFields": [
+   {
+    "key": "card",
+    "label": "Card",
+    "value": "10 of 10"
+   },
+   {
+    "key": "biome",
+    "label": "Habitat",
+    "value": "Meadows & parks"
+   }
+  ],
+  "backFields": [
+   {
+    "key": "fact",
+    "label": "Fun fact",
+    "value": "TBD (content team)"
+   },
+   {
+    "key": "names",
+    "label": "Names",
+    "value": "LB: TBD (content team)\nFR: TBD (content team)\nEN: Grey heron\nArdea cinerea"
+   }
+  ]
+ },
+ "barcodes": [
+  {
+   "format": "PKBarcodeFormatQR",
+   "message": "wildlinks:card:10",
+   "messageEncoding": "iso-8859-1"
+  }
+ ]
+}
