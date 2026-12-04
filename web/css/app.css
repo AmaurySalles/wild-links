@@ -97,4 +97,24 @@ a { color: var(--river-deep); }
   background: var(--river-soft); display: flex; flex-direction: column; gap: 6px;
 }
 .wallet { display: flex; flex-direction: column; gap: 8px; }
+
+/* Demo wallet pass preview (stands in until passes are signed) */
+.demo-pass {
+  width: min(360px, calc(100vw - 32px)); padding: 16px; border: 0; border-radius: 20px;
+  background: var(--bg); color: var(--ink); display: flex; flex-direction: column; gap: 14px;
+}
+.demo-pass:not([open]) { display: none; }
+.demo-pass::backdrop { background: rgb(0 0 0 / .55); }
+.demo-note { font-size: .8rem; color: var(--muted); text-align: center; }
+.pass { border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pass-top { display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
+.pass-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+.pass-primary { font: 800 1.8rem var(--f-display); }
+.pass-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: .9rem; }
+.pass-qr { align-self: center; background: #fff; padding: 10px; border-radius: 8px; min-height: 20px; }
+.pass-code { text-align: center; font-family: var(--f-mono); }
+/* Apple-style: one coloured slab. Google-style: white card under a coloured header. */
+.demo-pass.apple .pass { background: #d6ebef; color: #124a5e; }
+.demo-pass.google .pass { background: #fff; color: #202124; border: 1px solid #dadce0; padding-top: 0; overflow: hidden; }
+.demo-pass.google .pass-top { margin: 0 -16px; padding: 14px 16px; background: #1d6f8a; color: #fff; }
 [hidden] { display: none !important; }

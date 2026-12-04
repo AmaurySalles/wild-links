@@ -129,16 +129,53 @@ function showReward() {
       <p>${esc(card.kid_fact)}</p>
     </div>
     <div class="wallet">
-      ${walletButton("Add to Apple Wallet", pass.apple)}
-      ${walletButton("Add to Google Wallet", pass.google)}
+      ${walletButton("apple", "Add to Apple Wallet", pass.apple)}
+      ${walletButton("google", "Add to Google Wallet", pass.google)}
     </div>`;
+  reward.querySelectorAll("[data-demo-pass]").forEach((btn) => {
+    btn.addEventListener("click", () => openDemoPass(btn.dataset.demoPass));
+  });
   reward.hidden = false;
 }
 
-function walletButton(label, href) {
+// Unsigned passes can't be installed, so until `python -m pipeline wallet` signs them
+// the buttons open an on-page preview instead.
+function walletButton(kind, label, href) {
   return href
     ? `<a class="btn" href="${esc(href)}">${label}</a>`
-    : `<a class="btn" aria-disabled="true">${label} (pass not built yet)</a>`;
+    : `<button class="btn" data-demo-pass="${kind}">${label} (demo)</button>`;
+}
+
+function openDemoPass(kind) {
+  const card = h.collectible_card;
+  const barcode = `wildlinks:card:${h.habitat_id}`;
+  const dialog = document.getElementById("demo-pass");
+  dialog.className = `demo-pass ${kind}`;
+  dialog.innerHTML = `
+    <p class="demo-note">Demo preview of the ${kind === "apple" ? "Apple" : "Google"}
+      Wallet pass. Real passes need signing.</p>
+    <div class="pass">
+      <div class="pass-top">
+        <span>NaturTrail Lëtzebuerg</span>
+        <span>Card ${h.habitat_id} of ${habitats.length}</span>
+      </div>
+      <div>
+        <p class="pass-label">Animal</p>
+        <p class="pass-primary">${esc(card.names.en)}</p>
+      </div>
+      <div class="pass-row">
+        <div><p class="pass-label">Station</p><p>${esc(h.name)}</p></div>
+        <div><p class="pass-label">Habitat</p><p>${esc(h.biome)}</p></div>
+      </div>
+      <div class="pass-qr"></div>
+      <p class="pass-label pass-code">${barcode}</p>
+    </div>
+    <form method="dialog"><button class="btn">Done</button></form>`;
+  // The QR library is a CDN script; offline the preview just shows the code text.
+  if (window.QRCode) {
+    new QRCode(dialog.querySelector(".pass-qr"), { text: barcode, width: 128, height: 128 });
+  }
+  dialog.showModal();
 }
 
 function credits(habitat, allSources) {
