@@ -2,17 +2,23 @@
 
 ## Glossary
 
-- **Habitat** — one of the 10 places in Luxembourg City where we want people to stop and look, e.g. "Pétrusse at St-Quirin". Has coordinates and exactly one Biome. Identified by `habitat_id`.
-  _Avoid_: Stop (it suggests a point on a course, not an environment).
-- **Biome** — the type a Habitat belongs to, from LIS-L 2024 land cover: River & banks, Woods & bushes, Meadows & parks, Fields & vineyards, Town & stone. Paths (paved < 6 m wide) take the surrounding Biome; River & banks = water + AGE watercourses + 10 m. Built by `python -m pipeline biomes`.
-- **Artifact** — the physical marker with a QR code placed at a Habitat.
+- **Habitat** — one of the 10 places in Luxembourg City where we want people to stop and look, e.g. "Pétrusse at St-Quirin". Has coordinates and exactly one Biome. Identified by `habitat_id`. The list of Habitats is not final.
+  _Avoid_: Stop (it suggests a point on a course, not an environment). Players and the user journey call it a **station** or "figurine".
+- **Biome** — the type a Habitat belongs to, from LIS-L 2024 land cover: River & banks, Woods & bushes, Meadows & parks, Fields & vineyards, Town & stone. Paths (paved < 6 m wide) take the surrounding Biome; River & banks = water + AGE watercourses + 10 m. Built by `python -m pipeline biomes`. The trail uses 4 (no Habitat in Fields & vineyards); players call these the "4 habitats".
+- **Figurine** — the physical marker with a QR code placed at a Habitat.
+  _Avoid_: Artifact.
 - **Trail** — the walking order of the 10 Habitats, ending at the Naturmusée.
+- **Data story** — the page a QR scan opens: Habitat card, story animals, sightings, fun facts, Charts, then the Quiz.
 - **Habitat card** — info flashcard about the Habitat from a wildlife perspective: wildlife corridors, restoration projects, qualitative data about the local environment. Real data only.
   _Avoid_: Stop card.
-- **Animal card** — flashcard about an animal found in the Habitat's Biome. ~5 per Habitat.
-- **Quiz** — one per Habitat, built from real data.
+- **Story animal** — an animal found in the Habitat's Biome, shown in its Data story. ~5 per Habitat, including the Collectible card's animal.
+- **Collectible card** — the one digital animal card a player earns at a Habitat by passing its Quiz. 1 per Habitat, 10 in all, each a common city animal. Which animals is not final.
+  _Avoid_: Animal card (ambiguous with story animals).
+- **Chart** — an interactive data visualisation in the Data story, built from a snapshot (e.g. water pollution, mollusc populations, blue tit sightings). Quiz questions are about it.
+- **Quiz** — 4 questions per Habitat about its Data story, built from real data. Each question has a hint; wrong answers can be retried.
+- **Card deck** — free physical deck of the 10 Collectible cards, handed out at the Naturmusée to players who collected all 10. School children get one anyway. The reward for incomplete collections is not defined yet.
 - **Audience** — tourists and school children. All player-facing text is kid-friendly.
-- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), ~5 `animals`, `quiz`; top-level `sources`. The only file the frontend reads.
+- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, ~5 story `animals`, Chart data, `quiz` (4 questions); top-level `sources`. The only file the frontend reads. Exact shape: Card data format v2 ticket.
 
 ## Rules
 
