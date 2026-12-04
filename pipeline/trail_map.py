@@ -42,6 +42,26 @@ MAX_LABEL_TILT_DEG = 30
 # Stop names use the French name, the AGE layer the Luxembourgish one.
 RIVER_LABELS: dict[str, str] = {"Alzette": "Alzette", "Péitruss": "Pétrusse"}
 
+LEAF_COLOURS: dict[str, str] = {
+    "green": "#8aa85a",
+    "green-deep": "#5f8a4a",
+    "yellow": "#f0cd55",
+    "amber": "#e8ac3c",
+    "orange": "#e07f2e",
+    "rust": "#c65a2a",
+    "pine": "#3f6b45",
+    "pine-light": "#5a8255",
+}
+LEAF_MIX: tuple[tuple[str, float], ...] = (
+    ("green", 0.27),
+    ("green-deep", 0.18),
+    ("yellow", 0.17),
+    ("amber", 0.14),
+    ("orange", 0.15),
+    ("rust", 0.09),
+)
+PINE_MIX: tuple[tuple[str, float], ...] = (("pine", 0.6), ("pine-light", 0.4))
+
 STYLE = """
 .trail-map{--ink:var(--map-ink,#22348c);--paper:var(--map-paper,#f4ecdc)}
 .tm-paper{fill:var(--paper)}
@@ -57,14 +77,15 @@ stroke-linejoin:round}
 .tm-ink{fill:var(--crown,var(--paper));stroke:var(--ink);stroke-width:1.1;
 stroke-linejoin:round;stroke-linecap:round}
 .tm-line{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round}
-.tm-solid{fill:var(--ink)}
-.tm-acc{--crown:var(--map-accent,#e2672f)}
+.tm-solid{fill:var(--crown,var(--ink))}
 .tm-tuft{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;
 opacity:.55}
 .tm-label{font-family:var(--f-hand,"Patrick Hand",cursive);fill:var(--ink);
 letter-spacing:.14em;text-transform:uppercase}
 .tm-bar{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-"""
+""" + "".join(
+    f".tm-{name}{{--crown:{colour}}}\n" for name, colour in LEAF_COLOURS.items()
+)
 
 # Drawn at 1 unit = 1 m, anchored at the trunk base, scaled by GLYPH_SCALE.
 GLYPHS: dict[str, str] = {
@@ -89,7 +110,6 @@ TREE_MIX: tuple[tuple[str, float], ...] = (
     ("pine", 0.11),
     ("poplar", 0.12),
 )
-ACCENT_SHARE = 0.04
 
 
 @dataclass(frozen=True)
@@ -261,8 +281,10 @@ def _glyphs(
     placed.sort(key=lambda p: p[1])  # lower glyphs overlap higher ones, as when drawn
     uses = []
     for x, y, kind in placed:
-        accent = kind in ("tree", "bush") and rng.random() < ACCENT_SHARE
-        css_class = ' class="tm-acc"' if accent else ""
+        css_class = ""
+        if kind != "tuft":
+            shades, odds = zip(*(PINE_MIX if kind == "pine" else LEAF_MIX))
+            css_class = f' class="tm-{rng.choice(shades, p=odds)}"'
         uses.append(f'<use href="#{kind}" x="{x:.0f}" y="{y:.0f}"{css_class}/>')
     log.info("%d glyphs", len(uses))
     return "".join(uses)
