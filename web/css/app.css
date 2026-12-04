@@ -83,11 +83,16 @@ a { color: var(--river-deep); }
 .chart rect { fill: var(--river); }
 .chart text { fill: var(--muted); font: 11px var(--f-body); }
 
-.question { display: flex; flex-direction: column; gap: 8px; }
+.step { display: flex; flex-direction: column; gap: 20px; }
+.question { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0 0 8px; padding: 0; }
+.question legend { padding: 0; margin-bottom: 8px; }
 .opt {
-  appearance: none; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; cursor: pointer;
   border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 500 1rem var(--f-body);
 }
+.opt input { accent-color: var(--river); margin: 0; }
+.opt:has(input:checked) { border-color: var(--river); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
 .opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--surface)); }
 .opt.wrong { border-color: var(--bad); }
 .hint { font-size: .9rem; color: var(--bad); }
@@ -98,13 +103,15 @@ a { color: var(--river-deep); }
 }
 .wallet { display: flex; flex-direction: column; gap: 8px; }
 
-/* Demo wallet pass preview (stands in until passes are signed) */
-.demo-pass {
-  width: min(360px, calc(100vw - 32px)); padding: 16px; border: 0; border-radius: 20px;
-  background: var(--bg); color: var(--ink); display: flex; flex-direction: column; gap: 14px;
+.modal {
+  width: min(400px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 16px;
+  border: 0; border-radius: 20px; background: var(--bg); color: var(--ink);
+  display: flex; flex-direction: column; gap: 14px;
 }
-.demo-pass:not([open]) { display: none; }
-.demo-pass::backdrop { background: rgb(0 0 0 / .55); }
+.modal:not([open]) { display: none; }
+.modal::backdrop { background: rgb(0 0 0 / .55); }
+
+/* Demo wallet pass preview (stands in until passes are signed) */
 .demo-note { font-size: .8rem; color: var(--muted); text-align: center; }
 .pass { border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .pass-top { display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
