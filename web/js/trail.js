@@ -1,4 +1,5 @@
-// The only data the app reads. Swap to "../data/trail/trail-stops-v2.geojson" once issue #17 lands.
+// The only data the app reads. The site is served from web/, so once issue #17 lands, copy
+// data/trail/trail-stops-v2.geojson to web/data/ and point this at "data/trail-stops-v2.geojson".
 const DATA_URL = "fixtures/trail-stops-v2.geojson";
 const WALLET_URL = "wallet/manifest.json";
 
