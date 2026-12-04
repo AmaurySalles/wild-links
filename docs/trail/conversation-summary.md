@@ -2,6 +2,8 @@
 
 A readable summary of the working conversation behind this project, held on 3 December 2026, the day before the pitch. It records the ask, the decisions and what is still open, rather than the raw chat.
 
+> Later decisions (4 Dec): 1 collectible card per station, a free card deck for all 10, 4 quiz questions. See [user-journey.md](user-journey.md) and the wayfinder map (issue #2).
+
 ## The starting idea
 
 Build a geocaching-style walk through Luxembourg City using biodiversity open data:

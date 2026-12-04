@@ -4,6 +4,8 @@
 
 ## Summary
 
+> **Update 4 Dec 2026.** Draft: stations and animals are still being finalised. Each station gives 1 collectible digital card after a 4-question quiz; all 10 cards earn a free physical card deck at the Naturmusée (see [`user-journey.md`](user-journey.md)). Biomes now come from LIS-L 2024 land cover ([`CONTEXT.md`](../../CONTEXT.md)); stations 2, 7, 8 and 10 change Biome (`data/biomes/habitat_biomes.json`). River figures below quote the AGE slides; the raw LU-SW-BIO CSV wins (e.g. 30,289 minnows, not 86,344; round goby 633→703, not 685→1,438). Pipistrelle and wall lizard are sensitive species: Biome level only, no exact sightings.
+
 The trail is a roughly 6.5 km route (about 2.5 hours with stops, estimate) from the tourist office on Place Guillaume II to the Naturmusée in Grund. It goes west to the Municipal Park, north to Parc Pescatore, down the panoramic lift to Pfaffenthal and the Dräi Eechelen woods, along the Alzette in Clausen, up the Corniche, down into the Pétrusse valley and east along the stream into Grund. It has 10 stops: 3 river, 3 urban, 2 forest, 2 grassland/park, and finishes inside the museum that holds the data.
 
 The animals come from GBIF animal records inside a Luxembourg City box (lat 49.57 to 49.65, lon 6.07 to 6.19) since 2015: 55,675 records. The list is very bird-heavy, so I took the most-recorded species per habitat rather than the raw top 10, and swapped in a bat, a lizard and a squirrel so the card deck has variety. Every stop has at least one real 2026 sighting nearby unless marked **guess**.
@@ -31,7 +33,7 @@ Stops run in walking order from the tourist office. Coordinates are figurine spo
 | 9 | Walls along Rumm and Bisserweg, Grund | Urban | Common wall lizard | 49.6106, 6.1375 | 9 Apr 2026 Rumm (iNaturalist); 3 Mar 2026 Bisserweg | Records by month. Q: in which months will you not see one? A: winter months, to compute from GBIF |
 | 10 | Naturmusée, rue Münster, Grund, by the Alzette (finish) | River | Grey heron | 49.6096, 6.1346 | **guess** for Grund; 15 Jan 2026 Schläifmillen on the Alzette (MNHNL) | AGE electrofishing, 466 campaigns 2015–2025. Q: which fish is most numerous? A: minnow, 86,344 (stone loach 33,695; sculpin 25,940) |
 
-The tour ends at stop 10 inside the Naturmusée, which suits the finale: players collect the pin there and see where the data comes from (MNHNL collections and GBIF). The climbs are the panoramic lift (stop 3 to 4, downhill) and the Corniche (stop 5 to 6, uphill). Stops 7 to 9 backtrack a little along the Pétrusse, which is flat.
+The tour ends at stop 10 inside the Naturmusée, which suits the finale: players collect their card deck there and see where the data comes from (MNHNL collections and GBIF). The climbs are the panoramic lift (stop 3 to 4, downhill) and the Corniche (stop 5 to 6, uphill). Stops 7 to 9 backtrack a little along the Pétrusse, which is flat.
 
 ## Explore the data yourself
 

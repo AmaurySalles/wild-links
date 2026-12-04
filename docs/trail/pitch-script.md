@@ -12,7 +12,7 @@ Five minutes, six beats, with the live demo in the middle so it gets the most ti
 | 0:40–1:20 | The trail: 10 figurines, 4 habitats, start at the tourist office | Trail map | Speaker A |
 | 1:20–3:00 | Live demo: scan, card, chart, quiz, card unlocked | Phone mirrored on the projector | \[GUESS\] Speaker B |
 | 3:00–3:40 | The data behind it | Logos of the 4 sources | Speaker A |
-| 3:40–4:20 | 10 cards = a pin, and the final stop opens the data | Card album + "Explore the data" screen | Speaker B |
+| 3:40–4:20 | 10 cards = a free card deck, and the final stop opens the data | Card album + "Explore the data" screen | Speaker B |
 | 4:20–5:00 | How it is built, what's next, invitation | One slide, QR to the demo | Speaker A |
 
 Backup: record a 90-second screen video of the demo stop the night before, in case the Wi-Fi (GovTechLab network) or the phone mirroring fails.
@@ -33,11 +33,11 @@ Why this hook: it opens with real numbers from the AGE talk we all heard on Thur
 
 Script:
 
-> You pick up a trail card at the tourist office on Place Guillaume II. Your phone gives you a rough location, not an address. Somewhere on a wall there is a small figurine, and a QR code next to it. Ten of them, in four habitats: the river in the Grund, the fortress walls, the parks and the woods of the valleys. A six-kilometre loop, about two and a half hours, and you never leave the city. We picked the ten animals from 55,675 GBIF animal records for Luxembourg City since 2015.
+> You pick up the map of the ten figurines at the tourist office on Place Guillaume II. Your phone gives you a rough location, not an address. Somewhere on a wall there is a small figurine, and a QR code next to it. Ten of them, in four habitats: the river in the Grund, the fortress walls, the parks and the woods of the valleys. A six-kilometre loop, about two and a half hours, and you never leave the city. We picked the ten animals from 55,675 GBIF animal records for Luxembourg City since 2015.
 
 On screen: the trail map, with the 10 stops coloured by habitat.
 
-**The stops.** Animals are final. Spots marked \[GUESS\] still need a walk-through to confirm there is a suitable wall.
+**The stops.** Draft: stations and animals are still being finalised. Spots marked \[GUESS\] still need a walk-through to confirm there is a suitable wall.
 
 | # | Spot | Habitat | Animal |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ The demo is stop 10, the finish: the grey heron at the Naturmusée in the Grund,
    - "At what share of the 148 river sites was trout found?" Answer: 75%.
    - "Which non-native fish was counted most in 2020–2025?" Answer: round goby, which more than doubled (685 to 1,438).
    - "What share of sites had non-native species?" Answer: about half (51.9%).
-5. **Card unlocked.** Card 10 flips into full colour and completes the collection, 10 of 10, with a "Claim your trail pin at the Naturmusée reception" panel. Say: "That's the last one. The pin is waiting at the front desk." This hands straight over to part 5.
+5. **Card unlocked.** Card 10 flips into full colour and completes the collection, 10 of 10, with a "Collect your free card deck at the Naturmusée" panel. Say: "That's the last one. The real deck is waiting at the front desk." This hands straight over to part 5.
 
 Facts used come from the AGE presentation (2015–2025 electrofishing summary and invasive species slide). The demo page is live: \[river stop demo\](https://claude.ai/artifact/BpBo1nk2ZgubvAhRYtYTjG). Wrong answers can be retried, and a "Reset demo" link at the bottom of the last screen clears it before going on stage. Say "more than doubled" for the round goby, not "up 78%": the AGE table shows 685 to 1,438, so 78% would contradict the screen.
 
@@ -88,18 +88,18 @@ On screen: the four logos, with the line "all open, all reusable".
 
 &#91;GUESS\] Whether we pull live from the GBIF and iNaturalist APIs or use a snapshot exported on Thursday. A snapshot is safer for the demo; say "refreshed nightly" only if that is built.
 
-## 5. The pin and the way into the data (3:40–4:20)
+## 5. The card deck and the way into the data (3:40–4:20)
 
 Script:
 
-> Collect all ten cards and your album shows a one-time code. The trail ends at the Naturmusée, where you show it and get an enamel pin of the trail. But the real end of the tour is the last screen. It shows every dataset you used today, and it asks you one thing: next time you see a blue tit, log it on iNaturalist. You started the trail reading the data. You finish it adding to it.
+> Collect all ten cards and the trail ends at the Naturmusée, where you get the whole deck as real cards, for free. School classes get one anyway. But the real end of the tour is the last screen. It shows every dataset you used today, and it asks you one thing: next time you see a blue tit, log it on iNaturalist. You started the trail reading the data. You finish it adding to it.
 
 **How the reward works**
 
-1. Each passed quiz saves a card to the phone. No account needed.
-2. At 10 of 10, the album makes a single-use QR code.
-3. Staff at the Naturmusée front desk, the finish line, scan it on a simple web page. It marks the code as used and they hand over the pin or sticker.
-4. &#91;GUESS\] Partners: the Naturmusée hands out the pins at the finish, and the tourist office hands out trail cards at the start. Neither is confirmed.
+1. Each passed quiz (4 questions, hints, retry) saves that station's card to the phone. No account needed.
+2. At 10 of 10, staff at the Naturmusée front desk check the collection and hand over a free physical card deck. School children get one anyway.
+3. Reward for an incomplete collection: to define.
+4. &#91;GUESS\] Partners: the Naturmusée hands out the decks at the finish, and the tourist office hands out the map at the start. Neither is confirmed.
 
 **How players are pointed to the open data**
 
@@ -127,8 +127,8 @@ To confirm with you:
 
 - [ ] Who speaks? I assumed two speakers (A for story and data, B for the demo).
 - [ ] Pitch time: 16:00, or moved to 15:00 for the Bits & Biology evening in Belval?
-- [ ] Pin, sticker, or both? And is the tourist office meant as the hand-out point?
-- [ ] Confirm the four \[GUESS\] spots with a walk-through (stops 3, 4, 7, 10). The 10 animals are in.
+- [x] Reward: free physical card deck for 10 of 10 cards (4 Dec). Reward for incomplete collections still to define.
+- [ ] Confirm the four \[GUESS\] spots with a walk-through (stops 3, 4, 7, 10). Stations and animals are still being finalised.
 - [ ] Rehearse the demo on the live page once on the GovTechLab Wi-Fi, then press Reset demo.
 
 Questions peers may ask, with short answers:

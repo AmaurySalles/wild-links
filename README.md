@@ -2,13 +2,13 @@
 
 Physical artifacts around Luxembourg City. Scan a QR code → flashcard + live data from the relevant biodiversity databases. Users never go to a database; the database comes to them.
 
-Each station links the datasets for one spot: GBIF taxon keys, AGE water body code, biotope / Natura 2000 ID, invasive-species status, 3D model.
+Each station links the datasets for one spot: GBIF taxon keys, AGE water body code, biotope cadastre, land cover Biome, invasive-species status. Passing a station's 4-question quiz earns its collectible digital card; all 10 earn a free physical card deck at the Naturmusée. Journey: [`docs/trail/user-journey.md`](docs/trail/user-journey.md).
 
 Stakeholders: Administration de la gestion de l'eau (AGE), Musée national d'histoire naturelle (MNHNL).
 
 ## Layout
 - `planning/` — next steps
-- `docs/trail/` — hackathon trail concept: overview, 10-stop trail plan, pitch script, conversation summary
+- `docs/trail/` — hackathon trail concept: overview, user journey, 10-stop trail plan, pitch script, conversation summary
 - `web/` — prototype mobile pages: grey heron demo stop, Alzette river quiz
 - `data/trail/` — trail stops (GeoJSON) and dataset checklist
 - `docs/research/` — background research (Sketchfab / 3D data, dataset linkage)

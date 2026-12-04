@@ -6,6 +6,20 @@ Key: **Used** = the data itself is in our work · **Slide only** = we quote numb
 
 Slide files: **AGE** = AGE_PRES_Hackathon2026_THO_261130_1.0.pdf · **MNHNL** = hackathon x biodiv.pdf · **Event** = hackathon-biodiversity-v0.3.pdf
 
+## Update, 4 December 2026
+
+The pipeline (`python -m pipeline fetch`, see [`docs/plans/pipeline-skeleton.md`](../../docs/plans/pipeline-skeleton.md)) now holds raw snapshots in `data/sources/`, so the "Slide only" and "Gap" labels below are out of date for these:
+
+- **AGE LU-SW-BIO** (rows 1, 1a–1e): fish, macroinvertebrates, macrophytes, diatoms raw CSVs in `age_bio/`. Raw files win over the slides.
+- **AGE layers** (rows 2, 3): ecological status 2021, ecological potential, fish 2021, restoration measures, weirs, connectivity, flood zones in `age_layers/`.
+- **MNHNL checklists** (rows 5c, 5f, 11): LB bird names, reptile atlas, red lists (breeding birds, Odonata, Orthoptera, Amphibia), bats, in `mnhnl_checklists/`.
+- **Biotope cadastre** (row 5h) and remarkable trees, public forests, quiet areas in `anf_biotopes/`.
+- **GBIF** (row 5): 55,675 city animal records 2015–2026 in `gbif_occurrences/`.
+- **iNaturalist** (row 6): LU photos and month histograms in `inaturalist/`.
+- **neobiota.lu and GRIIS-LU** (row 12) in `invasives/`.
+- New, not in the slides: **LIS-L 2024 land cover** (`land_cover/`, defines the Biomes) and **EU annexes** (`eu_annexes/`, sensitive species).
+- Row 10 (3D scans): out of scope for now.
+
 ## Water agency data (AGE)
 
 | # | Dataset | Where to find it | Slide file | Status in our work |
