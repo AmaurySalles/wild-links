@@ -26,8 +26,8 @@ The request was for an overall plan, visuals for the cards and quizzes, a trail 
 The work ran as four parallel strands, then two follow-ups.
 
 1. **Pick 10 animals and map the trail.** 55,675 GBIF animal records for a Luxembourg City box since 2015 were ranked by species. Because the list is very bird-heavy, the most-recorded species per habitat were chosen rather than the raw top 10, with a bat, a lizard and a squirrel added for variety. Result: [trail-plan.md](trail-plan.md) and [trail-stops-v1.geojson](../../data/trail/trail-stops-v1.geojson).
-2. **Build one demo stop as a mobile page.** The grey heron stop at the Naturmusée, from QR landing to a gold card you keep. Original card design. Result: [alzette-stop.html](../../web/alzette-stop.html).
-3. **Chart river pollution and molluscs for the quiz.** Three charts and seven questions about the Alzette, using the fish and invasive species figures from the AGE slides. Result: [river-quiz.html](../../web/river-quiz.html).
+2. **Build one demo stop as a mobile page.** The grey heron stop at the Naturmusée, from QR landing to a gold card you keep. Original card design. Result: `alzette-stop.html`, since replaced by `web/station.html`.
+3. **Chart river pollution and molluscs for the quiz.** Three charts and seven questions about the Alzette, using the fish and invasive species figures from the AGE slides. Result: `river-quiz.html`, since replaced by `web/station.html`.
 4. **Draft the 5-minute pitch.** A timed script in six beats with the live demo in the middle. Result: [pitch-script.md](pitch-script.md).
 5. **Dataset checklist.** Every dataset named in the slides, marked as used, linked or a gap. Result: [datasets-checklist.md](../../data/trail/datasets-checklist.md) and a PDF version with links.
 

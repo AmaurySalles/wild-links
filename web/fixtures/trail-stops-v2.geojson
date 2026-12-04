@@ -1,0 +1,1545 @@
+{
+ "type": "FeatureCollection",
+ "fixture": "Placeholder for data/trail/trail-stops-v2.geojson until issue #17 lands. Not real content.",
+ "sources": [
+  {
+   "id": "gbif",
+   "title": "GBIF occurrence data, Luxembourg City",
+   "url": "https://www.gbif.org",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1307,
+     49.6106
+    ]
+   },
+   "properties": {
+    "habitat_id": 1,
+    "name": "Place Guillaume II (tourist office)",
+    "biome": "Town & stone",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2490719,
+     "scientific_name": "Turdus merula",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Blackbird"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2490719,
+      "scientific_name": "Turdus merula",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Blackbird"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h1-placeholder",
+      "kind": "bar",
+      "title": "Blackbird records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 1: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 1: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 1: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 1: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1219,
+     49.611
+    ]
+   },
+   "properties": {
+    "habitat_id": 2,
+    "name": "Municipal Park (Stadpark)",
+    "biome": "Woods & bushes",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2487879,
+     "scientific_name": "Cyanistes caeruleus",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Blue tit"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2487879,
+      "scientific_name": "Cyanistes caeruleus",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Blue tit"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h2-placeholder",
+      "kind": "bar",
+      "title": "Blue tit records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 2: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 2: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 2: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 2: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.13,
+     49.6157
+    ]
+   },
+   "properties": {
+    "habitat_id": 3,
+    "name": "Parc Pescatore above Pfaffenthal",
+    "biome": "Woods & bushes",
+    "spot_is_guess": true,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2492462,
+     "scientific_name": "Erithacus rubecula",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Robin"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2492462,
+      "scientific_name": "Erithacus rubecula",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Robin"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h3-placeholder",
+      "kind": "bar",
+      "title": "Robin records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 3: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 3: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 3: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 3: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.14,
+     49.618
+    ]
+   },
+   "properties": {
+    "habitat_id": 4,
+    "name": "Dräi Eechelen park woods",
+    "biome": "Woods & bushes",
+    "spot_is_guess": true,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 8211070,
+     "scientific_name": "Sciurus vulgaris",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Red squirrel"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 8211070,
+      "scientific_name": "Sciurus vulgaris",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Red squirrel"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h4-placeholder",
+      "kind": "bar",
+      "title": "Red squirrel records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 4: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 4: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 4: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 4: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1436,
+     49.613
+    ]
+   },
+   "properties": {
+    "habitat_id": 5,
+    "name": "Alzette in Clausen",
+    "biome": "River & banks",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 9761484,
+     "scientific_name": "Anas platyrhynchos",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Mallard"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 9761484,
+      "scientific_name": "Anas platyrhynchos",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Mallard"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h5-placeholder",
+      "kind": "bar",
+      "title": "Mallard records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 5: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 5: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 5: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 5: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.136,
+     49.6115
+    ]
+   },
+   "properties": {
+    "habitat_id": 6,
+    "name": "Chemin de la Corniche / Bock",
+    "biome": "Town & stone",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 5218465,
+     "scientific_name": "Pipistrellus pipistrellus",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Common pipistrelle"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 5218465,
+      "scientific_name": "Pipistrellus pipistrellus",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Common pipistrelle"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h6-placeholder",
+      "kind": "bar",
+      "title": "Common pipistrelle records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 6: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 6: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 6: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 6: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1275,
+     49.608
+    ]
+   },
+   "properties": {
+    "habitat_id": 7,
+    "name": "Pétrusse valley lawns below Pont Adolphe",
+    "biome": "Town & stone",
+    "spot_is_guess": true,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2478523,
+     "scientific_name": "Picus viridis",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Green woodpecker"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2478523,
+      "scientific_name": "Picus viridis",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Green woodpecker"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h7-placeholder",
+      "kind": "bar",
+      "title": "Green woodpecker records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 7: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 7: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 7: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 7: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1357,
+     49.6061
+    ]
+   },
+   "properties": {
+    "habitat_id": 8,
+    "name": "Pétrusse at Chapelle St-Quirin",
+    "biome": "Town & stone",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2475532,
+     "scientific_name": "Alcedo atthis",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Kingfisher"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2475532,
+      "scientific_name": "Alcedo atthis",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Kingfisher"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h8-placeholder",
+      "kind": "bar",
+      "title": "Kingfisher records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 8: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 8: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 8: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 8: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1375,
+     49.6106
+    ]
+   },
+   "properties": {
+    "habitat_id": 9,
+    "name": "Rumm / Bisserweg walls, Grund",
+    "biome": "Town & stone",
+    "spot_is_guess": false,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 2469188,
+     "scientific_name": "Podarcis muralis",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Common wall lizard"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 2469188,
+      "scientific_name": "Podarcis muralis",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Common wall lizard"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h9-placeholder",
+      "kind": "bar",
+      "title": "Common wall lizard records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 9: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 9: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 9: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 9: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1346,
+     49.6096
+    ]
+   },
+   "properties": {
+    "habitat_id": 10,
+    "name": "Naturmusée, Grund (finish)",
+    "biome": "Meadows & parks",
+    "spot_is_guess": true,
+    "find_hint": "TBD (content team)",
+    "habitat_card": {
+     "kid_text": "TBD (content team)",
+     "facts": [
+      {
+       "text": "TBD (content team)",
+       "source": "gbif"
+      }
+     ]
+    },
+    "collectible_card": {
+     "gbif_key": 9797180,
+     "scientific_name": "Ardea cinerea",
+     "names": {
+      "lb": "TBD (content team)",
+      "fr": "TBD (content team)",
+      "en": "Grey heron"
+     },
+     "kid_fact": "TBD (content team)",
+     "photo": null
+    },
+    "animals": [
+     {
+      "gbif_key": 9797180,
+      "scientific_name": "Ardea cinerea",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "Grey heron"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     },
+     {
+      "gbif_key": null,
+      "scientific_name": "TBD (content team)",
+      "names": {
+       "lb": "TBD (content team)",
+       "fr": "TBD (content team)",
+       "en": "TBD (content team)"
+      },
+      "kid_fact": "TBD (content team)",
+      "photo": null,
+      "season_months": [],
+      "sensitive": false
+     }
+    ],
+    "fun_facts": [
+     {
+      "text": "TBD (content team)",
+      "source": "gbif"
+     }
+    ],
+    "charts": [
+     {
+      "chart_id": "h10-placeholder",
+      "kind": "bar",
+      "title": "Grey heron records per year (placeholder numbers)",
+      "units": "records",
+      "source": "gbif",
+      "series": [
+       {
+        "label": "2020",
+        "value": 3
+       },
+       {
+        "label": "2021",
+        "value": 5
+       },
+       {
+        "label": "2022",
+        "value": 4
+       },
+       {
+        "label": "2023",
+        "value": 7
+       },
+       {
+        "label": "2024",
+        "value": 6
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Question 1 for station 10: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 2 for station 10: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 3 for station 10: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     },
+     {
+      "q": "Question 4 for station 10: TBD (content team)",
+      "options": [
+       "Answer A",
+       "Answer B",
+       "Answer C"
+      ],
+      "answer": 0,
+      "hint": "TBD (content team)",
+      "source": "gbif"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      6.1307,
+      49.6106
+     ],
+     [
+      6.1219,
+      49.611
+     ],
+     [
+      6.13,
+      49.6157
+     ],
+     [
+      6.14,
+      49.618
+     ],
+     [
+      6.1436,
+      49.613
+     ],
+     [
+      6.136,
+      49.6115
+     ],
+     [
+      6.1275,
+      49.608
+     ],
+     [
+      6.1357,
+      49.6061
+     ],
+     [
+      6.1375,
+      49.6106
+     ],
+     [
+      6.1346,
+      49.6096
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Walking order, tourist office to Naturmusée (straight lines, not the real path)"
+   }
+  }
+ ]
+}

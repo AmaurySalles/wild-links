@@ -1,0 +1,58 @@
+{
+ "formatVersion": 1,
+ "passTypeIdentifier": "pass.TBD",
+ "teamIdentifier": "TBD",
+ "serialNumber": "wildlinks-card-5",
+ "organizationName": "NaturTrail Lëtzebuerg",
+ "description": "Collectible card 5: Mallard",
+ "backgroundColor": "rgb(214, 235, 239)",
+ "foregroundColor": "rgb(18, 74, 94)",
+ "labelColor": "rgb(85, 112, 121)",
+ "generic": {
+  "primaryFields": [
+   {
+    "key": "animal",
+    "label": "Animal",
+    "value": "Mallard"
+   }
+  ],
+  "secondaryFields": [
+   {
+    "key": "station",
+    "label": "Station",
+    "value": "Alzette in Clausen"
+   }
+  ],
+  "auxiliaryFields": [
+   {
+    "key": "card",
+    "label": "Card",
+    "value": "5 of 10"
+   },
+   {
+    "key": "biome",
+    "label": "Habitat",
+    "value": "River & banks"
+   }
+  ],
+  "backFields": [
+   {
+    "key": "fact",
+    "label": "Fun fact",
+    "value": "TBD (content team)"
+   },
+   {
+    "key": "names",
+    "label": "Names",
+    "value": "LB: TBD (content team)\nFR: TBD (content team)\nEN: Mallard\nAnas platyrhynchos"
+   }
+  ]
+ },
+ "barcodes": [
+  {
+   "format": "PKBarcodeFormatQR",
+   "message": "wildlinks:card:5",
+   "messageEncoding": "iso-8859-1"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "formatVersion": 1,
+ "passTypeIdentifier": "pass.TBD",
+ "teamIdentifier": "TBD",
+ "serialNumber": "wildlinks-card-2",
+ "organizationName": "NaturTrail Lëtzebuerg",
+ "description": "Collectible card 2: Blue tit",
+ "backgroundColor": "rgb(214, 235, 239)",
+ "foregroundColor": "rgb(18, 74, 94)",
+ "labelColor": "rgb(85, 112, 121)",
+ "generic": {
+  "primaryFields": [
+   {
+    "key": "animal",
+    "label": "Animal",
+    "value": "Blue tit"
+   }
+  ],
+  "secondaryFields": [
+   {
+    "key": "station",
+    "label": "Station",
+    "value": "Municipal Park (Stadpark)"
+   }
+  ],
+  "auxiliaryFields": [
+   {
+    "key": "card",
+    "label": "Card",
+    "value": "2 of 10"
+   },
+   {
+    "key": "biome",
+    "label": "Habitat",
+    "value": "Woods & bushes"
+   }
+  ],
+  "backFields": [
+   {
+    "key": "fact",
+    "label": "Fun fact",
+    "value": "TBD (content team)"
+   },
+   {
+    "key": "names",
+    "label": "Names",
+    "value": "LB: TBD (content team)\nFR: TBD (content team)\nEN: Blue tit\nCyanistes caeruleus"
+   }
+  ]
+ },
+ "barcodes": [
+  {
+   "format": "PKBarcodeFormatQR",
+   "message": "wildlinks:card:2",
+   "messageEncoding": "iso-8859-1"
+  }
+ ]
+}

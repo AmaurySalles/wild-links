@@ -1,0 +1,146 @@
+/* Shared styles for the trail web app. */
+:root {
+  --bg: #eef4f4; --surface: #ffffff; --ink: #0f2a33; --muted: #557079; --line: #cfdfe1;
+  --river: #1d6f8a; --river-deep: #124a5e; --river-soft: #d6ebef;
+  --spot: #cf4a2a; --moss: #5d7f3a; --gold: #c99a2e;
+  --good: #2f7d4f; --bad: #b23a2a;
+  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-hand: "Patrick Hand", "Comic Sans MS", cursive;
+  /* Illustrated map: ink on paper, also read by web/img/trail-map.svg */
+  --map-paper: #f4ecdc; --map-street: #f1e0cb; --map-block: #f4ecdc; --map-water: #cfd9ef;
+  --map-ink: #22348c; --map-accent: #e2672f; --map-stop: #161616; --map-stop-ink: #f4ecdc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1a1f; --surface: #122830; --ink: #e3f0f2; --muted: #8fb0b8; --line: #23434d;
+    --river: #4fb1cf; --river-deep: #8fd3e6; --river-soft: #173a46;
+    --spot: #f07a5a; --moss: #9bc46a; --gold: #e2b950;
+    --map-paper: #161c2e; --map-street: #1e2640; --map-block: #161c2e; --map-water: #22325a;
+    --map-ink: #b8c4ee; --map-accent: #f08a55; --map-stop: #f4ecdc; --map-stop-ink: #161c2e;
+    --good: #6cc48f; --bad: #f08a78; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1a1f; --surface: #122830; --ink: #e3f0f2; --muted: #8fb0b8; --line: #23434d;
+  --river: #4fb1cf; --river-deep: #8fd3e6; --river-soft: #173a46;
+  --spot: #f07a5a; --moss: #9bc46a; --gold: #e2b950;
+  --good: #6cc48f; --bad: #f08a78; color-scheme: dark;
+  --map-paper: #161c2e; --map-street: #1e2640; --map-block: #161c2e; --map-water: #22325a;
+  --map-ink: #b8c4ee; --map-accent: #f08a55; --map-stop: #f4ecdc; --map-stop-ink: #161c2e;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+}
+h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: 1.8rem; line-height: 1.1; }
+h2 { font-size: 1.3rem; }
+p { margin: 0; }
+a { color: var(--river-deep); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.brand { font-family: var(--f-display); font-weight: 800; color: var(--river-deep); text-decoration: none; }
+.brand b { color: var(--spot); }
+
+.progress { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+.progress-bar { width: 90px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--river); }
+
+.wrap { max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.btn {
+  appearance: none; border: 0; border-radius: 14px; padding: 14px 18px; width: 100%;
+  font: 600 1rem var(--f-body); background: var(--river); color: #fff; cursor: pointer;
+  text-align: center; text-decoration: none; display: block;
+}
+.btn.ghost { background: transparent; color: var(--river-deep); border: 1.5px solid var(--line); }
+.btn[aria-disabled="true"], .btn[disabled] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.btn:focus-visible, .opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Map page */
+.map-page { display: flex; flex-direction: column; height: 100dvh; }
+#map { flex: 1; min-height: 300px; background: var(--map-paper); font-family: var(--f-body); }
+.stop {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--map-stop); color: var(--map-stop-ink); border: 2px solid var(--map-paper);
+  font: 1.05rem/1 var(--f-hand); box-shadow: 0 1px 0 2px color-mix(in srgb, var(--map-stop) 25%, transparent);
+}
+.stop.collected { background: var(--map-accent); color: #fff; }
+.trail-route { stroke: var(--map-stop); }
+#map .leaflet-popup-content-wrapper, #map .leaflet-popup-tip {
+  background: var(--map-paper); color: var(--map-ink); border: 1.5px solid var(--map-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--map-ink) 25%, transparent);
+}
+#map .leaflet-popup-content-wrapper { border-radius: 6px; }
+#map .leaflet-popup-content { font: 1.05rem/1.35 var(--f-hand); margin: 12px 16px; }
+#map .leaflet-popup-content a { color: var(--map-accent); font-weight: 600; }
+#map .leaflet-control-zoom a { background: var(--map-paper); color: var(--map-ink); border-color: var(--map-ink); }
+#map .leaflet-control-attribution { background: color-mix(in srgb, var(--map-paper) 85%, transparent); color: var(--map-ink); }
+#map .leaflet-control-attribution a { color: var(--map-ink); }
+
+/* Station page */
+.facts { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.source { font-size: .75rem; color: var(--muted); }
+.animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.animal { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.animal .tag { font-size: .72rem; color: var(--spot); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart rect { fill: var(--river); }
+.chart text { fill: var(--muted); font: 11px var(--f-body); }
+
+.step { display: flex; flex-direction: column; gap: 20px; }
+.question { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0 0 8px; padding: 0; }
+.question legend { padding: 0; margin-bottom: 8px; }
+.opt {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 500 1rem var(--f-body);
+}
+.opt input { accent-color: var(--river); margin: 0; }
+.opt:has(input:checked) { border-color: var(--river); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--surface)); }
+.opt.wrong { border-color: var(--bad); }
+.hint { font-size: .9rem; color: var(--bad); }
+
+.collectible {
+  border: 3px solid var(--river-deep); border-radius: 18px; padding: 18px; text-align: center;
+  background: var(--river-soft); display: flex; flex-direction: column; gap: 6px;
+}
+.wallet { display: flex; flex-direction: column; gap: 8px; }
+
+.modal {
+  width: min(400px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 16px;
+  border: 0; border-radius: 20px; background: var(--bg); color: var(--ink);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.modal:not([open]) { display: none; }
+.modal::backdrop { background: rgb(0 0 0 / .55); }
+
+/* Demo wallet pass preview (stands in until passes are signed) */
+.demo-note { font-size: .8rem; color: var(--muted); text-align: center; }
+.pass { border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pass-top { display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
+.pass-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+.pass-primary { font: 800 1.8rem var(--f-display); }
+.pass-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: .9rem; }
+.pass-qr { align-self: center; background: #fff; padding: 10px; border-radius: 8px; min-height: 20px; }
+.pass-code { text-align: center; font-family: var(--f-mono); }
+/* Apple-style: one coloured slab. Google-style: white card under a coloured header. */
+.demo-pass.apple .pass { background: #d6ebef; color: #124a5e; }
+.demo-pass.google .pass { background: #fff; color: #202124; border: 1px solid #dadce0; padding-top: 0; overflow: hidden; }
+.demo-pass.google .pass-top { margin: 0 -16px; padding: 14px 16px; background: #1d6f8a; color: #fff; }
+[hidden] { display: none !important; }

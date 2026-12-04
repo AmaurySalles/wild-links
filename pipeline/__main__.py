@@ -1,11 +1,11 @@
-"""CLI: python -m pipeline fetch [--source NAME ...] | list | biomes"""
+"""CLI: python -m pipeline fetch [--source NAME ...] | list | biomes | wallet | map"""
 import argparse
 import logging
 import sys
 
 from pyogrio.errors import DataSourceError
 
-from pipeline import biomes
+from pipeline import biomes, trail_map, wallet
 from pipeline.errors import SnapshotError, SourceFetchError
 from pipeline.http import HttpClient
 from pipeline.snapshot import Snapshot
@@ -39,6 +39,8 @@ def main() -> int:
     fetch_cmd.add_argument("--source", action="append", choices=[s.value for s in Source], help="repeatable; default: all")
     commands.add_parser("list", help="list sources")
     commands.add_parser("biomes", help="derive Biomes into data/biomes/ from the snapshots")
+    commands.add_parser("wallet", help="build Collectible card wallet passes into web/wallet/")
+    commands.add_parser("map", help="draw the illustrated trail map into web/img/")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.command == "list":
@@ -46,6 +48,12 @@ def main() -> int:
         return 0
     if args.command == "biomes":
         biomes.build()
+        return 0
+    if args.command == "map":
+        trail_map.build()
+        return 0
+    if args.command == "wallet":
+        wallet.build()
         return 0
     return fetch([Source(name) for name in args.source] if args.source else list(Source))
 
