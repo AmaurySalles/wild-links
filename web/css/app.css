@@ -8,7 +8,7 @@
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --f-hand: "Patrick Hand", "Comic Sans MS", cursive;
-  /* Illustrated map: ink on paper, also read by web/img/trail-map.svg */
+  /* Illustrated map, also read by web/img/trail-map.svg. Light in both themes on purpose. */
   --map-paper: #f4ecdc; --map-street: #f1e0cb; --map-block: #f4ecdc; --map-water: #cfd9ef;
   --map-ink: #22348c; --map-accent: #e2672f; --map-stop: #161616; --map-stop-ink: #f4ecdc;
 }
@@ -17,8 +17,6 @@
     --bg: #0b1a1f; --surface: #122830; --ink: #e3f0f2; --muted: #8fb0b8; --line: #23434d;
     --river: #4fb1cf; --river-deep: #8fd3e6; --river-soft: #173a46;
     --spot: #f07a5a; --moss: #9bc46a; --gold: #e2b950;
-    --map-paper: #161c2e; --map-street: #1e2640; --map-block: #161c2e; --map-water: #22325a;
-    --map-ink: #b8c4ee; --map-accent: #f08a55; --map-stop: #f4ecdc; --map-stop-ink: #161c2e;
     --good: #6cc48f; --bad: #f08a78; color-scheme: dark;
   }
 }
@@ -27,8 +25,6 @@
   --river: #4fb1cf; --river-deep: #8fd3e6; --river-soft: #173a46;
   --spot: #f07a5a; --moss: #9bc46a; --gold: #e2b950;
   --good: #6cc48f; --bad: #f08a78; color-scheme: dark;
-  --map-paper: #161c2e; --map-street: #1e2640; --map-block: #161c2e; --map-water: #22325a;
-  --map-ink: #b8c4ee; --map-accent: #f08a55; --map-stop: #f4ecdc; --map-stop-ink: #161c2e;
 }
 
 * { box-sizing: border-box; }
