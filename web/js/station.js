@@ -10,6 +10,8 @@ const h = habitats.find((x) => x.habitat_id === id);
 const story = h?.story ?? {};
 const animal = h?.animals[0];
 const name = h?.collectible_card.names.en;
+// Screen colours default to the kingfisher's; a story can override any of them.
+const tones = { hero: "cream", profile: "ink", sightings: "blue", stat: "ink", comparisons: [], ...story.tones };
 
 const ARROW_RIGHT = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ARROW_DOWN = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -23,6 +25,7 @@ if (!h) {
     </section>`;
 } else {
   document.title = `NaturTrail: ${name}`;
+  header.dataset.tone = tones.hero;
   const storyScreens = [
     hero(),
     profile(),
@@ -55,18 +58,8 @@ function showStep() {
   const step = wanted === "quiz" || (earned && (wanted === "got-it" || wanted === "card")) ? wanted : "story";
   for (const el of root.querySelectorAll(".step")) el.hidden = el.id !== `step-${step}`;
   if (step !== "story" || !wanted.startsWith("s")) scrollTo(0, 0);
-  updateTone();
+  root.querySelector("[data-collected-count]").textContent = collected().size;
 }
-
-// The fixed header takes the colours of whichever screen is under it.
-function updateTone() {
-  const under = document
-    .elementsFromPoint(innerWidth / 2, header.offsetHeight / 2)
-    .map((el) => el.closest("main [data-tone]"))
-    .find(Boolean);
-  if (under) header.dataset.tone = under.dataset.tone;
-}
-addEventListener("scroll", updateTone, { passive: true });
 
 function scrollLink(next) {
   return `<a class="scroll" href="#s${next}"><span class="scroll-label">Scroll</span> <span class="scroll-icon">${ARROW_DOWN}</span></a>`;
@@ -75,10 +68,10 @@ function scrollLink(next) {
 function hero() {
   const status = animal.status?.[0];
   return `
-    <section class="screen hero" data-tone="cream">
+    <section class="screen hero" data-tone="${tones.hero}">
       <div class="hero-art">
         ${story.hero_image ? `<img src="${esc(story.hero_image)}" alt="">` : ""}
-        ${status ? badge(status.level.replace("-", " ")) : ""}
+        ${status ? badge(status.level, story.badge_side) : ""}
       </div>
       <h1 class="display">${esc(name)}</h1>
       ${text(story.tagline, "lead")}
@@ -86,29 +79,29 @@ function hero() {
     </section>`;
 }
 
-function badge(label) {
+function badge(level, side = "left") {
   const points = Array.from({ length: 32 }, (_, i) => {
     const r = i % 2 ? 41 : 50;
     const a = (Math.PI * i) / 16;
     return `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
   }).join(" ");
   return `
-    <div class="badge">
+    <div class="badge ${esc(side)}" data-level="${esc(level)}">
       <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${points}"/></svg>
-      <span>${esc(label)}</span>
+      <span>${esc(level.replace("-", " "))}</span>
     </div>`;
 }
 
 function profile() {
   const tags = (story.tags ?? []).map((t) => `<li>${esc(t)}</li>`).join("");
   const photo = story.photo
-    ? `<figure class="photo">
+    ? `<figure class="photo ${esc(story.photo.layout ?? "")}">
         <img src="${esc(story.photo.url)}" alt="Photo of a ${esc(name.toLowerCase())}">
         <figcaption>Photo ${esc(story.photo.credit)}</figcaption>
       </figure>`
     : "";
   return `
-    <section class="screen profile" data-tone="ink">
+    <section class="screen profile" data-tone="${tones.profile}">
       <h2 class="title">${esc(name)}</h2>
       <p class="sci">${esc(animal.scientific_name)}</p>
       ${tags ? `<ul class="tags">${tags}</ul>` : ""}
@@ -128,11 +121,14 @@ function sightings() {
   const fetched = new Date(s.fetched).toLocaleString("en-GB", { month: "short", year: "numeric" });
   const src = sources.find((x) => x.id === s.source);
   return `
-    <section class="screen sightings" data-tone="blue">
+    <section class="screen sightings" data-tone="${tones.sightings}">
       ${eyebrow(copy.eyebrow)}
       <h2 class="title">${esc(copy.title)}</h2>
       ${text(copy.text, "lead")}
-      <p class="chip">Observations</p>
+      <div class="chart-head">
+        <p class="chip">Observations</p>
+        ${copy.legend ? `<p class="legend"><span class="legend-swatch"></span>${esc(copy.legend)}</p>` : ""}
+      </div>
       ${barChart(s.monthly_counts, copy.highlight)}
       <p class="chart-source">Source: ${src ? `<a href="${esc(src.url)}">iNaturalist</a>` : esc(s.source)},
         observations in ${esc(s.area)} (${esc(fetched)})</p>
@@ -182,9 +178,11 @@ function barChart(counts, highlight) {
 function stat() {
   if (!story.stat) return "";
   return `
-    <section class="screen stat" data-tone="ink">
+    <section class="screen stat" data-tone="${tones.stat}">
       ${art(story.stat.image)}
-      <p class="stat-value">${esc(story.stat.value)}</p>
+      ${story.stat.title
+        ? `<h2 class="display stat-title">${esc(story.stat.title)}</h2>`
+        : `<p class="stat-value">${esc(story.stat.value)}</p>`}
       ${text(story.stat.text, "lead")}
       <!--scroll-->
     </section>`;
@@ -192,10 +190,11 @@ function stat() {
 
 // Comparison screens alternate colour and whether the picture comes first.
 function comparison(c, i) {
-  const words = `${eyebrow(c.eyebrow)}<h2 class="title title-m">${esc(c.title)}</h2>${text(c.text, "lead")}`;
+  const words = `${eyebrow(c.eyebrow)}<h2 class="title${c.large ? "" : " title-m"}">${esc(c.title)}</h2>${text(c.text, "lead")}`;
   const imageFirst = i % 2 === 1;
+  const tone = tones.comparisons[i] ?? (imageFirst ? "lime" : "tomato");
   return `
-    <section class="screen comparison${imageFirst ? " image-first" : ""}" data-tone="${imageFirst ? "lime" : "tomato"}">
+    <section class="screen comparison${imageFirst ? " image-first" : ""}" data-tone="${tone}">
       ${imageFirst ? `${art(c.image)}<div class="words">${words}</div>` : `<div class="words">${words}</div>${art(c.image)}`}
       <!--scroll-->
     </section>`;
@@ -290,8 +289,8 @@ function gotIt() {
 function cardOverview() {
   return `
     <section class="screen card-overview" data-tone="ink">
-      ${eyebrow(`Card ${h.habitat_id} of ${habitats.length} collected`, "plain")}
-      <h2 class="title title-s">Your ${esc(name.toLowerCase())} card</h2>
+      <p class="eyebrow plain">Card <span data-collected-count></span> of ${habitats.length} collected</p>
+      <h2 class="title title-s">Your ${esc(story.short_name ?? name.toLowerCase())} card</h2>
       ${cardImage("large")}
       <div class="actions">
         <button class="cta" type="button" data-wallet>Add to wallet <span class="cta-icon">${ARROW_RIGHT}</span></button>

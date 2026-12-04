@@ -370,7 +370,7 @@
      "gbif_key": 2365685,
      "scientific_name": "Squalius cephalus",
      "names": {
-      "en": "Common chub"
+      "en": "European chub"
      }
     },
     "animals": [
@@ -378,10 +378,10 @@
       "gbif_key": 2365685,
       "scientific_name": "Squalius cephalus",
       "names": {
-       "en": "Common chub"
+       "en": "European chub"
       },
       "description": "A carp-family fish of European rivers, with distinctive orange fins, the chub starts life eating insects, then turns hunter, snapping crayfish and frogs. It spawns over gravel each spring.",
-      "observation": "The Common chub has been spotted here in the Alzette Valley around Grund and Clausen.",
+      "observation": "The European chub has been spotted here in the Alzette Valley around Grund and Clausen.",
       "fun_fact": "The chub is a river survivor! It can live in water that's too dirty for most other fish, and scientists study it to check how healthy a river is. However, surviving isn't the same as thriving, though: pollution still builds up in its gills and body.",
       "sensitive": false,
       "status": [
@@ -414,16 +414,91 @@
     },
     "quiz": [
      {
-      "q": "When scientists spot a chub how do they work out the fish's age?",
+      "q": "When scientists spot a chub, how do they work out the fish's age?",
       "options": [
-       "They measure the length of their orange fins",
-       "They measure how long it is, because bigger always means older",
-       "They count growth rings on its scales, just like rings in a tree trunk"
+       "They measure the length of its orange fins",
+       "They count growth rings on its scales, just like rings in a tree trunk",
+       "They measure how long it is, because bigger always means older"
       ],
-      "answer": 2,
+      "answer": 1,
       "source": "gbif"
      }
-    ]
+    ],
+    "story": {
+     "tagline": "The orange-finned river survivor lives right here, in the Alzette at Grund.",
+     "short_name": "chub",
+     "tones": {
+      "hero": "periwinkle",
+      "profile": "lime",
+      "sightings": "ink",
+      "stat": "blue",
+      "comparisons": [
+       "lime",
+       "tomato"
+      ]
+     },
+     "badge_side": "right",
+     "tags": [
+      "River & banks"
+     ],
+     "hero_image": "img/stations/5/hero.svg",
+     "card_image": "img/stations/5/card.svg",
+     "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/499770988/large.jpeg",
+      "credit": "(c) Andrée Weigel, some rights reserved (CC BY-NC)",
+      "licence": "cc-by-nc",
+      "observation_id": 278343791,
+      "source": "inaturalist",
+      "layout": "landscape"
+     },
+     "sightings": {
+      "eyebrow": "Chub sightings · Luxembourg",
+      "title": "You’re on the right spot!",
+      "text": "The European chub has been spotted here in the Alzette Valley around Grund and Clausen.",
+      "legend": "Chub",
+      "highlight": {
+       "from": 4,
+       "to": 8,
+       "label": "Apr – Aug"
+      }
+     },
+     "stat": {
+      "title": "Survivor!",
+      "text": "The chub can live in water that’s too dirty for most other fish, so scientists study it to check how healthy a river is.",
+      "image": "img/stations/5/survivor.svg"
+     },
+     "comparisons": [
+      {
+       "eyebrow": "But…",
+       "title": "Surviving isn’t the same as thriving",
+       "text": "Pollution still builds up in its gills and body.",
+       "image": "img/stations/5/pollution.svg",
+       "large": true
+      },
+      {
+       "eyebrow": "How healthy are our rivers?",
+       "title": "Many of Luxembourg’s rivers are struggling",
+       "text": "Each river gets a colour for its health: blue (high), green (good), yellow (moderate), orange (poor) and red (bad). This stretch of the Alzette hasn’t been rated in 5 years, but it’s likely orange or red. The chub copes; many other fish can’t.",
+       "image": "img/stations/5/map.svg"
+      }
+     ],
+     "quiz_intro": {
+      "title": "Think you know the chub?",
+      "text": "Answer one question right and its card joins your deck."
+     },
+     "question": {
+      "title": "How old is this chub?",
+      "text": "When scientists spot a chub, how do they work out the fish's age?",
+      "options": [
+       "They measure the length of its orange fins",
+       "They count growth rings on its scales, just like rings in a tree trunk",
+       "They measure how long it is, because bigger always means older"
+      ]
+     },
+     "correct": {
+      "text": "A chub’s scales grow a new ring every year, just like a tree trunk. Count the rings and you know its age."
+     }
+    }
    }
   },
   {
