@@ -18,7 +18,6 @@ const bounds = L.latLngBounds([-height, 0], [0, width]);
 
 const map = L.map("map", {
   crs: L.CRS.Simple,
-  minZoom: -3,
   maxZoom: 1.5,
   zoomSnap: 0.25,
   zoomDelta: 0.5,
@@ -42,13 +41,13 @@ if (route) {
   }).addTo(map);
 }
 
-const markers = habitats.map((h) => {
+habitats.forEach((h) => {
   const icon = L.divIcon({
     className: "",
     html: `<div class="stop${done.has(h.habitat_id) ? " collected" : ""}">${h.habitat_id}</div>`,
     iconSize: [30, 30],
   });
-  return L.marker(toLatLng(h.lonlat), { icon, title: h.name })
+  L.marker(toLatLng(h.lonlat), { icon, title: h.name })
     .bindPopup(
       `<strong>${esc(h.name)}</strong><br>${esc(h.biome)}<br>` +
         `<a href="${stationUrl(h.habitat_id)}">Open station</a>`,
@@ -56,11 +55,15 @@ const markers = habitats.map((h) => {
     .addTo(map);
 });
 
-// Never zoom out past the sheet's edges, so a portrait phone shows paper, not empty bands.
-const coverSheet = () => map.setMinZoom(map.getBoundsZoom(bounds, true));
-coverSheet();
-map.on("resize", coverSheet);
-map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [30, 30] });
+// The furthest zoom-out shows the whole sheet, whatever the screen shape.
+const limitZoom = () => {
+  // getBoundsZoom never returns less than the current minimum, so lower it first.
+  map.options.minZoom = -5;
+  map.setMinZoom(map.getBoundsZoom(bounds));
+};
+limitZoom();
+map.on("resize", limitZoom);
+map.fitBounds(bounds);
 
 async function loadSvg(url) {
   const res = await fetch(url);
