@@ -143,7 +143,7 @@ function showReward() {
 function walletButton(kind, label, href) {
   return href
     ? `<a class="btn" href="${esc(href)}">${label}</a>`
-    : `<button class="btn" data-demo-pass="${kind}">${label} (demo)</button>`;
+    : `<button class="btn" data-demo-pass="${kind}">${label}</button>`;
 }
 
 function openDemoPass(kind) {
