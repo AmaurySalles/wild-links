@@ -18,7 +18,6 @@ if (!h) {
       ${heading("")}
       ${habitatCard(h.habitat_card)}
       ${animals(h.animals)}
-      ${funFacts(h.fun_facts)}
       ${h.charts.map(chart).join("")}
       ${credits(h, sources)}
       <a class="btn" href="#quiz">Take quiz</a>
@@ -27,7 +26,7 @@ if (!h) {
     <section class="step" id="step-quiz" hidden>
       ${heading(" · Quiz")}
       <form class="panel" id="quiz">
-        <p class="muted small">Answer all ${h.quiz.length} questions to earn this station's card.</p>
+        <p class="muted small">${quizIntro(h.quiz.length)} to earn this station's card.</p>
       </form>
       <a class="btn ghost" href="#">Back to the story</a>
     </section>`;
@@ -52,6 +51,10 @@ function heading(suffix) {
     </section>`;
 }
 
+function quizIntro(count) {
+  return count === 1 ? "Answer the question" : `Answer all ${count} questions`;
+}
+
 function habitatCard(card) {
   return `
     <section class="panel">
@@ -69,6 +72,9 @@ function animals(list) {
         <strong>${esc(a.names.en)}</strong>
         <div class="small muted"><i>${esc(a.scientific_name)}</i></div>
         <div class="small">LB: ${esc(a.names.lb)} · FR: ${esc(a.names.fr)}</div>
+        <p>${esc(a.description)}</p>
+        ${animalNote("Seen here", a.observation)}
+        ${animalNote("Fun fact", a.fun_fact)}
         ${a.sensitive ? `<div class="tag">Protected, please don't disturb</div>` : ""}
       </div>`,
     )
@@ -76,10 +82,8 @@ function animals(list) {
   return `<section class="panel"><h2>Who lives here</h2><div class="animals">${items}</div></section>`;
 }
 
-function funFacts(facts) {
-  if (!facts.length) return "";
-  const items = facts.map((f) => `<li>${esc(f.text)}</li>`).join("");
-  return `<section class="panel"><h2>Fun facts</h2><ul class="facts">${items}</ul></section>`;
+function animalNote(label, text) {
+  return `<div><p class="eyebrow">${label}</p><p>${esc(text)}</p></div>`;
 }
 
 // Bar charts only for now; other chart kinds get added once issue #18 fixes the chart data.
@@ -153,7 +157,7 @@ function renderQuiz(form, questions) {
       } else {
         allRight = false;
         label.classList.add("wrong");
-        hint.textContent = `Hint: ${q.hint}`;
+        hint.textContent = q.hint ? `Hint: ${q.hint}` : "Not quite, try again.";
         hint.hidden = false;
       }
     });
@@ -230,7 +234,6 @@ function openDemoPass(kind) {
 function credits(habitat, allSources) {
   const used = new Set([
     ...habitat.habitat_card.facts.map((f) => f.source),
-    ...habitat.fun_facts.map((f) => f.source),
     ...habitat.charts.map((c) => c.source),
     ...habitat.quiz.map((q) => q.source),
   ]);

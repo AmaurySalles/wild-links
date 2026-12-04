@@ -95,8 +95,8 @@ a { color: var(--river-deep); }
 /* Station page */
 .facts { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .source { font-size: .75rem; color: var(--muted); }
-.animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-.animal { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.animals { display: flex; flex-direction: column; gap: 10px; }
+.animal { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .animal .tag { font-size: .72rem; color: var(--spot); }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart rect { fill: var(--river); }

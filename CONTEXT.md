@@ -18,7 +18,7 @@
 - **Quiz** — 4 questions per Habitat about its Data story, built from real data. Each question has a hint; wrong answers can be retried.
 - **Card deck** — free physical deck of the 10 Collectible cards, handed out at the Naturmusée to players who collected all 10. School children get one anyway. The reward for incomplete collections is not defined yet.
 - **Audience** — tourists and school children. All player-facing text is kid-friendly.
-- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, ~5 story `animals`, Chart data, `quiz` (4 questions); top-level `sources`. The only file the frontend reads. Exact shape: Card data format v2 ticket.
+- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, ~5 story `animals` (each with `description`, `observation`, `fun_fact`), Chart data, `quiz` (4 questions); top-level `sources`. The only file the frontend reads. Exact shape: Card data format v2 ticket.
 
 ## Rules
 

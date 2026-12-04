@@ -54,7 +54,9 @@
        "fr": "TBD (content team)",
        "en": "Blackbird"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -67,16 +69,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -202,7 +200,9 @@
        "fr": "TBD (content team)",
        "en": "Blue tit"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -215,16 +215,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -350,7 +346,9 @@
        "fr": "TBD (content team)",
        "en": "Robin"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -363,16 +361,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -498,7 +492,9 @@
        "fr": "TBD (content team)",
        "en": "Red squirrel"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -511,16 +507,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -646,7 +638,9 @@
        "fr": "TBD (content team)",
        "en": "Mallard"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -659,16 +653,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -794,7 +784,9 @@
        "fr": "TBD (content team)",
        "en": "Common pipistrelle"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -807,16 +799,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -942,7 +930,9 @@
        "fr": "TBD (content team)",
        "en": "Green woodpecker"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -955,16 +945,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -1058,7 +1044,7 @@
    "properties": {
     "habitat_id": 8,
     "name": "Pétrusse at Chapelle St-Quirin",
-    "biome": "Town & stone",
+    "biome": "Town & River",
     "spot_is_guess": false,
     "find_hint": "TBD (content team)",
     "habitat_card": {
@@ -1090,29 +1076,12 @@
        "fr": "TBD (content team)",
        "en": "Kingfisher"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "The common kingfisher is a small blue-and-orange bird found across Eurasia and North Africa, feeding mainly on fish caught by diving.",
+      "observation": "Kingfishers have been spotted twice in exactly this spot. Enjoy sightings from a distance and let these colourful birds go about their day undisturbed.",
+      "fun_fact": "It dives into the water at about 40 km/h. That’s as fast as a car driving through town, and almost as fast as Usain Bolt at full sprint. Then it has to stop in the water before it hits the bottom!",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "kid_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -1148,47 +1117,14 @@
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 8: TBD (content team)",
+      "q": "Why do you think kingfishers are spotted less often between February and July? What might they be doing during these months?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "Flying to Africa for the summer",
+       "Digging a tunnel in the river bank and raising its chicks",
+       "Sleeping in the mud until autumn"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 8: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 8: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 8: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
+      "answer": 1,
+      "hint": "",
       "source": "gbif"
      }
     ]
@@ -1238,7 +1174,9 @@
        "fr": "TBD (content team)",
        "en": "Common wall lizard"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -1251,16 +1189,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
@@ -1386,7 +1320,9 @@
        "fr": "TBD (content team)",
        "en": "Grey heron"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -1399,16 +1335,12 @@
        "fr": "TBD (content team)",
        "en": "TBD (content team)"
       },
-      "kid_fact": "TBD (content team)",
+      "description": "TBD (content team)",
+      "observation": "TBD (content team)",
+      "fun_fact": "TBD (content team)",
       "photo": null,
       "season_months": [],
       "sensitive": false
-     }
-    ],
-    "fun_facts": [
-     {
-      "text": "TBD (content team)",
-      "source": "gbif"
      }
     ],
     "charts": [
