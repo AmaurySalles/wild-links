@@ -15,14 +15,12 @@ Players start at the tourist office on Place Guillaume II and follow rough locat
 | [`data/trail/trail-stops-v1.geojson`](../../data/trail/trail-stops-v1.geojson) | The 10 stops as map points plus the walking order (open in geojson.io or uMap) |
 | [`data/trail/datasets-checklist.md`](../../data/trail/datasets-checklist.md) | Every dataset named in the hackathon slides, and whether the trail uses it yet |
 | [`data/trail/hackathon-datasets.pdf`](../../data/trail/hackathon-datasets.pdf) | The same dataset list as a PDF with links |
-| [`web/alzette-stop.html`](../../web/alzette-stop.html) | Demo stop 10 (grey heron at the Naturmusée) as a mobile page: scan, card, chart, quiz, collected card |
-| [`web/river-quiz.html`](../../web/river-quiz.html) | River charts and quiz about the Alzette (fish, invasive species, water quality) |
 | [`web/index.html`](../../web/index.html) | Web app skeleton: trail map with route, stations and card progress |
-| [`web/station.html`](../../web/station.html) | Web app skeleton: one page per station (`?id=N`, the QR target): data story, quiz, earned card, wallet buttons |
+| [`web/station.html`](../../web/station.html) | Web app skeleton: one page per station (`?id=N`, the QR target) in 3 steps: data story, quiz (`#quiz`), earned card popup with wallet buttons |
 | [`web/fixtures/trail-stops-v2.geojson`](../../web/fixtures/trail-stops-v2.geojson) | Placeholder v2 data with TBD content until issue #17 lands |
 | [`web/wallet/`](../../web/wallet/) | Wallet passes built by `python -m pipeline wallet` (unsigned without `WALLET_APPLE_*` / `WALLET_GOOGLE_*` credentials) |
 
-The two demo pages are single self-contained HTML files. Open them in a browser, ideally at phone width. The web app skeleton loads JSON, so serve it: `python -m http.server -d web`, then open http://localhost:8000.
+The web app loads JSON, so serve it: `python -m http.server 8080 -d web`, then open http://localhost:8080, ideally at phone width.
 
 ## The trail
 
@@ -54,4 +52,4 @@ See `data/trail/datasets-checklist.md` for the full list and the gaps.
 
 ## Status
 
-This is a hackathon prototype. One stop (the grey heron) is built end to end; the other nine are planned. The demo pages still use national figures from the AGE slides; the raw LU-SW-BIO file is now in `data/sources/age_bio/` and wins where they disagree.
+This is a hackathon prototype. The web app covers all 10 stations (map, station pages, quiz, card popup, demo wallet passes) but reads placeholder content from `web/fixtures/trail-stops-v2.geojson` until the real v2 file lands (issue #17).
