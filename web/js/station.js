@@ -18,6 +18,7 @@ if (!h) {
       ${heading("")}
       ${habitatCard(h.habitat_card)}
       ${animals(h.animals)}
+      ${seasonality(h.seasonality)}
       ${(h.charts ?? []).map(chart).join("")}
       ${credits(h, sources)}
       <a class="btn" href="#quiz">Take quiz</a>
@@ -102,6 +103,21 @@ function animalNote(label, text) {
   return `<div><p class="eyebrow">${label}</p><p>${esc(text)}</p></div>`;
 }
 
+function seasonality(s) {
+  if (!s) return "";
+  const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i));
+  const format = (date, month) => date.toLocaleString("en-US", { month });
+  const peak = months[s.monthly_counts.indexOf(Math.max(...s.monthly_counts))];
+  const total = s.monthly_counts.reduce((sum, count) => sum + count, 0);
+  return chart({
+    title: "When is it seen?",
+    units: "observations",
+    source: s.source,
+    note: `Most reports in ${format(peak, "long")}. Based on ${total} observations in ${s.area}, all years added together.`,
+    series: s.monthly_counts.map((value, i) => ({ label: format(months[i], "short"), value })),
+  });
+}
+
 // Bar charts only for now; other chart kinds get added once issue #18 fixes the chart data.
 function chart(c) {
   const max = Math.max(...c.series.map((s) => s.value), 1);
@@ -119,12 +135,13 @@ function chart(c) {
   return `
     <section class="panel chart">
       <h2>${esc(c.title)}</h2>
+      ${paragraph(c.note)}
       <svg viewBox="0 0 300 150" role="img" aria-label="${esc(c.title)}">${bars}</svg>
       <p class="source">Units: ${esc(c.units)} · Source: ${esc(c.source)}</p>
     </section>`;
 }
 
-// Answers are checked on Submit; wrong ones show their hint and can be changed and resubmitted.
+// Answers are checked on Submit; wrong ones can be changed and resubmitted.
 function renderQuiz(form, questions) {
   const blocks = questions.map((q, qi) => {
     const block = document.createElement("fieldset");
@@ -137,10 +154,10 @@ function renderQuiz(form, questions) {
           <label class="opt"><input type="radio" name="q${qi}" value="${oi}"> ${esc(o)}</label>`,
         )
         .join("")}
-      <p class="hint" hidden></p>`;
+      <p class="retry" hidden>Not quite, try again.</p>`;
     block.addEventListener("change", () => {
       block.querySelectorAll(".opt").forEach((l) => l.classList.remove("wrong"));
-      block.querySelector(".hint").hidden = true;
+      block.querySelector(".retry").hidden = true;
       updateSubmit();
     });
     form.appendChild(block);
@@ -165,16 +182,15 @@ function renderQuiz(form, questions) {
       const block = blocks[qi];
       const picked = block.querySelector("input:checked");
       const label = picked.closest(".opt");
-      const hint = block.querySelector(".hint");
+      const retry = block.querySelector(".retry");
       if (Number(picked.value) === q.answer) {
         label.classList.add("right");
         block.querySelectorAll("input").forEach((input) => (input.disabled = true));
-        hint.hidden = true;
+        retry.hidden = true;
       } else {
         allRight = false;
         label.classList.add("wrong");
-        hint.textContent = q.hint ? `Hint: ${q.hint}` : "Not quite, try again.";
-        hint.hidden = false;
+        retry.hidden = false;
       }
     });
     if (allRight) showReward();
@@ -250,6 +266,7 @@ function credits(habitat, allSources) {
   const used = new Set([
     ...(habitat.habitat_card?.facts ?? []).map((f) => f.source),
     ...(habitat.charts ?? []).map((c) => c.source),
+    ...(habitat.seasonality ? [habitat.seasonality.source] : []),
     ...habitat.animals.flatMap((a) => a.sources ?? []),
     ...habitat.animals.flatMap((a) => (a.status ?? []).map((s) => s.source)),
     ...habitat.quiz.map((q) => q.source),

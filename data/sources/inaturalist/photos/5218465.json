@@ -36,15 +36,15 @@
   "credit": "(c) tom-naturson, some rights reserved (CC BY-NC)"
  },
  {
-  "observation_id": 237815046,
-  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/423294255/medium.png",
-  "licence": "cc0",
-  "credit": "no rights reserved"
- },
- {
   "observation_id": 375790200,
   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/687035877/medium.jpg",
   "licence": "cc-by",
   "credit": "(c) Michel Frisch, some rights reserved (CC BY)"
+ },
+ {
+  "observation_id": 237815046,
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/423294255/medium.png",
+  "licence": "cc0",
+  "credit": "no rights reserved"
  }
 ]

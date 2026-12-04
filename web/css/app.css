@@ -121,7 +121,7 @@ a { color: var(--river-deep); }
 .opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
 .opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--surface)); }
 .opt.wrong { border-color: var(--bad); }
-.hint { font-size: .9rem; color: var(--bad); }
+.retry { font-size: .9rem; color: var(--bad); }
 
 .collectible {
   border: 3px solid var(--river-deep); border-radius: 18px; padding: 18px; text-align: center;

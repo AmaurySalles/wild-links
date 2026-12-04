@@ -8,17 +8,17 @@
 - **Figurine** — the physical marker with a QR code placed at a Habitat.
   _Avoid_: Artifact.
 - **Trail** — the walking order of the 10 Habitats, ending at the Naturmusée.
-- **Data story** — the page a QR scan opens: Habitat card, the story animal with its sightings and fun fact, Charts, then the Quiz.
+- **Data story** — the page a QR scan opens: Habitat card, the story animal with its sightings and fun fact, its seasonality, Charts, then the Quiz.
 - **Habitat card** — info flashcard about the Habitat from a wildlife perspective: wildlife corridors, restoration projects, qualitative data about the local environment. Real data only.
   _Avoid_: Stop card.
 - **Story animal** — the animal found in the Habitat's Biome and featured in its Data story. 1 per Habitat, the same animal as on its Collectible card.
 - **Collectible card** — the one digital animal card a player earns at a Habitat by passing its Quiz. 1 per Habitat, 10 in all, each a common city animal. Which animals is not final.
   _Avoid_: Animal card (ambiguous with story animals).
 - **Chart** — an interactive data visualisation in the Data story, built from a snapshot (e.g. water pollution, mollusc populations, blue tit sightings). A Quiz question can be about it.
-- **Quiz** — 1 question per Habitat about its Data story, built from real data. The question has a hint; wrong answers can be retried.
+- **Quiz** — 1 question per Habitat about its Data story, built from real data. No hints; wrong answers can be retried.
 - **Card deck** — free physical deck of the 10 Collectible cards, handed out at the Naturmusée to players who collected all 10. School children get one anyway. The reward for incomplete collections is not defined yet.
 - **Audience** — tourists and school children. All player-facing text is kid-friendly.
-- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, `animals` (a list holding the 1 story animal, with `description`, `observation`, `fun_fact`, and conservation `status`, shown at the top of the station page), Chart data, `quiz` (a list holding 1 question); top-level `sources`. Fields without content yet are left out, not filled with placeholders. The only file the frontend reads. Exact shape: Card data format v2 ticket.
+- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, `animals` (a list holding the 1 story animal, with `description`, `observation`, `fun_fact`, and conservation `status`, shown at the top of the station page), `seasonality` (iNaturalist observations per calendar month in Luxembourg), Chart data, `quiz` (a list holding 1 question); top-level `sources`. Fields without content yet are left out, not filled with placeholders. The only file the frontend reads. Exact shape: Card data format v2 ticket.
 
 ## Rules
 
