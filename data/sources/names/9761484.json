@@ -1,0 +1,19 @@
+{
+ "gbif_key": 9761484,
+ "scientific_name": "Anas platyrhynchos",
+ "wikidata": "Q25348",
+ "labels": {
+  "fr": "Canard colvert",
+  "de": "Stockente",
+  "en": "mallard",
+  "lb": "Wëll Int"
+ },
+ "wikipedia": {
+  "dewiki": "Stockente",
+  "enwiki": "Mallard",
+  "frwiki": "Canard colvert"
+ },
+ "inaturalist_taxon_id": "6930",
+ "iucn_taxon_id": "22680186",
+ "iucn_status_item": "Q211005"
+}

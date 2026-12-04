@@ -1,0 +1,154 @@
+{
+ "source": "inaturalist",
+ "fetched_at": "2026-12-03T21:51:24+00:00",
+ "licence": "per photo (see licence field); counts CC0",
+ "files": [
+  {
+   "path": "histograms/2469188.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=55990&place_id=8147",
+   "sha256": "9b9015cc56c59d2e18b8c8404c0b1d850ed4d0257afc705a2a2bac7cbac16998",
+   "bytes": 129,
+   "rows": null
+  },
+  {
+   "path": "histograms/2475532.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=2599&place_id=8147",
+   "sha256": "2eb909e42705b6ba3ef148c41ed1c2b8c7c712fe14810e20a6e23d06038bde9a",
+   "bytes": 125,
+   "rows": null
+  },
+  {
+   "path": "histograms/2478523.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=144243&place_id=8147",
+   "sha256": "0bbe343601425c4266932fa43c24fccea10ebcd423676d7073f63d2b7cde90fe",
+   "bytes": 125,
+   "rows": null
+  },
+  {
+   "path": "histograms/2487879.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=144849&place_id=8147",
+   "sha256": "bc30d9a1c6de338bcb4a959ab831ec4f5b48812da89f079a57c9a4de3ff73471",
+   "bytes": 134,
+   "rows": null
+  },
+  {
+   "path": "histograms/2490719.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=12716&place_id=8147",
+   "sha256": "a0c17a7a5aa304663f814e94a531f58438afb475894cbd7d1abd4190501eb62e",
+   "bytes": 132,
+   "rows": null
+  },
+  {
+   "path": "histograms/2492462.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=13094&place_id=8147",
+   "sha256": "e15ef931e09ebc804245d927ec0a90d91ea101fedf9ea1b985eaba9373e7d91f",
+   "bytes": 133,
+   "rows": null
+  },
+  {
+   "path": "histograms/5218465.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=40364&place_id=8147",
+   "sha256": "c0ee8faaca7b3010d4b10725170f2277a7caacd1f183fcbb0c6c76ad40566a94",
+   "bytes": 114,
+   "rows": null
+  },
+  {
+   "path": "histograms/8211070.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=46001&place_id=8147",
+   "sha256": "33903bee7bd86e5dfc3f650c7a713702485db332ff20257bf6de8cb2867902c2",
+   "bytes": 128,
+   "rows": null
+  },
+  {
+   "path": "histograms/9761484.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=6930&place_id=8147",
+   "sha256": "59d80691587b678e08f456085c9c5c89cbfd5176b12ed600cebd72c2e3a8b88b",
+   "bytes": 137,
+   "rows": null
+  },
+  {
+   "path": "histograms/9797180.json",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=4954&place_id=8147",
+   "sha256": "39b5bd81d9078297200c25bd2d8363b6d3686411c7ab8e0c9c25fbdc1ac3c07f",
+   "bytes": 137,
+   "rows": null
+  },
+  {
+   "path": "photos/2469188.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=55990",
+   "sha256": "a0a3dd8d26024f708120f1b6b546860ffc2fbd92910cf77ba45e7bcb4521d602",
+   "bytes": 6359,
+   "rows": 30
+  },
+  {
+   "path": "photos/2475532.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=2599",
+   "sha256": "2fd98d3a6cb4d8896eab030df6c20d2e76d440eee4bdb83cb2655379301034e4",
+   "bytes": 6400,
+   "rows": 30
+  },
+  {
+   "path": "photos/2478523.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=144243",
+   "sha256": "1fa2dd9b2b802b151022e695f110510273feb861d1e25a6da067835b6fa2f31f",
+   "bytes": 6283,
+   "rows": 30
+  },
+  {
+   "path": "photos/2487879.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=144849",
+   "sha256": "40caf83c336c4036a7e810588785df18f6a744c76ba76762064d673ea386ed91",
+   "bytes": 6350,
+   "rows": 30
+  },
+  {
+   "path": "photos/2490719.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=12716",
+   "sha256": "aafcbc73af30681d8902ffa29d5f80be6a3332c0533ac0620353218d4dfa3bfc",
+   "bytes": 6348,
+   "rows": 30
+  },
+  {
+   "path": "photos/2492462.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=13094",
+   "sha256": "a84d5f2c75ee57ef3619246310b67cef277f3a7fdb3a81fa501658132f6b8972",
+   "bytes": 6323,
+   "rows": 30
+  },
+  {
+   "path": "photos/5218465.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=40364",
+   "sha256": "6a6aad583ca40dd93c7b32387b8c09b86f572af46a193331d32335dc2cfcae5a",
+   "bytes": 1640,
+   "rows": 8
+  },
+  {
+   "path": "photos/8211070.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=46001",
+   "sha256": "9bf1d2f69e33484259b768e13c2fc2ace0f3a8876f3f947e5b179bb9e4eb30b1",
+   "bytes": 6257,
+   "rows": 30
+  },
+  {
+   "path": "photos/9761484.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=6930",
+   "sha256": "aed3fac7d01878bab8fc908d586481471c21d0ffc0ecfa0557e7b0a31d9298c1",
+   "bytes": 6380,
+   "rows": 30
+  },
+  {
+   "path": "photos/9797180.json",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=4954",
+   "sha256": "3a3856aa98ef7b05a1dd13bdfbf469747f60b572f68af688595aec5c00c65bdc",
+   "bytes": 6306,
+   "rows": 30
+  },
+  {
+   "path": "species_counts.json",
+   "url": "https://api.inaturalist.org/v1/observations/species_counts",
+   "sha256": "9ea3fd2a5f3922e8a17aff478dddc6d5ab68d8401b60171f50c659b44dce53ed",
+   "bytes": 6195411,
+   "rows": 4195
+  }
+ ]
+}

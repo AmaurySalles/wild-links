@@ -1,0 +1,98 @@
+{
+ "source": "age_layers",
+ "fetched_at": "2026-12-03T21:52:43+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "bio-poissons-2021.geojson",
+   "url": "https://download.data.public.lu/resources/bio-poissons-2021/20251009-011132/fische-2021.geojson",
+   "sha256": "19ad9afad3ad56b9ae029097adaea2560241966dcb3a246568c2721e3b3e367c",
+   "bytes": 117419,
+   "rows": 8
+  },
+  {
+   "path": "cartographie-des-ouvrages-transversaux-2021.geojson",
+   "url": "https://download.data.public.lu/resources/cartographie-des-ouvrages-transversaux-2021/20240801-030259/querbauwerke-2021.geojson",
+   "sha256": "da4c722c2c00b7865b0ab509fc679af0ccf95f3227e7b1339bddb78839f6a0ca",
+   "bytes": 26533,
+   "rows": 42
+  },
+  {
+   "path": "cartographie-du-milieu-physique-2021-evaluation-en-5-classes.geojson",
+   "url": "https://download.data.public.lu/resources/cartographie-du-milieu-physique-2021-evaluation-en-5-classes/20251009-011409/strukturgutekartierung-2021-5-stufige-bewertung-.geojson",
+   "sha256": "ea902619f7b0ec7912f8a893d0b0fcf1497b58f1be6f19a60913ce5933d5e32a",
+   "bytes": 341206,
+   "rows": 354
+  },
+  {
+   "path": "concept-of-aquatic-habitat-connectivity.geojson",
+   "url": "https://download.data.public.lu/resources/concept-of-aquatic-habitat-connectivity/20250107-093237/eau-strahlwirkungskonzept.geojson",
+   "sha256": "4cf11635a01dd879131a317ca5fd61c09d9e6249ad2157581ff9858a1f533fb5",
+   "bytes": 109929,
+   "rows": 49
+  },
+  {
+   "path": "eq-biologiques-bio-appreciation-globale-2021.geojson",
+   "url": "https://download.data.public.lu/resources/eq-biologiques-bio-appreciation-globale-2021/20251009-011611/biologische-qk-gesamtbewertung-2021.geojson",
+   "sha256": "4d7e89f5d4d222cdeddc7e662913bbfa2931d6f369b086290423d0ed58788fd2",
+   "bytes": 117478,
+   "rows": 8
+  },
+  {
+   "path": "flood-hazard-maps-100-year-flood.geojson",
+   "url": "https://download.data.public.lu/resources/flood-hazard-maps-100-year-flood/20220613-154835/hwgk2021-hq100.geojson",
+   "sha256": "38233c1342c4f0a4cc27dadb57d0998ba07d73db80a7331c25289d26e03b6c05",
+   "bytes": 1657095,
+   "rows": 1
+  },
+  {
+   "path": "floodplain-1995-flood-event-alzette.geojson",
+   "url": "https://download.data.public.lu/resources/floodplain-1995-flood-event-alzette/20240914-030459/uesg-alzette-1995.geojson",
+   "sha256": "59bd7df3c7dcfcce9a7c6dcf5b8076c8bb67542e6c1772f36c3d01ffbda11cbc",
+   "bytes": 157156,
+   "rows": 22
+  },
+  {
+   "path": "introduction-delements-structurels-dans-le-lit-du-cours-deau.geojson",
+   "url": "https://download.data.public.lu/resources/introduction-delements-structurels-dans-le-lit-du-cours-deau/20251009-011304/einbau-von-strukturelementen-in-sohle.geojson",
+   "sha256": "45a1a8f537e5084758a0dd9c8e47b2f2677828170e379b39bf9f4f8e8a4c1895",
+   "bytes": 24319,
+   "rows": 10
+  },
+  {
+   "path": "letat-ecologique-des-masses-deaux-de-surface-2021.geojson",
+   "url": "https://download.data.public.lu/resources/etat-ecologique-2021/20240112-151059/okologischer-zustand-2021.geojson",
+   "sha256": "379ac27457015f10515554c1d7ec56ca3a75f003fe1cac0bf1b878f8793bcba0",
+   "bytes": 117503,
+   "rows": 8
+  },
+  {
+   "path": "masses-deau-de-surface-2021-cours-deau.geojson",
+   "url": "https://download.data.public.lu/resources/masses-deau-de-surface-2021-cours-deau/20251009-010519/erheblich-veranderte-wk-2021.geojson",
+   "sha256": "a06c3384dce4347a9c25b2c7a67602f8bf40fda998af7669e657ef0f3bfc3c05",
+   "bytes": 115713,
+   "rows": 8
+  },
+  {
+   "path": "potentiel-ecologique-2021.geojson",
+   "url": "https://download.data.public.lu/resources/potentiel-ecologique-2021/20251009-011317/okologisches-potenzial-2021.geojson",
+   "sha256": "6a05bc1b7fea979b5cca231b808477be4b045a4c3f3368b57bb80d7d3851eee1",
+   "bytes": 39379,
+   "rows": 2
+  },
+  {
+   "path": "remeandrage-et-restauration-du-lit-du-cours-deau.geojson",
+   "url": "https://download.data.public.lu/resources/remeandrage-et-restauration-du-lit-du-cours-deau/20251009-010506/wiederherstellung-von-naturnaher-laufentwicklung-und-gewasserbett.geojson",
+   "sha256": "35d1c141d81b03734993e8018c117530be0b8a146ab10bf3c088fb8595502767",
+   "bytes": 26872,
+   "rows": 6
+  },
+  {
+   "path": "retablissement-et-protection-de-conditions-hydrologiques-proche-de-letat-naturel.geojson",
+   "url": "https://download.data.public.lu/resources/retablissement-et-protection-de-conditions-hydrologiques-proche-de-letat-naturel/20251009-011435/widerherstellung-und-sicherung-naturnaher-abflussverhaltnisse.geojson",
+   "sha256": "bdbfad484efa4b214083fb101e214d0d2f3a2144d01b511d752294c1ec87d06d",
+   "bytes": 3548,
+   "rows": 7
+  }
+ ]
+}

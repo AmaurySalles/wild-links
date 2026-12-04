@@ -1,0 +1,19 @@
+{
+ "gbif_key": 8211070,
+ "scientific_name": "Sciurus vulgaris",
+ "wikidata": "Q4388",
+ "labels": {
+  "de": "Eurasisches Eichhörnchen",
+  "fr": "écureuil roux",
+  "en": "Eurasian Red Squirrel",
+  "lb": "Kaweechelchen"
+ },
+ "wikipedia": {
+  "dewiki": "Eurasisches Eichhörnchen",
+  "enwiki": "Red squirrel",
+  "frwiki": "Écureuil roux"
+ },
+ "inaturalist_taxon_id": "46001",
+ "iucn_taxon_id": "20025",
+ "iucn_status_item": "Q211005"
+}

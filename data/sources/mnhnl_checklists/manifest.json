@@ -1,0 +1,56 @@
+{
+ "source": "mnhnl_checklists",
+ "fetched_at": "2026-12-03T20:35:54+00:00",
+ "licence": "CC0-1.0",
+ "files": [
+  {
+   "path": "atlas_reptiles.json",
+   "url": "https://www.gbif.org/dataset/c2022eff-bb19-43d2-addd-10658b3d95fd",
+   "sha256": "30e2d9486db9af259f67869eed5716ed7987fca6b0a31026b7e9103136522ffb",
+   "bytes": 13157,
+   "rows": 15
+  },
+  {
+   "path": "checklist_amphibia_2003.json",
+   "url": "https://www.gbif.org/dataset/ee21b5af-548b-4bb3-b715-de602a2f2b8c",
+   "sha256": "8c69961ce7cafcb70d6daf66c59334b77ed07851efe17270bde10f670513192c",
+   "bytes": 21002,
+   "rows": 17
+  },
+  {
+   "path": "checklist_bats_2002.json",
+   "url": "https://www.gbif.org/dataset/63b44d28-d6d1-4993-be93-8ba1c98476d1",
+   "sha256": "252249b13709323321c5d5a5345ff9e84364fd4b213661692d0e9bb75631bdc7",
+   "bytes": 34894,
+   "rows": 33
+  },
+  {
+   "path": "common_bird_names_lb.json",
+   "url": "https://www.gbif.org/dataset/90c3329b-7e4e-4694-bdea-23402de47459",
+   "sha256": "7030f6cf00b542e1a6a79c013799674cf1b6e6459d9d5e192956319ade1c8b16",
+   "bytes": 652116,
+   "rows": 592
+  },
+  {
+   "path": "redlist_breeding_birds_2019.json",
+   "url": "https://www.gbif.org/dataset/3e1c76e4-34c5-4c63-bb75-0b686ec0de09",
+   "sha256": "10539e1aeb186718bd726398a8cac516c7736fccbee06ba1e323d93834ffb637",
+   "bytes": 274349,
+   "rows": 217
+  },
+  {
+   "path": "redlist_odonata_2006.json",
+   "url": "https://www.gbif.org/dataset/3b66b40e-16bc-41e7-a12a-73eeec006720",
+   "sha256": "5b2049ffee0dfb7324d8f57cbc891c1554179d22ff8773aa19b22fe61ac7fafc",
+   "bytes": 140384,
+   "rows": 101
+  },
+  {
+   "path": "redlist_orthoptera_2003.json",
+   "url": "https://www.gbif.org/dataset/5e59b985-2924-496d-a509-f0e29982dfad",
+   "sha256": "1ba1898eeb3d2d51d994d672e54f5966198e8c6a43251c2796c1b2ce451837bb",
+   "bytes": 125400,
+   "rows": 96
+  }
+ ]
+}

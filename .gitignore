@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 .env
 data/fetch.log
+.claude/
+data/sources/_cache/

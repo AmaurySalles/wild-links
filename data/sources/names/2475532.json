@@ -1,0 +1,20 @@
+{
+ "gbif_key": 2475532,
+ "scientific_name": "Alcedo atthis",
+ "wikidata": "Q79915",
+ "labels": {
+  "lb": "Äisvull",
+  "fr": "Martin-pêcheur d'Europe",
+  "de": "Eisvogel",
+  "en": "Common Kingfisher"
+ },
+ "wikipedia": {
+  "dewiki": "Eisvogel",
+  "enwiki": "Common kingfisher",
+  "frwiki": "Martin-pêcheur d'Europe",
+  "lbwiki": "Äisvull"
+ },
+ "inaturalist_taxon_id": "2599",
+ "iucn_taxon_id": "22683027",
+ "iucn_status_item": "Q211005"
+}

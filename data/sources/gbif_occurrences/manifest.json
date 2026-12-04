@@ -1,0 +1,14 @@
+{
+ "source": "gbif_occurrences",
+ "fetched_at": "2026-12-03T21:50:24+00:00",
+ "licence": "per record: CC0-1.0 / CC-BY-4.0 / CC-BY-NC-4.0 (see license column)",
+ "files": [
+  {
+   "path": "occurrences.csv.gz",
+   "url": "https://api.gbif.org/v1/occurrence/search?decimalLatitude=49.57,49.65&decimalLongitude=6.07,6.19&kingdomKey=1&hasCoordinate=true&hasGeospatialIssue=false&year=2015,2026",
+   "sha256": "7801fd2873a46dbcbf42cbd06852688640fcc1cc6b687ebe2893e9e71a295df3",
+   "bytes": 1330324,
+   "rows": 55675
+  }
+ ]
+}
