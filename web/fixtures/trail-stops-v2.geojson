@@ -7,6 +7,30 @@
    "title": "GBIF occurrence data, Luxembourg City",
    "url": "https://www.gbif.org",
    "licence": "CC BY 4.0"
+  },
+  {
+   "id": "wikipedia",
+   "title": "Wikipedia species articles (English)",
+   "url": "https://en.wikipedia.org",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wikidata",
+   "title": "Wikidata conservation status",
+   "url": "https://www.wikidata.org",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "eu_annexes",
+   "title": "EU Birds and Habitats Directive annexes",
+   "url": "https://www.checklistbank.org/dataset/314304",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "lu_redlist",
+   "title": "Red List of breeding birds of Luxembourg 2019 (MNHNL checklists)",
+   "url": "https://www.gbif.org/dataset/3e1c76e4-34c5-4c63-bb75-0b686ec0de09",
+   "licence": "CC0 1.0"
   }
  ],
  "features": [
@@ -24,134 +48,48 @@
     "name": "Place Guillaume II (tourist office)",
     "biome": "Town & stone",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2490719,
      "scientific_name": "Turdus merula",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Blackbird"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2490719,
       "scientific_name": "Turdus merula",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Blackbird"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h1-placeholder",
-      "kind": "bar",
-      "title": "Blackbird records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The blackbird is a kind of thrush. Males are black with a yellow beak and a yellow ring around the eye, while females are mostly dark brown. It eats insects, earthworms, berries and fruit.",
+      "observation": "People have recorded blackbirds 80 times within 300 m of this square since 2015. Across the city, they are reported most often in April.",
+      "fun_fact": "Blackbirds can copy sounds they hear around them: other birds' songs, people whistling and even car alarms!",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 1: TBD (content team)",
+      "q": "You spot a dark brown bird with the same shape as a blackbird. Who could it be?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "A female blackbird",
+       "A male blackbird in his best feathers",
+       "A blackbird that needs a bath"
       ],
       "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 1: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 1: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 1: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "hint": "Males and females do not wear the same colours.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -170,134 +108,48 @@
     "name": "Municipal Park (Stadpark)",
     "biome": "Woods & bushes",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2487879,
      "scientific_name": "Cyanistes caeruleus",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Blue tit"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2487879,
       "scientific_name": "Cyanistes caeruleus",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Blue tit"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h2-placeholder",
-      "kind": "bar",
-      "title": "Blue tit records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The blue tit is a small blue-and-yellow bird. It nests in tree holes or nest boxes, eats mostly insects and spiders, and is such a good acrobat that it can hang upside down while looking for food.",
+      "observation": "People have recorded blue tits 68 times within 300 m of this spot since 2015. Across the city, they are reported most often in April.",
+      "fun_fact": "Blue tits can see ultraviolet light, which we cannot. Under that light, the blue cap on a male's head shines brighter than a female's.",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 2: TBD (content team)",
+      "q": "What helps to give a blue tit a bright yellow tummy?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "Sitting in the sunshine",
+       "Eating lots of yellow-green caterpillars",
+       "Rubbing against yellow flowers"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 2: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 2: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 2: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 1,
+      "hint": "Think about what is on the menu.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -316,134 +168,48 @@
     "name": "Parc Pescatore above Pfaffenthal",
     "biome": "Woods & bushes",
     "spot_is_guess": true,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2492462,
      "scientific_name": "Erithacus rubecula",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Robin"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2492462,
       "scientific_name": "Erithacus rubecula",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Robin"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h3-placeholder",
-      "kind": "bar",
-      "title": "Robin records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The robin is a small insect-eating bird with an orange-red breast, a brown back and a whitish belly. Males and females look the same.",
+      "observation": "People have recorded robins 24 times within 300 m of this spot since 2015. Across the city, they are reported most often in March.",
+      "fun_fact": "Robins are early birds: in the breeding season, males usually start singing an hour before sunrise. In towns with bright lights, some even sing at night!",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 3: TBD (content team)",
+      "q": "What does a young robin look like when it first leaves the nest?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "Bright red all over",
+       "Exactly like its parents",
+       "Speckled brown, with no red breast yet"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 3: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 3: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 3: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 2,
+      "hint": "The famous red feathers take a few months to grow.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -462,134 +228,48 @@
     "name": "Dräi Eechelen park woods",
     "biome": "Woods & bushes",
     "spot_is_guess": true,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 8211070,
      "scientific_name": "Sciurus vulgaris",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Red squirrel"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 8211070,
       "scientific_name": "Sciurus vulgaris",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Red squirrel"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h4-placeholder",
-      "kind": "bar",
-      "title": "Red squirrel records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The red squirrel is a tree-climbing rodent with tufts on its ears and a long tail. It mostly eats tree seeds, stripping cones to reach them, as well as acorns and nuts.",
+      "observation": "People have recorded red squirrels 14 times within 500 m of these woods since 2015. Across the city, they are reported most often in March.",
+      "fun_fact": "Red squirrels hide spare food for hungry days, burying it or tucking it into tree holes. They sometimes even store mushrooms up in the trees!",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 4: TBD (content team)",
+      "q": "How does a red squirrel's long tail help when it jumps from tree to tree?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "It works like a spring to bounce off",
+       "It helps the squirrel balance and steer",
+       "It grabs branches like a hand"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 4: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 4: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 4: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 1,
+      "hint": "Think of what keeps you steady on a narrow beam.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -608,71 +288,29 @@
     "name": "Alzette in Clausen",
     "biome": "River & banks",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
-     "gbif_key": 9761484,
+     "gbif_key": 2365685,
      "scientific_name": "Squalius cephalus",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Common chub"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
-      "gbif_key": 9761484,
+      "gbif_key": 2365685,
       "scientific_name": "Squalius cephalus",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Common chub"
       },
       "description": "A carp-family fish of European rivers, with distinctive orange fins, the chub starts life eating insects, then turns hunter, snapping crayfish and frogs. It spawns over gravel each spring.",
       "observation": "The Common chub has been spotted here in the Alzette Valley around Grund and Clausen.",
       "fun_fact": "The chub is a river survivor! It can live in water that's too dirty for most other fish, and scientists study it to check how healthy a river is. However, surviving isn't the same as thriving, though: pollution still builds up in its gills and body.",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h5-placeholder",
-      "kind": "bar",
-      "title": "Common chub records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "sensitive": false,
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
@@ -686,7 +324,6 @@
        "They count growth rings on its scales, just like rings in a tree trunk"
       ],
       "answer": 2,
-      "hint": "",
       "source": "gbif"
      }
     ]
@@ -706,134 +343,48 @@
     "name": "Chemin de la Corniche / Bock",
     "biome": "Town & stone",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 5218465,
      "scientific_name": "Pipistrellus pipistrellus",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Common pipistrelle"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 5218465,
       "scientific_name": "Pipistrellus pipistrellus",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Common pipistrelle"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h6-placeholder",
-      "kind": "bar",
-      "title": "Common pipistrelle records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The common pipistrelle is a very small bat with brown fur. Its head and body are only about 3.5 to 5 cm long, and it weighs between 3.5 and 8.5 grams. It eats flying insects such as flies and moths. It lives in woods, farmland and towns, where mothers raise their young in lofts and buildings.",
+      "observation": "People have recorded common pipistrelles 18 times within 500 m of this spot since 2015. Across the city, they are reported most often in July.",
+      "fun_fact": "Pipistrelles find their way with echoes: they make very high calls, far too high for us to hear, and listen to what bounces back.",
+      "sensitive": true,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "protected",
+        "label": "EU protected: Habitats Directive, Annex IV",
+        "source": "eu_annexes"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 6: TBD (content team)",
+      "q": "Which of these is a favourite snack of the common pipistrelle?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "Juicy strawberries",
+       "Small fish",
+       "Mosquitoes and midges"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 6: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 6: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 6: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 2,
+      "hint": "It hunts small things that fly.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -852,134 +403,48 @@
     "name": "Pétrusse valley lawns below Pont Adolphe",
     "biome": "Town & stone",
     "spot_is_guess": true,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2478523,
      "scientific_name": "Picus viridis",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Green woodpecker"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2478523,
       "scientific_name": "Picus viridis",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Green woodpecker"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h7-placeholder",
-      "kind": "bar",
-      "title": "Green woodpecker records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The green woodpecker is a large green bird with a bright red cap and a black moustache stripe. Males have a red patch in the middle of the moustache. It is shy, so you will often hear its loud, laughing call before you see it.",
+      "observation": "People have recorded green woodpeckers 12 times within 500 m of these lawns since 2015. Across the city, they are reported most often in March.",
+      "fun_fact": "Its tongue is about 10 cm long! When it is not busy licking up ants, the tongue curls around inside the bird's head, around its skull.",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "least-concern",
+        "label": "Least concern worldwide",
+        "source": "wikidata"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 7: TBD (content team)",
+      "q": "Where does the green woodpecker find most of its food?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "On the ground, where it licks up ants",
+       "In the river, where it dives for fish",
+       "In the air, where it catches butterflies"
       ],
       "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 7: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 7: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 7: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "hint": "Look down, not up.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -998,71 +463,34 @@
     "name": "Pétrusse at Chapelle St-Quirin",
     "biome": "Town & River",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2475532,
      "scientific_name": "Alcedo atthis",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Kingfisher"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2475532,
       "scientific_name": "Alcedo atthis",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Kingfisher"
       },
       "description": "The common kingfisher is a small blue-and-orange bird found across Eurasia and North Africa, feeding mainly on fish caught by diving.",
       "observation": "Kingfishers have been spotted twice in exactly this spot. Enjoy sightings from a distance and let these colourful birds go about their day undisturbed.",
       "fun_fact": "It dives into the water at about 40 km/h. That’s as fast as a car driving through town, and almost as fast as Usain Bolt at full sprint. Then it has to stop in the water before it hits the bottom!",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h8-placeholder",
-      "kind": "bar",
-      "title": "Kingfisher records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "sensitive": true,
+      "status": [
        {
-        "label": "2020",
-        "value": 3
+        "level": "near-threatened",
+        "label": "Near threatened in Luxembourg",
+        "source": "lu_redlist"
        },
        {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "protected",
+        "label": "EU protected: Birds Directive, Annex I",
+        "source": "eu_annexes"
        }
       ]
      }
@@ -1076,7 +504,6 @@
        "Sleeping in the mud until autumn"
       ],
       "answer": 1,
-      "hint": "",
       "source": "gbif"
      }
     ]
@@ -1096,134 +523,48 @@
     "name": "Rumm / Bisserweg walls, Grund",
     "biome": "Town & stone",
     "spot_is_guess": false,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 2469188,
      "scientific_name": "Podarcis muralis",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Common wall lizard"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 2469188,
       "scientific_name": "Podarcis muralis",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Common wall lizard"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h9-placeholder",
-      "kind": "bar",
-      "title": "Common wall lizard records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The common wall lizard is a small, slim lizard that can grow to about 20 cm, tail included. It is usually brown or grey, sometimes with a touch of green. It likes rocky places, including towns, where it scurries between stones, rubble and buildings.",
+      "observation": "People have recorded common wall lizards 354 times within 300 m of this spot since 2015. Across the city, they are reported most often in August.",
+      "fun_fact": "Not all wall lizards have the same colours underneath: their throats and bellies come in six styles, made of white, yellow, orange-red and mixes of these.",
+      "sensitive": true,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "protected",
+        "label": "EU protected: Habitats Directive, Annex IV",
+        "source": "eu_annexes"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 9: TBD (content team)",
+      "q": "What kind of place does the common wall lizard like best?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "Deep, muddy ponds",
+       "Rocky places such as old walls",
+       "Snowy mountain tops"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 9: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 9: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 9: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 1,
+      "hint": "Its name gives you a clue.",
+      "source": "wikipedia"
      }
     ]
    }
@@ -1242,134 +583,48 @@
     "name": "Naturmusée, Grund (finish)",
     "biome": "Meadows & parks",
     "spot_is_guess": true,
-    "find_hint": "TBD (content team)",
-    "habitat_card": {
-     "kid_text": "TBD (content team)",
-     "facts": [
-      {
-       "text": "TBD (content team)",
-       "source": "gbif"
-      }
-     ]
-    },
     "collectible_card": {
      "gbif_key": 9797180,
      "scientific_name": "Ardea cinerea",
      "names": {
-      "lb": "TBD (content team)",
-      "fr": "TBD (content team)",
       "en": "Grey heron"
-     },
-     "kid_fact": "TBD (content team)",
-     "photo": null
+     }
     },
     "animals": [
      {
       "gbif_key": 9797180,
       "scientific_name": "Ardea cinerea",
       "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
        "en": "Grey heron"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     }
-    ],
-    "charts": [
-     {
-      "chart_id": "h10-placeholder",
-      "kind": "bar",
-      "title": "Grey heron records per year (placeholder numbers)",
-      "units": "records",
-      "source": "gbif",
-      "series": [
+      "description": "The grey heron is a long-legged water bird that can stand up to 1 metre tall. It has a grey back and wings, a white head and neck with a black stripe, and a long, sharp beak.",
+      "observation": "People have recorded grey herons 155 times within 300 m of the Natur Musée since 2015. Across the city, they are reported most often in May.",
+      "fun_fact": "A grey heron swallows small fish head first. When it flies, it folds its long neck into an S shape.",
+      "sensitive": false,
+      "sources": [
+       "gbif",
+       "wikipedia"
+      ],
+      "status": [
        {
-        "label": "2020",
-        "value": 3
-       },
-       {
-        "label": "2021",
-        "value": 5
-       },
-       {
-        "label": "2022",
-        "value": 4
-       },
-       {
-        "label": "2023",
-        "value": 7
-       },
-       {
-        "label": "2024",
-        "value": 6
+        "level": "near-threatened",
+        "label": "Near threatened in Luxembourg",
+        "source": "lu_redlist"
        }
       ]
      }
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 10: TBD (content team)",
+      "q": "How does a grey heron often catch its food?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "It chases fish by swimming fast underwater",
+       "It shakes fruit out of trees",
+       "It stands very still in or beside the water, then strikes"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 10: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 10: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 10: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
+      "answer": 2,
+      "hint": "Patience is its secret.",
+      "source": "wikipedia"
      }
     ]
    }

@@ -97,6 +97,13 @@ a { color: var(--river-deep); }
 .source { font-size: .75rem; color: var(--muted); }
 .animals { display: flex; flex-direction: column; gap: 10px; }
 .animal { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.statuses { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.status {
+  --tone: var(--good); font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+}
+.status.near-threatened { --tone: var(--gold); }
+.status.protected { --tone: var(--spot); }
 .animal .tag { font-size: .72rem; color: var(--spot); }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart rect { fill: var(--river); }

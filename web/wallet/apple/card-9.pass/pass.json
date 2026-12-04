@@ -37,14 +37,9 @@
   ],
   "backFields": [
    {
-    "key": "fact",
-    "label": "Fun fact",
-    "value": "TBD (content team)"
-   },
-   {
     "key": "names",
     "label": "Names",
-    "value": "LB: TBD (content team)\nFR: TBD (content team)\nEN: Common wall lizard\nPodarcis muralis"
+    "value": "Common wall lizard\nPodarcis muralis"
    }
   ]
  },

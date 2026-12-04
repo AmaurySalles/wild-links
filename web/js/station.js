@@ -18,7 +18,7 @@ if (!h) {
       ${heading("")}
       ${habitatCard(h.habitat_card)}
       ${animals(h.animals)}
-      ${h.charts.map(chart).join("")}
+      ${(h.charts ?? []).map(chart).join("")}
       ${credits(h, sources)}
       <a class="btn" href="#quiz">Take quiz</a>
       <a class="btn ghost" href="index.html">Back to the map</a>
@@ -48,7 +48,17 @@ function heading(suffix) {
     <section>
       <p class="eyebrow">Station ${h.habitat_id} of ${habitats.length} · ${esc(h.biome)}${suffix}</p>
       <h1>${esc(h.name)}</h1>
+      ${statusBadges(h.animals)}
     </section>`;
+}
+
+function statusBadges(list) {
+  const items = list.flatMap((a) =>
+    (a.status ?? []).map(
+      (s) => `<li class="status ${esc(s.level)}">${esc(a.names.en)}: ${esc(s.label)}</li>`,
+    ),
+  );
+  return items.length ? `<ul class="statuses">${items.join("")}</ul>` : "";
 }
 
 function quizIntro(count) {
@@ -56,12 +66,18 @@ function quizIntro(count) {
 }
 
 function habitatCard(card) {
+  if (!card) return "";
+  const facts = (card.facts ?? []).map((f) => `<li>${esc(f.text)}</li>`).join("");
   return `
     <section class="panel">
       <h2>The habitat</h2>
-      <p>${esc(card.kid_text)}</p>
-      <ul class="facts">${card.facts.map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul>
+      ${paragraph(card.kid_text)}
+      <ul class="facts">${facts}</ul>
     </section>`;
+}
+
+function paragraph(text) {
+  return text ? `<p>${esc(text)}</p>` : "";
 }
 
 function animals(list) {
@@ -71,8 +87,7 @@ function animals(list) {
       <div class="animal">
         <strong>${esc(a.names.en)}</strong>
         <div class="small muted"><i>${esc(a.scientific_name)}</i></div>
-        <div class="small">LB: ${esc(a.names.lb)} · FR: ${esc(a.names.fr)}</div>
-        <p>${esc(a.description)}</p>
+        ${paragraph(a.description)}
         ${animalNote("Seen here", a.observation)}
         ${animalNote("Fun fact", a.fun_fact)}
         ${a.sensitive ? `<div class="tag">Protected, please don't disturb</div>` : ""}
@@ -83,6 +98,7 @@ function animals(list) {
 }
 
 function animalNote(label, text) {
+  if (!text) return "";
   return `<div><p class="eyebrow">${label}</p><p>${esc(text)}</p></div>`;
 }
 
@@ -177,8 +193,7 @@ function showReward() {
       <p class="eyebrow">Card ${h.habitat_id} of ${habitats.length}</p>
       <h2>${esc(card.names.en)}</h2>
       <p class="small"><i>${esc(card.scientific_name)}</i></p>
-      <p class="small">LB: ${esc(card.names.lb)} · FR: ${esc(card.names.fr)}</p>
-      <p>${esc(card.kid_fact)}</p>
+      ${paragraph(card.kid_fact)}
     </div>
     <div class="wallet">
       ${walletButton("apple", "Add to Apple Wallet", pass.apple)}
@@ -233,8 +248,10 @@ function openDemoPass(kind) {
 
 function credits(habitat, allSources) {
   const used = new Set([
-    ...habitat.habitat_card.facts.map((f) => f.source),
-    ...habitat.charts.map((c) => c.source),
+    ...(habitat.habitat_card?.facts ?? []).map((f) => f.source),
+    ...(habitat.charts ?? []).map((c) => c.source),
+    ...habitat.animals.flatMap((a) => a.sources ?? []),
+    ...habitat.animals.flatMap((a) => (a.status ?? []).map((s) => s.source)),
     ...habitat.quiz.map((q) => q.source),
   ]);
   const items = allSources

@@ -12,7 +12,7 @@
  "header": {
   "defaultValue": {
    "language": "en",
-   "value": "Mallard"
+   "value": "Common chub"
   }
  },
  "subheader": {
@@ -26,11 +26,6 @@
    "id": "station",
    "header": "Station",
    "body": "Alzette in Clausen"
-  },
-  {
-   "id": "fact",
-   "header": "Fun fact",
-   "body": "TBD (content team)"
   }
  ],
  "barcode": {
