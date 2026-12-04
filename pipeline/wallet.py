@@ -1,4 +1,4 @@
-"""Collectible cards as Apple Wallet passes and Google Wallet save links, in web/wallet/."""
+"""Collectible cards as Apple and Google Wallet passes, written to web/wallet/."""
 
 import base64
 import hashlib
