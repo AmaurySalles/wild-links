@@ -90,9 +90,9 @@
     "stop": 5,
     "name": "Alzette in Clausen",
     "habitat": "River",
-    "animal": "Mallard",
-    "scientific_name": "Anas platyrhynchos",
-    "gbif_species_key": 9761484,
+    "animal": "Common chub",
+    "scientific_name": "Squalius cephalus",
+    "gbif_species_key": 2365685,
     "spot_is_guess": false
    }
   },

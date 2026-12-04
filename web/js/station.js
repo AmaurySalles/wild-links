@@ -18,8 +18,8 @@ if (!h) {
       ${heading("")}
       ${habitatCard(h.habitat_card)}
       ${animals(h.animals)}
-      ${funFacts(h.fun_facts)}
-      ${h.charts.map(chart).join("")}
+      ${seasonality(h.seasonality)}
+      ${(h.charts ?? []).map(chart).join("")}
       ${credits(h, sources)}
       <a class="btn" href="#quiz">Take quiz</a>
       <a class="btn ghost" href="index.html">Back to the map</a>
@@ -27,7 +27,7 @@ if (!h) {
     <section class="step" id="step-quiz" hidden>
       ${heading(" · Quiz")}
       <form class="panel" id="quiz">
-        <p class="muted small">Answer all ${h.quiz.length} questions to earn this station's card.</p>
+        <p class="muted small">${quizIntro(h.quiz.length)} to earn this station's card.</p>
       </form>
       <a class="btn ghost" href="#">Back to the story</a>
     </section>`;
@@ -49,16 +49,36 @@ function heading(suffix) {
     <section>
       <p class="eyebrow">Station ${h.habitat_id} of ${habitats.length} · ${esc(h.biome)}${suffix}</p>
       <h1>${esc(h.name)}</h1>
+      ${statusBadges(h.animals)}
     </section>`;
 }
 
+function statusBadges(list) {
+  const items = list.flatMap((a) =>
+    (a.status ?? []).map(
+      (s) => `<li class="status ${esc(s.level)}">${esc(a.names.en)}: ${esc(s.label)}</li>`,
+    ),
+  );
+  return items.length ? `<ul class="statuses">${items.join("")}</ul>` : "";
+}
+
+function quizIntro(count) {
+  return count === 1 ? "Answer the question" : `Answer all ${count} questions`;
+}
+
 function habitatCard(card) {
+  if (!card) return "";
+  const facts = (card.facts ?? []).map((f) => `<li>${esc(f.text)}</li>`).join("");
   return `
     <section class="panel">
       <h2>The habitat</h2>
-      <p>${esc(card.kid_text)}</p>
-      <ul class="facts">${card.facts.map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul>
+      ${paragraph(card.kid_text)}
+      <ul class="facts">${facts}</ul>
     </section>`;
+}
+
+function paragraph(text) {
+  return text ? `<p>${esc(text)}</p>` : "";
 }
 
 function animals(list) {
@@ -68,7 +88,9 @@ function animals(list) {
       <div class="animal">
         <strong>${esc(a.names.en)}</strong>
         <div class="small muted"><i>${esc(a.scientific_name)}</i></div>
-        <div class="small">LB: ${esc(a.names.lb)} · FR: ${esc(a.names.fr)}</div>
+        ${paragraph(a.description)}
+        ${animalNote("Seen here", a.observation)}
+        ${animalNote("Fun fact", a.fun_fact)}
         ${a.sensitive ? `<div class="tag">Protected, please don't disturb</div>` : ""}
       </div>`,
     )
@@ -76,10 +98,24 @@ function animals(list) {
   return `<section class="panel"><h2>Who lives here</h2><div class="animals">${items}</div></section>`;
 }
 
-function funFacts(facts) {
-  if (!facts.length) return "";
-  const items = facts.map((f) => `<li>${esc(f.text)}</li>`).join("");
-  return `<section class="panel"><h2>Fun facts</h2><ul class="facts">${items}</ul></section>`;
+function animalNote(label, text) {
+  if (!text) return "";
+  return `<div><p class="eyebrow">${label}</p><p>${esc(text)}</p></div>`;
+}
+
+function seasonality(s) {
+  if (!s) return "";
+  const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i));
+  const format = (date, month) => date.toLocaleString("en-US", { month });
+  const peak = months[s.monthly_counts.indexOf(Math.max(...s.monthly_counts))];
+  const total = s.monthly_counts.reduce((sum, count) => sum + count, 0);
+  return chart({
+    title: "When is it seen?",
+    units: "observations",
+    source: s.source,
+    note: `Most reports in ${format(peak, "long")}. Based on ${total} observations in ${s.area}, all years added together.`,
+    series: s.monthly_counts.map((value, i) => ({ label: format(months[i], "short"), value })),
+  });
 }
 
 // Bar charts only for now; other chart kinds get added once issue #18 fixes the chart data.
@@ -99,12 +135,13 @@ function chart(c) {
   return `
     <section class="panel chart">
       <h2>${esc(c.title)}</h2>
+      ${paragraph(c.note)}
       <svg viewBox="0 0 300 150" role="img" aria-label="${esc(c.title)}">${bars}</svg>
       <p class="source">Units: ${esc(c.units)} · Source: ${esc(c.source)}</p>
     </section>`;
 }
 
-// Answers are checked on Submit; wrong ones show their hint and can be changed and resubmitted.
+// Answers are checked on Submit; wrong ones can be changed and resubmitted.
 function renderQuiz(form, questions) {
   const blocks = questions.map((q, qi) => {
     const block = document.createElement("fieldset");
@@ -117,10 +154,10 @@ function renderQuiz(form, questions) {
           <label class="opt"><input type="radio" name="q${qi}" value="${oi}"> ${esc(o)}</label>`,
         )
         .join("")}
-      <p class="hint" hidden></p>`;
+      <p class="retry" hidden>Not quite, try again.</p>`;
     block.addEventListener("change", () => {
       block.querySelectorAll(".opt").forEach((l) => l.classList.remove("wrong"));
-      block.querySelector(".hint").hidden = true;
+      block.querySelector(".retry").hidden = true;
       updateSubmit();
     });
     form.appendChild(block);
@@ -145,16 +182,15 @@ function renderQuiz(form, questions) {
       const block = blocks[qi];
       const picked = block.querySelector("input:checked");
       const label = picked.closest(".opt");
-      const hint = block.querySelector(".hint");
+      const retry = block.querySelector(".retry");
       if (Number(picked.value) === q.answer) {
         label.classList.add("right");
         block.querySelectorAll("input").forEach((input) => (input.disabled = true));
-        hint.hidden = true;
+        retry.hidden = true;
       } else {
         allRight = false;
         label.classList.add("wrong");
-        hint.textContent = `Hint: ${q.hint}`;
-        hint.hidden = false;
+        retry.hidden = false;
       }
     });
     if (allRight) showReward();
@@ -173,8 +209,7 @@ function showReward() {
       <p class="eyebrow">Card ${h.habitat_id} of ${habitats.length}</p>
       <h2>${esc(card.names.en)}</h2>
       <p class="small"><i>${esc(card.scientific_name)}</i></p>
-      <p class="small">LB: ${esc(card.names.lb)} · FR: ${esc(card.names.fr)}</p>
-      <p>${esc(card.kid_fact)}</p>
+      ${paragraph(card.kid_fact)}
     </div>
     <div class="wallet">
       ${walletButton("apple", "Add to Apple Wallet", pass.apple)}
@@ -229,9 +264,11 @@ function openDemoPass(kind) {
 
 function credits(habitat, allSources) {
   const used = new Set([
-    ...habitat.habitat_card.facts.map((f) => f.source),
-    ...habitat.fun_facts.map((f) => f.source),
-    ...habitat.charts.map((c) => c.source),
+    ...(habitat.habitat_card?.facts ?? []).map((f) => f.source),
+    ...(habitat.charts ?? []).map((c) => c.source),
+    ...(habitat.seasonality ? [habitat.seasonality.source] : []),
+    ...habitat.animals.flatMap((a) => a.sources ?? []),
+    ...habitat.animals.flatMap((a) => (a.status ?? []).map((s) => s.source)),
     ...habitat.quiz.map((q) => q.source),
   ]);
   const items = allSources

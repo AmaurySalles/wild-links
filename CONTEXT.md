@@ -8,26 +8,26 @@
 - **Figurine** — the physical marker with a QR code placed at a Habitat.
   _Avoid_: Artifact.
 - **Trail** — the walking order of the 10 Habitats, ending at the Naturmusée.
-- **Data story** — the page a QR scan opens: Habitat card, story animals, sightings, fun facts, Charts, then the Quiz.
+- **Data story** — the page a QR scan opens: Habitat card, the story animal with its sightings and fun fact, its seasonality, Charts, then the Quiz.
 - **Habitat card** — info flashcard about the Habitat from a wildlife perspective: wildlife corridors, restoration projects, qualitative data about the local environment. Real data only.
   _Avoid_: Stop card.
-- **Story animal** — an animal found in the Habitat's Biome, shown in its Data story. ~5 per Habitat, including the Collectible card's animal.
+- **Story animal** — the animal found in the Habitat's Biome and featured in its Data story. 1 per Habitat, the same animal as on its Collectible card.
 - **Collectible card** — the one digital animal card a player earns at a Habitat by passing its Quiz. 1 per Habitat, 10 in all, each a common city animal. Which animals is not final.
   _Avoid_: Animal card (ambiguous with story animals).
-- **Chart** — an interactive data visualisation in the Data story, built from a snapshot (e.g. water pollution, mollusc populations, blue tit sightings). Quiz questions are about it.
-- **Quiz** — 4 questions per Habitat about its Data story, built from real data. Each question has a hint; wrong answers can be retried.
+- **Chart** — an interactive data visualisation in the Data story, built from a snapshot (e.g. water pollution, mollusc populations, blue tit sightings). A Quiz question can be about it.
+- **Quiz** — 1 question per Habitat about its Data story, built from real data. No hints; wrong answers can be retried.
 - **Card deck** — free physical deck of the 10 Collectible cards, handed out at the Naturmusée to players who collected all 10. School children get one anyway. The reward for incomplete collections is not defined yet.
 - **Audience** — tourists and school children. All player-facing text is kid-friendly.
-- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, ~5 story `animals`, Chart data, `quiz` (4 questions); top-level `sources`. The only file the frontend reads. Exact shape: Card data format v2 ticket.
+- **Enriched habitats file** — `data/trail/trail-stops-v2.geojson`, generated from v1 (the hand-edited input; file names kept as created). Holds per Habitat: `habitat_id`, `habitat_card` (kid_text + sourced facts), the Collectible card, `animals` (a list holding the 1 story animal, with `description`, `observation`, `fun_fact`, and conservation `status`, shown at the top of the station page), `seasonality` (iNaturalist observations per calendar month in Luxembourg), Chart data, `quiz` (a list holding 1 question); top-level `sources`. Fields without content yet are left out, not filled with placeholders. The only file the frontend reads. Exact shape: Card data format v2 ticket.
 
 ## Rules
 
 - All card content is real (sourced from a named dataset) and relevant to the Habitat.
-- Animal names shown: **Luxembourgish, French, English**. Missing LB names are listed for MNHNL.
+- Animal names shown: **English** only, with the scientific name.
 - No 3D models for now.
 - Photos keep their licence + credit; which licences to display is a frontend decision.
 - Kid-friendly text is **drafted by AI from sourced facts only and approved by the team** before use.
 - When sources disagree, **raw files win** over presentations or summaries (e.g. AGE LU-SW-BIO CSV over AGE slides).
 - An animal is relevant to a Habitat when it is found in the Habitat's Biome.
 - Biome membership is decided **by hand**, by crossing datasets. The pipeline supplies the evidence; people choose.
-- **Sensitive species** = on an EU annex (Habitats Directive II/IV, Birds Directive I; exact species match plus group rules such as all bats) or LU red list CR/EN/VU. Not GBIF generalisation, not global IUCN. They appear at Biome level only: no exact places or dates, labelled "Protected, please don't disturb". Excluded if <5 city records since 2015 and CR/EN.
+- **Sensitive species** = on an EU annex (Habitats Directive II/IV, Birds Directive I; exact species match plus group rules such as all bats) or LU red list CR/EN/VU. Not GBIF generalisation, not global IUCN. They are showcased like other animals, nearby places and dates included (the Biome-level-only rule was dropped on 4 December 2026, as exact habitat locations are no longer pinned), and labelled "Protected, please don't disturb". Excluded if <5 city records since 2015 and CR/EN.

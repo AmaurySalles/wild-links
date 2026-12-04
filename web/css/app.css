@@ -91,8 +91,15 @@ a { color: var(--river-deep); }
 /* Station page */
 .facts { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .source { font-size: .75rem; color: var(--muted); }
-.animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-.animal { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.animals { display: flex; flex-direction: column; gap: 10px; }
+.animal { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.statuses { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.status {
+  --tone: var(--good); font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+}
+.status.near-threatened { --tone: var(--gold); }
+.status.protected { --tone: var(--spot); }
 .animal .tag { font-size: .72rem; color: var(--spot); }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart rect { fill: var(--river); }
@@ -110,7 +117,7 @@ a { color: var(--river-deep); }
 .opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
 .opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--surface)); }
 .opt.wrong { border-color: var(--bad); }
-.hint { font-size: .9rem; color: var(--bad); }
+.retry { font-size: .9rem; color: var(--bad); }
 
 .collectible {
   border: 3px solid var(--river-deep); border-radius: 18px; padding: 18px; text-align: center;

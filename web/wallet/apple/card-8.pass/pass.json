@@ -32,19 +32,14 @@
    {
     "key": "biome",
     "label": "Habitat",
-    "value": "Town & stone"
+    "value": "Town & River"
    }
   ],
   "backFields": [
    {
-    "key": "fact",
-    "label": "Fun fact",
-    "value": "TBD (content team)"
-   },
-   {
     "key": "names",
     "label": "Names",
-    "value": "LB: TBD (content team)\nFR: TBD (content team)\nEN: Kingfisher\nAlcedo atthis"
+    "value": "Kingfisher\nAlcedo atthis"
    }
   ]
  },

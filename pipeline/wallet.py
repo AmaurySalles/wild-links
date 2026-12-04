@@ -36,10 +36,8 @@ class Card:
     station: str
     biome: str
     name_en: str
-    name_fr: str
-    name_lb: str
     scientific_name: str
-    kid_fact: str
+    kid_fact: str | None
 
     @property
     def barcode(self) -> str:
@@ -92,10 +90,8 @@ def load_cards(path: Path = DATA_FILE) -> list[Card]:
                 station=props["name"],
                 biome=props["biome"],
                 name_en=card["names"]["en"],
-                name_fr=card["names"]["fr"],
-                name_lb=card["names"]["lb"],
                 scientific_name=card["scientific_name"],
-                kid_fact=card["kid_fact"],
+                kid_fact=card.get("kid_fact"),
             )
         )
     return sorted(cards, key=lambda c: c.habitat_id)
@@ -128,12 +124,15 @@ def apple_pass(card: Card, total: int, creds: AppleCredentials | None) -> dict:
                 {"key": "biome", "label": "Habitat", "value": card.biome},
             ],
             "backFields": [
-                {"key": "fact", "label": "Fun fact", "value": card.kid_fact},
+                *(
+                    [{"key": "fact", "label": "Fun fact", "value": card.kid_fact}]
+                    if card.kid_fact
+                    else []
+                ),
                 {
                     "key": "names",
                     "label": "Names",
-                    "value": f"LB: {card.name_lb}\nFR: {card.name_fr}\n"
-                    f"EN: {card.name_en}\n{card.scientific_name}",
+                    "value": f"{card.name_en}\n{card.scientific_name}",
                 },
             ],
         },
@@ -207,7 +206,11 @@ def google_object(card: Card, total: int, issuer_id: str) -> dict:
         "subheader": localized(f"Card {card.habitat_id} of {total}"),
         "textModulesData": [
             {"id": "station", "header": "Station", "body": card.station},
-            {"id": "fact", "header": "Fun fact", "body": card.kid_fact},
+            *(
+                [{"id": "fact", "header": "Fun fact", "body": card.kid_fact}]
+                if card.kid_fact
+                else []
+            ),
         ],
         "barcode": {"type": "QR_CODE", "value": card.barcode},
     }
