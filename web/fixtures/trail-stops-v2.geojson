@@ -620,11 +620,11 @@
     },
     "collectible_card": {
      "gbif_key": 9761484,
-     "scientific_name": "Anas platyrhynchos",
+     "scientific_name": "Squalius cephalus",
      "names": {
       "lb": "TBD (content team)",
       "fr": "TBD (content team)",
-      "en": "Mallard"
+      "en": "Common chub"
      },
      "kid_fact": "TBD (content team)",
      "photo": null
@@ -632,30 +632,15 @@
     "animals": [
      {
       "gbif_key": 9761484,
-      "scientific_name": "Anas platyrhynchos",
+      "scientific_name": "Squalius cephalus",
       "names": {
        "lb": "TBD (content team)",
        "fr": "TBD (content team)",
-       "en": "Mallard"
+       "en": "Common chub"
       },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
-      "photo": null,
-      "season_months": [],
-      "sensitive": false
-     },
-     {
-      "gbif_key": null,
-      "scientific_name": "TBD (content team)",
-      "names": {
-       "lb": "TBD (content team)",
-       "fr": "TBD (content team)",
-       "en": "TBD (content team)"
-      },
-      "description": "TBD (content team)",
-      "observation": "TBD (content team)",
-      "fun_fact": "TBD (content team)",
+      "description": "A carp-family fish of European rivers, with distinctive orange fins, the chub starts life eating insects, then turns hunter, snapping crayfish and frogs. It spawns over gravel each spring.",
+      "observation": "The Common chub has been spotted here in the Alzette Valley around Grund and Clausen.",
+      "fun_fact": "The chub is a river survivor! It can live in water that's too dirty for most other fish, and scientists study it to check how healthy a river is. However, surviving isn't the same as thriving, though: pollution still builds up in its gills and body.",
       "photo": null,
       "season_months": [],
       "sensitive": false
@@ -665,7 +650,7 @@
      {
       "chart_id": "h5-placeholder",
       "kind": "bar",
-      "title": "Mallard records per year (placeholder numbers)",
+      "title": "Common chub records per year (placeholder numbers)",
       "units": "records",
       "source": "gbif",
       "series": [
@@ -694,47 +679,14 @@
     ],
     "quiz": [
      {
-      "q": "Question 1 for station 5: TBD (content team)",
+      "q": "When scientists spot a chub how do they work out the fish's age?",
       "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
+       "They measure the length of their orange fins",
+       "They measure how long it is, because bigger always means older",
+       "They count growth rings on its scales, just like rings in a tree trunk"
       ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 2 for station 5: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 3 for station 5: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
-      "source": "gbif"
-     },
-     {
-      "q": "Question 4 for station 5: TBD (content team)",
-      "options": [
-       "Answer A",
-       "Answer B",
-       "Answer C"
-      ],
-      "answer": 0,
-      "hint": "TBD (content team)",
+      "answer": 2,
+      "hint": "",
       "source": "gbif"
      }
     ]
