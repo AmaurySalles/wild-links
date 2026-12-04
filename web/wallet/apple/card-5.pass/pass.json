@@ -4,7 +4,7 @@
  "teamIdentifier": "TBD",
  "serialNumber": "wildlinks-card-5",
  "organizationName": "NaturTrail Lëtzebuerg",
- "description": "Collectible card 5: Common chub",
+ "description": "Collectible card 5: European chub",
  "backgroundColor": "rgb(214, 235, 239)",
  "foregroundColor": "rgb(18, 74, 94)",
  "labelColor": "rgb(85, 112, 121)",
@@ -13,7 +13,7 @@
    {
     "key": "animal",
     "label": "Animal",
-    "value": "Common chub"
+    "value": "European chub"
    }
   ],
   "secondaryFields": [
@@ -39,7 +39,7 @@
    {
     "key": "names",
     "label": "Names",
-    "value": "Common chub\nSqualius cephalus"
+    "value": "European chub\nSqualius cephalus"
    }
   ]
  },
